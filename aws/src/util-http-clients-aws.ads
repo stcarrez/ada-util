@@ -1,10 +1,39 @@
 -----------------------------------------------------------------------
---  util-http-clients-web -- HTTP Clients with AWS implementation
+--  util-http-clients-aws -- HTTP Clients with AWS implementation
 --  Copyright (C) 2011, 2012, 2017, 2019, 2020, 2022 Stephane Carrez
 --  Written by Stephane Carrez (Stephane.Carrez@gmail.com)
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
-
+--
+--  == HTTP client with AWS ==
+--  The `Util.Http.Clients.AWS` package provides an HTTP client backend for the
+--  `Util.Http.Clients` package on top of the AWS (Ada Web Server) client.
+--
+--  To use it, register the AWS HTTP manager before creating a client and
+--  execute the HTTP requests as usual:
+--
+--    Util.Http.Clients.AWS.Register;
+--    declare
+--       Http     : Util.Http.Clients.Client;
+--       Response : Util.Http.Clients.Response;
+--    begin
+--       Http.Get ("https://www.google.com", Response);
+--       ...
+--    end;
+--
+--  All the HTTP methods are supported: GET, HEAD, POST, PUT, PATCH, DELETE and
+--  OPTIONS.  Both the `http` and `https` schemes are supported, the TLS
+--  connection being handled by AWS.
+--
+--  Request headers set on the client are passed as-is to the AWS client,
+--  whatever the header name; in particular the `Content-Type` header is sent
+--  as provided for the POST and PUT methods.  The response status is mapped
+--  from the AWS status codes, and a `408` (request timeout) response raises
+--  the `Connection_Error` exception.
+--
+--  The `Set_Timeout` operation defines the connect, send, receive and response
+--  timeouts used by the AWS client.
+--
 private with Util.Http.Clients.AWS_I.Headers;
 private with Util.Http.Clients.AWS_I.Response;
 private with Util.Http.Clients.AWS_I.Client;

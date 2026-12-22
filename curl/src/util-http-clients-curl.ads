@@ -5,6 +5,37 @@
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
 --
+--  == HTTP client with CURL ==
+--  The `Util.Http.Clients.Curl` package provides an HTTP client backend for the
+--  `Util.Http.Clients` package on top of the libcurl library.
+--
+--  To use it, register the CURL HTTP manager before creating a client and
+--  execute the HTTP requests as usual:
+--
+--    Util.Http.Clients.Curl.Register;
+--    declare
+--       Http     : Util.Http.Clients.Client;
+--       Response : Util.Http.Clients.Response;
+--    begin
+--       Http.Get ("https://www.google.com", Response);
+--       ...
+--    end;
+--
+--  All the HTTP methods are supported: GET, HEAD, POST, PUT, PATCH, DELETE and
+--  OPTIONS.  Both the `http` and `https` schemes are supported, the TLS
+--  connection being handled by libcurl (the server certificate verification
+--  follows the libcurl defaults).
+--
+--  Request headers set on the client are sent as-is with the request, whatever
+--  the header name.  For the POST and PUT methods, the request body is sent
+--  along with the `Content-Type` header as set on the client.  Response headers
+--  are collected from the raw HTTP response header block, so any response
+--  header is reported by `Get_Header`.
+--
+--  The `Set_Timeout` operation sets the libcurl timeout for the whole transfer
+--  (`CURLOPT_TIMEOUT`): the value is truncated to whole seconds.  Connection
+--  and transfer errors are reported with the `Connection_Error` exception.
+--
 with System;
 with Interfaces.C;
 with Interfaces.C.Strings;
