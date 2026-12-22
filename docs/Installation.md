@@ -19,6 +19,7 @@ alr with utilada_xml
 alr with utilada_unit
 alr with utilada_curl
 alr with utilada_aws
+alr with utilada_sc
 alr with utilada_lzma
 ```
 

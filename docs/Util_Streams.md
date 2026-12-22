@@ -163,11 +163,11 @@ will be created to configure:
 All these operations must be made before calling the `Open` procedure.
 
 ## Sockets
-The <b>Util.Streams.Sockets</b> package defines a socket stream.
+The **Util.Streams.Sockets** package defines a socket stream.
 
 ## Raw files
-The <b>Util.Streams.Raw</b> package provides a stream directly on top of
-file system operations <b>read</b> and <b>write</b>.
+The **Util.Streams.Raw** package provides a stream directly on top of
+file system operations **read** and **write**.
 
 ## Part streams
 The `Input_Part_Stream` is an input stream which decomposes an input stream
