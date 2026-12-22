@@ -1,6 +1,6 @@
 description = "Utility Library with streams, processes, logs, serialization, encoders"
 name = "utilada"
-version = "2.9.0"
+version = "2.10.0"
 authors = ["Stephane.Carrez@gmail.com"]
 licenses = "Apache-2.0"
 maintainers = ["Stephane.Carrez@gmail.com"]
@@ -18,11 +18,12 @@ long-description = """
 This Ada library contains various utility packages for building
 Ada applications.  This includes:
 
-* A logging framework close to Java log4j framework,
+* A configurable and flexible logging framework close to Java log4j framework,
 * Support for INI and property files,
 * A serialization/deserialization framework for XML, JSON, CSV, Forms
 * Ada beans framework,
-* Encoding/decoding framework (Base16, Base32, Base64, SHA, HMAC-SHA, AES-256),
+* Encoding/decoding framework (Base16, Base32, Base64, SHA, HMAC-SHA, AES256, AEAD, PBKDF2, ECC, CRC32,
+  ChaCha20, Poly1305, Ed25519, X25519, ECDSA, RSA, ML-DSA, ML-KEM),
 * A composing stream framework (raw, files, buffers, pipes, sockets, encryption, decryption, LZMA compression, LZMA decompression),
 * Several concurrency tools (reference counters, counters, pools, fifos, arrays),
 * Process creation and pipes,
