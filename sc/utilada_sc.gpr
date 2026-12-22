@@ -1,0 +1,22 @@
+with "utilada_conf";
+with "utilada_sys";
+with "components-connections_server-http_server";
+with "components-connections_server-openssl";
+
+library project UtilAda_SC is
+   Version := UtilAda_Conf.Version;
+
+   for Source_Dirs use ("src");
+   for Library_Name use "utilada_sc";
+   for Library_Kind use UtilAda_Conf.Library_Type;
+   for Library_Version use "lib" & Project'Library_Name & ".so." & Version;
+
+   for Library_Dir use "../lib/utilada_sc/" & Project'Library_Kind;
+   for Object_Dir use "../obj/utilada_sc/" & Project'Library_Kind;
+
+   package Builder  renames UtilAda_Conf.Builder;
+   package Compiler renames UtilAda_Conf.Compiler;
+   package Ide      renames UtilAda_Conf.Ide;
+   package Binder   renames UtilAda_Sys.Binder;
+
+end UtilAda_SC;
