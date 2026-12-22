@@ -446,6 +446,61 @@ Secret : Util.Encoders.X25519.Shared_Key;
   Util.Encoders.X25519.Shared_Secret (Key, Peer_Pub_Key, Secret);
 ```
 
+## ECDSA digital signature over the NIST P-256 curve
+The `Util.Encoders.ECDSA` package implements the ECDSA digital signature
+algorithm defined by FIPS 186-5 / SEC 1 over the NIST P-256 curve
+(secp256r1, prime256v1).  The curve arithmetic is provided by the
+`Util.Encoders.P256` package, the SHA-256 hash function by the
+`Util.Encoders.SHA256` package and the deterministic nonce of RFC 6979
+uses HMAC-SHA-256 (`Util.Encoders.HMAC.SHA256`).  The implementation is
+written in pure Ada and does not depend on any external cryptographic
+library.
+
+An ECDSA private key is a 32-byte scalar `d` in the range [1, n-1] where
+`n` is the order of the P-256 base point.  The public key is the 65-byte
+uncompressed encoding of the curve point `[d]G` (`0x04 || X || Y`).
+A signature is the DER encoding of the `SEQUENCE { r, s }` integers
+(the format produced by `openssl dgst -sha256 -sign`); the raw
+64-byte `r || s` form is also accepted by `Verify`.
+
+The creation of a private key can be made by using a secure random
+generator (See `Util.Encoders.Random.Secure`):
+
+```Ada
+Key : Util.Encoders.ECDSA.Private_Key;
+...
+   Util.Encoders.ECDSA.Create_Private_Key (Gen, Key);
+```
+
+And from the private key, we can obtain the public key:
+
+```Ada
+Pub_Key : Util.Encoders.ECDSA.Public_Key
+   := Util.Encoders.ECDSA.Get_Public_Key (Key);
+```
+
+The signature is produced by the `Sign` function with the private key
+(the nonce is deterministic as specified by RFC 6979):
+
+```Ada
+S : constant Ada.Streams.Stream_Element_Array
+  := Util.Encoders.ECDSA.Sign (Key, Content);
+```
+
+And the verification is made by the `Verify` function with the public key:
+
+```Ada
+Ok : constant Boolean := Util.Encoders.ECDSA.Verify (Pub_Key, Content, S);
+```
+
+Keys can also be loaded from their DER encoded representation (the
+base64-decoded content of a PEM block) with the `Load_Private_Key` and
+`Load_Public_Key` functions; the raw 32-byte scalar and the raw point
+encoding are also accepted.  This allows keys produced by
+`openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256`
+(PKCS#8 *PRIVATE KEY*, SEC1 *EC PRIVATE KEY* and X.509
+*PUBLIC KEY*) to be used directly.
+
 ## RSA digital signature and encryption
 The `Util.Encoders.RSA` package implements the RSA algorithm defined by
 [RFC 8017](https://tools.ietf.org/html/rfc8017) (*PKCS #1: RSA Cryptography Specifications*) in pure Ada, without
@@ -488,6 +543,110 @@ Ok   : constant Boolean
 ```
 
 The biggest supported modulus is 4096-bit (512 bytes).
+
+## ML-DSA digital signature
+The `Util.Encoders.MLDSA` package implements the ML-DSA digital signature
+algorithm defined by [FIPS 204](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf) (*Module-Lattice-Based Digital Signature
+Standard*).  The implementation is written in pure Ada and does not
+depend on any external cryptographic library: the SHAKE hash functions are
+provided by the `Util.Encoders.SHA3` package and the arithmetic over the
+ring `R_q = Z_q[X]/(X^256 + 1)` is provided by the `Util.Encoders.MLDSA.Ring`
+child package.
+
+ML-DSA is defined for three parameter sets: ML-DSA-44, ML-DSA-65 and
+ML-DSA-87.  The size in bytes of the keys and signatures depends on the
+parameter set:
+
+| Parameter set | Public key | Private key | Signature |
+|---------------|-----------:|------------:|----------:|
+| ML-DSA-44     |       1312 |        2560 |      2420 |
+| ML-DSA-65     |       1952 |        4032 |      3309 |
+| ML-DSA-87     |       2592 |        4896 |      4627 |
+
+Only the ML-DSA-44 parameter set is currently supported.
+
+An ML-DSA private key is the bit-packed secret key (2560 bytes for
+ML-DSA-44) held in a `Secret_Key` so that it is safely erased when the
+object is destroyed.  The private key can be created from a random
+generator or from a 32-byte seed:
+
+```Ada
+Key : Util.Encoders.MLDSA.Private_Key;
+...
+   Util.Encoders.MLDSA.Create_Private_Key (Gen, Key);
+```
+
+And from the private key, we can obtain the public key:
+
+```Ada
+Pub_Key : constant Util.Encoders.MLDSA.Public_Key
+   := Util.Encoders.MLDSA.Get_Public_Key (Key);
+```
+
+The signature is produced by the deterministic `Sign` function
+(FIPS 204 with rnd = 0, so that signing the same message with the same
+key produces the same signature):
+
+```Ada
+S : constant Util.Encoders.MLDSA.Signature
+   := Util.Encoders.MLDSA.Sign (Key, Data);
+```
+
+And the verification is made by the `Verify` function with the public key:
+
+```Ada
+Ok : constant Boolean
+   := Util.Encoders.MLDSA.Verify (Pub_Key, Data, S);
+```
+
+## ML-KEM key encapsulation
+The `Util.Encoders.MLKEM` package implements the ML-KEM key encapsulation
+mechanism defined by [FIPS 203](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf) (*Module-Lattice-Based Key-Encapsulation
+Mechanism Standard*) in pure Ada, without any external cryptographic
+library: the polynomial ring arithmetic over Z_3329[X]/(X^256+1) with
+the NTT is provided by the child package `Util.Encoders.MLKEM.Ring` and
+the SHA3/SHAKE hash functions by the `Util.Encoders.SHA3` package.
+
+The package implements the ML-KEM-768 parameter set (FIPS 203, Table 1,
+NIST security level 3): a public key is 1184 bytes, a private key is
+2400 bytes, a ciphertext is 1088 bytes and the shared secret is 32 bytes.
+
+A new key pair is created from a secure random generator (the 32-byte
+seed `d` and the 32-byte value `z` are drawn from it, see [FIPS 203](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf) KeyGen):
+
+```Ada
+Key : Util.Encoders.MLKEM.Private_Key;
+...
+   Util.Encoders.MLKEM.Create_Private_Key (Gen, Key);
+```
+
+And from the private key, we can obtain the public key:
+
+```Ada
+Pub_Key : constant Util.Encoders.MLKEM.Public_Key
+  := Util.Encoders.MLKEM.Get_Public_Key (Key);
+```
+
+Encapsulation generates a random 32-byte message, encrypts it under the
+public key and returns the shared secret together with the ciphertext:
+
+```Ada
+K : Util.Encoders.MLKEM.Shared_Secret;
+C : Util.Encoders.MLKEM.Ciphertext;
+...
+   Util.Encoders.MLKEM.Encaps (Pub_Key, Gen, K, C);
+```
+
+Decapsulation recomputes the shared secret from the private key and the
+ciphertext (FIPS 203 Decaps, with implicit rejection):
+
+```Ada
+K : constant Util.Encoders.MLKEM.Shared_Secret
+  := Util.Encoders.MLKEM.Decaps (Key, C);
+```
+
+The private key is a limited type: it cannot be copied and its content is
+cleared when the object is destroyed.
 
 ## Error Correction Code
 The `Util.Encoders.ECC` package provides operations to support error correction codes.
