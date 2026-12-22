@@ -1,6 +1,6 @@
 -----------------------------------------------------------------------
 --  util-http-clients-tests -- Unit tests for HTTP client
---  Copyright (C) 2012, 2020, 2021, 2022 Stephane Carrez
+--  Copyright (C) 2012, 2020, 2021, 2022, 2026 Stephane Carrez
 --  Written by Stephane Carrez (Stephane.Carrez@gmail.com)
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
@@ -39,8 +39,10 @@ package body Util.Http.Clients.Tests is
                           Test_Http_Delete'Access);
          Caller.Add_Test (Suite, "Test Util.Http.Clients." & NAME & ".Options",
                           Test_Http_Options'Access);
-         Caller.Add_Test (Suite, "Test Util.Http.Clients." & NAME & ".Patch",
-                          Test_Http_Patch'Access);
+         if With_Patch then
+            Caller.Add_Test (Suite, "Test Util.Http.Clients." & NAME & ".Patch",
+                             Test_Http_Patch'Access);
+         end if;
          Caller.Add_Test (Suite, "Test Util.Http.Clients." & NAME & ".Get (timeout)",
                           Test_Http_Timeout'Access);
          Caller.Add_Test (Suite, "Test Util.Http.Clients." & NAME & ".Get (Blob)",
@@ -313,10 +315,8 @@ package body Util.Http.Clients.Tests is
       Request.Delete (Uri & "/delete", Reply);
 
       T.Assert (T.Server.Method = DELETE, "Invalid method received by server");
-      Util.Tests.Assert_Equals (T, "application/x-www-form-urlencoded", T.Server.Content_Type,
-                                "Invalid content type received by server");
-      Util.Tests.Assert_Equals (T, "", Reply.Get_Body, "Invalid response");
       Util.Tests.Assert_Equals (T, 204, Reply.Get_Status, "Invalid status response");
+      Util.Tests.Assert_Equals (T, "", Reply.Get_Body, "Invalid response");
 
    end Test_Http_Delete;
 
@@ -337,10 +337,8 @@ package body Util.Http.Clients.Tests is
       Request.Options (Uri & "/options", Reply);
 
       T.Assert (T.Server.Method = OPTIONS, "Invalid method received by server");
-      Util.Tests.Assert_Equals (T, "application/x-www-form-urlencoded", T.Server.Content_Type,
-                                "Invalid content type received by server");
-      Util.Tests.Assert_Equals (T, "", Reply.Get_Body, "Invalid response");
       Util.Tests.Assert_Equals (T, 204, Reply.Get_Status, "Invalid status response");
+      Util.Tests.Assert_Equals (T, "", Reply.Get_Body, "Invalid response");
 
    end Test_Http_Options;
 

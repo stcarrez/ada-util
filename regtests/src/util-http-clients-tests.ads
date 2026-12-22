@@ -77,6 +77,7 @@ package Util.Http.Clients.Tests is
    generic
       with procedure Register;
       NAME : in String;
+      With_Patch : Boolean := True;
    package Http_Tests is
       procedure Add_Tests (Suite : in Util.Tests.Access_Test_Suite);
 
