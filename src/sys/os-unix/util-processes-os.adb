@@ -49,6 +49,8 @@ package body Util.Processes.Os is
                    Proc    : in out Process'Class;
                    Timeout : in Duration) is
       pragma Unreferenced (Sys);
+      procedure Close_Input_Stream;
+      procedure Collect_Exit_Status;
 
       use type Util.Streams.Output_Stream_Access;
 

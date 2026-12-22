@@ -17,6 +17,10 @@ package body Util.Encoders.Ed25519 is
 
    use Util.Encoders.Curve25519;
 
+   procedure Check_Ed25519_OID (Data    : in Ada.Streams.Stream_Element_Array;
+                                Pos     : in out Ada.Streams.Stream_Element_Offset;
+                                Alg_End : in Ada.Streams.Stream_Element_Offset);
+
    --  A SHA-512 digest is a 64-byte array.
    subtype Digest is Util.Encoders.SHA512.Hash_Array;
 
