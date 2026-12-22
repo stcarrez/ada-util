@@ -7,8 +7,8 @@
 
 with Util.Beans.Objects;
 
---  The <b>Util.Beans.Basic.Ranges</b> generic package defines an object that holds
---  a range definition.  It implements the <b>List_Bean</b> interface which allows to
+--  The **Util.Beans.Basic.Ranges** generic package defines an object that holds
+--  a range definition.  It implements the **List_Bean** interface which allows to
 --  iterate over the values of the defined range.
 generic
    type T is (<>);
@@ -18,8 +18,8 @@ package Util.Beans.Basic.Ranges is
    --  ------------------------------
    --  Range of discrete values
    --  ------------------------------
-   --  The <b>Range_Bean</b> defines a discrete range.  It holds a lower and upper bound.
-   --  A current value is also used for the <b>List_Bean</b> interface to iterate over the range.
+   --  The **Range_Bean** defines a discrete range.  It holds a lower and upper bound.
+   --  A current value is also used for the **List_Bean** interface to iterate over the range.
    type Range_Bean is new Util.Beans.Basic.List_Bean with private;
    type Range_Bean_Access is access all Range_Bean'Class;
 

@@ -61,7 +61,7 @@ package Util.Properties.Bundles is
    --  ------------------------------
    --  Bundle loader
    --  ------------------------------
-   --  The <b>Loader</b> provides facilities for loading property bundles
+   --  The **Loader** provides facilities for loading property bundles
    --  and maintains a cache of bundles.  The cache is thread-safe but the returned
    --  bundles are not thread-safe.
    type Loader is limited private;

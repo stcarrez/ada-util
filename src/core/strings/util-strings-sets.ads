@@ -7,7 +7,7 @@
 with Ada.Strings.Hash;
 with Ada.Containers.Indefinite_Hashed_Sets;
 
---  The <b>Util.Strings.Sets</b> package provides an instantiation
+--  The **Util.Strings.Sets** package provides an instantiation
 --  of a hashed set with Strings.
 package Util.Strings.Sets is new Ada.Containers.Indefinite_Hashed_Sets
   (Element_Type        => String,

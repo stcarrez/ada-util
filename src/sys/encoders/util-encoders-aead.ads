@@ -21,8 +21,8 @@ private with Util.Encoders.Poly1305;
 --  * the message is encrypted with the keystream starting at counter 1,
 --  * the 128-bit tag authenticates the optional AAD and the ciphertext:
 --
---    <tt>AAD || pad16 || ciphertext || pad16 || u64le(len(AAD))
---                     || u64le(len(ciphertext))</tt>.
+--    `AAD || pad16 || ciphertext || pad16 || u64le(len(AAD))
+--                     || u64le(len(ciphertext))`.
 --
 --  The `Encoder` and `Decoder` types implement the `Util.Encoders.Transformer`
 --  interface (similar to AES and ChaCha20).  The `Encoder` streams the ciphertext
@@ -90,15 +90,15 @@ package Util.Encoders.AEAD with Preelaborate is
    --  ------------------------------
    --  AEAD encoder
    --  ------------------------------
-   --  This <b>Encoder</b> encrypts the binary input stream with ChaCha20 and
+   --  This **Encoder** encrypts the binary input stream with ChaCha20 and
    --  authenticates it with Poly1305.  `Transform` writes the ciphertext (same
    --  length as the input, no padding) and `Finish` writes the 16-byte tag.
    type Encoder is new Cipher and Util.Encoders.Transformer with private;
 
    Max_Finish_Size : constant := Tag_Size;
 
-   --  Encrypt the binary input stream represented by <b>Data</b> into
-   --  the output stream <b>Into</b>.  The output has the same length as
+   --  Encrypt the binary input stream represented by **Data** into
+   --  the output stream **Into**.  The output has the same length as
    --  the processed input.
    overriding
    procedure Transform (E       : in out Encoder;
@@ -108,8 +108,8 @@ package Util.Encoders.AEAD with Preelaborate is
                         Encoded : out    Ada.Streams.Stream_Element_Offset) with
       Pre => E.Has_Key and E.Has_Nonce;
 
-   --  Finish the encryption: write the 16-byte authentication tag in <b>Into</b>
-   --  and set <b>Last</b> to the last tag position.
+   --  Finish the encryption: write the 16-byte authentication tag in **Into**
+   --  and set **Last** to the last tag position.
    overriding
    procedure Finish (E    : in out Encoder;
                      Into : in out Ada.Streams.Stream_Element_Array;
@@ -119,14 +119,14 @@ package Util.Encoders.AEAD with Preelaborate is
    --  ------------------------------
    --  AEAD decoder
    --  ------------------------------
-   --  This <b>Decoder</b> verifies and decrypts a binary input stream produced
-   --  by the <b>Encoder</b>.  The input stream is the concatenation of the
+   --  This **Decoder** verifies and decrypts a binary input stream produced
+   --  by the **Encoder**.  The input stream is the concatenation of the
    --  ciphertext and the 16-byte tag: `Transform` decrypts the ciphertext and
    --  holds back the last 16 bytes, and `Finish` verifies the tag.
    type Decoder is new Cipher and Util.Encoders.Transformer with private;
 
-   --  Decrypt the binary input stream represented by <b>Data</b> into
-   --  the output stream <b>Into</b>.  The last 16 bytes of the whole input
+   --  Decrypt the binary input stream represented by **Data** into
+   --  the output stream **Into**.  The last 16 bytes of the whole input
    --  stream are the authentication tag and are not decrypted.
    overriding
    procedure Transform (E       : in out Decoder;
@@ -137,7 +137,7 @@ package Util.Encoders.AEAD with Preelaborate is
       Pre => E.Has_Key and E.Has_Nonce;
 
    --  Verify the authentication tag (the last 16 bytes received by `Transform`).
-   --  Raises <b>Encoding_Error</b> when the tag is missing or invalid.
+   --  Raises **Encoding_Error** when the tag is missing or invalid.
    --  No output is produced.
    overriding
    procedure Finish (E    : in out Decoder;

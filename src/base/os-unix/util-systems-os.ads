@@ -11,7 +11,7 @@ with Interfaces.C.Strings;
 with Util.Systems.Constants;
 with Util.Systems.Types;
 
---  The <b>Util.Systems.Os</b> package defines various types and operations which are specific
+--  The **Util.Systems.Os** package defines various types and operations which are specific
 --  to the OS (Unix).
 package Util.Systems.Os with Preelaborate is
 
@@ -109,7 +109,7 @@ package Util.Systems.Os with Preelaborate is
                         Envp : in Ptr_Array) return Integer
      with Import => True, Convention => C, Link_Name => SYMBOL_PREFIX & "execve";
 
-   --  Wait for the process <b>Pid</b> to finish and return
+   --  Wait for the process **Pid** to finish and return
    function Sys_Waitpid (Pid     : in Integer;
                          Status  : in System.Address;
                          Options : in Integer) return Integer
@@ -141,7 +141,7 @@ package Util.Systems.Os with Preelaborate is
    function Sys_Pipe (Fds : in System.Address) return Integer
      with Import => True, Convention => C, Link_Name => SYMBOL_PREFIX & "pipe";
 
-   --  Make <b>fd2</b> the copy of <b>fd1</b>
+   --  Make **fd2** the copy of **fd1**
    function Sys_Dup2 (Fd1, Fd2 : in File_Type) return Integer
      with Import => True, Convention => C, Link_Name => SYMBOL_PREFIX & "dup2";
 

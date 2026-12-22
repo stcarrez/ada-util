@@ -52,7 +52,7 @@ package Util.Beans.Basic is
    --  ------------------------------
    --  List of objects
    --  ------------------------------
-   --  The <b>List_Bean</b> interface gives access to a list of objects.
+   --  The **List_Bean** interface gives access to a list of objects.
    type List_Bean is limited interface and Readonly_Bean;
    type List_Bean_Access is access all List_Bean'Class;
 
@@ -69,8 +69,8 @@ package Util.Beans.Basic is
    --  ------------------------------
    --  Arrays of objects
    --  ------------------------------
-   --  The <tt>Array_Bean</tt> interface gives access to an array of objects.
-   --  Unlike the <tt>List_Bean</tt> interface, it does not maintain any current position.
+   --  The `Array_Bean` interface gives access to an array of objects.
+   --  Unlike the `List_Bean` interface, it does not maintain any current position.
    --  The drawback is that there is no current row concept and a position must be specified
    --  to return a given row.
    type Array_Bean is limited interface and Readonly_Bean;

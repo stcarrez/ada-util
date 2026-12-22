@@ -46,7 +46,7 @@ package Util.Encoders.Base32 with Preelaborate is
                      Into : in out Ada.Streams.Stream_Element_Array;
                      Last : in out Ada.Streams.Stream_Element_Offset);
 
-   --  Set the encoder to use the base64 URL alphabet when <b>Mode</b> is True.
+   --  Set the encoder to use the base64 URL alphabet when **Mode** is True.
    --  The URL alphabet uses the '-' and '_' instead of the '+' and '/' characters.
    procedure Set_URL_Mode (E    : in out Encoder;
                            Mode : in Boolean);
@@ -85,7 +85,7 @@ package Util.Encoders.Base32 with Preelaborate is
                      Into : in out Ada.Streams.Stream_Element_Array;
                      Last : in out Ada.Streams.Stream_Element_Offset);
 
-   --  Set the decoder to use the base32 URL alphabet when <b>Mode</b> is True.
+   --  Set the decoder to use the base32 URL alphabet when **Mode** is True.
    procedure Set_URL_Mode (E    : in out Decoder;
                            Mode : in Boolean);
 

@@ -7,14 +7,14 @@
 
 with Ada.Finalization;
 
---  The <b>Util.Concurrent.Pools</b> generic defines a pool of objects which
+--  The **Util.Concurrent.Pools** generic defines a pool of objects which
 --  can be shared by multiple threads.  First, the pool is configured to have
---  a number of objects by using the <b>Set_Size</b> procedure.  Then, a thread
---  that needs an object uses the <b>Get_Instance</b> to get an object.
+--  a number of objects by using the **Set_Size** procedure.  Then, a thread
+--  that needs an object uses the **Get_Instance** to get an object.
 --  The object is removed from the pool.  As soon as the thread has finished,
---  it puts back the object in the pool using the <b>Release</b> procedure.
+--  it puts back the object in the pool using the **Release** procedure.
 --
---  The <b>Get_Instance</b> entry will block until an object is available.
+--  The **Get_Instance** entry will block until an object is available.
 generic
    type Element_Type is private;
 package Util.Concurrent.Pools is
@@ -54,7 +54,7 @@ package Util.Concurrent.Pools is
 private
 
    --  To store the pool elements, we use an array which is allocated dynamically
-   --  by the <b>Set_Size</b> protected operation.  The generated code is smaller
+   --  by the **Set_Size** protected operation.  The generated code is smaller
    --  compared to the use of Ada vectors container.
    type Element_Array is array (Positive range <>) of Element_Type;
    type Element_Array_Access is access all Element_Array;

@@ -7,6 +7,7 @@
 
 with Interfaces;
 with Util.Encoders.Curve25519;
+with Util.Encoders.DER;
 with Util.Encoders.SHA512;
 
 package body Util.Encoders.Ed25519 is
@@ -458,5 +459,131 @@ package body Util.Encoders.Ed25519 is
          end;
       end;
    end Verify;
+
+
+   --  ================ DER (ASN.1) encoded keys ================
+   --  Same TLV reader as in Util.Encoders.RSA: recognizes the PKCS#8
+   --  PrivateKeyInfo and the X.509 SubjectPublicKeyInfo wrappers that carry
+   --  an Ed25519 key (OID 1.3.101.112).
+
+   subtype Byte is Ada.Streams.Stream_Element;
+
+   --  DER OID 1.3.101.112 (Ed25519).
+   Ed25519_OID : constant Ada.Streams.Stream_Element_Array := [16#2B#, 16#65#, 16#70#];
+
+   --  Check that the algorithm OID at <b>Pos</b> is Ed25519 and skip the
+   --  optional algorithm parameters up to <b>Alg_End</b>.
+   procedure Check_Ed25519_OID (Data    : in Ada.Streams.Stream_Element_Array;
+                               Pos     : in out Ada.Streams.Stream_Element_Offset;
+                               Alg_End : in Ada.Streams.Stream_Element_Offset) is
+      Tag : Byte;
+      Len : Ada.Streams.Stream_Element_Offset;
+   begin
+      DER.Get_Header (Data, Pos, Tag, Len);
+      if Tag /= 16#06# or else Data (Pos .. Pos + Len - 1) /= Ed25519_OID then
+         raise Encoding_Error with "Not an Ed25519 key (unsupported algorithm OID)";
+      end if;
+      Pos := Pos + Len;
+      if Pos <= Alg_End then  --  skip the algorithm parameters
+         DER.Get_Header (Data, Pos, Tag, Len);
+         Pos := Pos + Len;
+      end if;
+   end Check_Ed25519_OID;
+
+   function Load_Private_Key (Data : in Ada.Streams.Stream_Element_Array) return Private_Key is
+      Pos : Ada.Streams.Stream_Element_Offset := Data'First;
+      Tag : Byte;
+      Len : Ada.Streams.Stream_Element_Offset;
+   begin
+      if Data'Length = Key_Size then
+         --  Raw 32-byte seed.
+         return Key : Private_Key do
+            Key.Secret := Data;
+         end return;
+      end if;
+      --  PKCS#8 PrivateKeyInfo: SEQUENCE { version, AlgorithmIdentifier, OCTET STRING }
+      DER.Get_Header (Data, Pos, Tag, Len);
+      if Tag /= 16#30# then
+         raise Encoding_Error with "Invalid Ed25519 private key: expected SEQUENCE";
+      end if;
+      if Len = 0 or else Pos + Len - 1 /= Data'Last then
+         raise Encoding_Error with "Trailing data after the Ed25519 private key";
+      end if;
+      DER.Get_Header (Data, Pos, Tag, Len);  --  version INTEGER
+      if Tag /= 16#02# or else Len /= 1 or else Data (Pos) /= 0 then
+         raise Encoding_Error with "Unsupported Ed25519 key version";
+      end if;
+      Pos := Pos + Len;
+      DER.Get_Header (Data, Pos, Tag, Len);  --  AlgorithmIdentifier SEQUENCE
+      if Tag /= 16#30# then
+         raise Encoding_Error with "Invalid PKCS#8 AlgorithmIdentifier";
+      end if;
+      declare
+         Alg_End : constant Ada.Streams.Stream_Element_Offset := Pos + Len - 1;
+      begin
+         Check_Ed25519_OID (Data, Pos, Alg_End);
+      end;
+      DER.Get_Header (Data, Pos, Tag, Len);  --  privateKey OCTET STRING
+      if Tag /= 16#04# then
+         raise Encoding_Error with "Invalid PKCS#8 key: expected OCTET STRING";
+      end if;
+      --  The privateKey content is a nested OCTET STRING holding the 32-byte seed.
+      declare
+         P : Ada.Streams.Stream_Element_Offset := Pos;
+         T : Byte;
+         L : Ada.Streams.Stream_Element_Offset;
+      begin
+         DER.Get_Header (Data, P, T, L);
+         if T /= 16#04# or else L /= Key_Size then
+            raise Encoding_Error with "Invalid Ed25519 private key: bad seed OCTET STRING";
+         end if;
+         return Key : Private_Key do
+            Key.Secret := Data (P .. P + L - 1);
+         end return;
+      end;
+   end Load_Private_Key;
+
+   function Load_Public_Key (Data : in Ada.Streams.Stream_Element_Array) return Public_Key is
+      Pos : Ada.Streams.Stream_Element_Offset := Data'First;
+      Tag : Byte;
+      Len : Ada.Streams.Stream_Element_Offset;
+   begin
+      if Data'Length = Key_Size then
+         --  Raw 32-byte public key.
+         declare
+            R : Public_Key;
+         begin
+            R := Data;
+            return R;
+         end;
+      end if;
+      --  X.509 SubjectPublicKeyInfo: SEQUENCE { AlgorithmIdentifier, BIT STRING }
+      DER.Get_Header (Data, Pos, Tag, Len);
+      if Tag /= 16#30# then
+         raise Encoding_Error with "Invalid Ed25519 public key: expected SEQUENCE";
+      end if;
+      if Len = 0 or else Pos + Len - 1 /= Data'Last then
+         raise Encoding_Error with "Trailing data after the Ed25519 public key";
+      end if;
+      DER.Get_Header (Data, Pos, Tag, Len);  --  AlgorithmIdentifier SEQUENCE
+      if Tag /= 16#30# then
+         raise Encoding_Error with "Invalid SubjectPublicKeyInfo AlgorithmIdentifier";
+      end if;
+      declare
+         Alg_End : constant Ada.Streams.Stream_Element_Offset := Pos + Len - 1;
+      begin
+         Check_Ed25519_OID (Data, Pos, Alg_End);
+      end;
+      DER.Get_Header (Data, Pos, Tag, Len);  --  subjectPublicKey BIT STRING
+      if Tag /= 16#03# or else Len /= Key_Size + 1 or else Data (Pos) /= 0 then
+         raise Encoding_Error with "Invalid SubjectPublicKeyInfo: bad BIT STRING";
+      end if;
+      declare
+         R : Public_Key;
+      begin
+         R := Data (Pos + 1 .. Pos + Len - 1);
+         return R;
+      end;
+   end Load_Public_Key;
 
 end Util.Encoders.Ed25519;

@@ -79,7 +79,7 @@ package Util.Commands.Drivers is
 
    --  Print a message for the command.  The level indicates whether the message is an error,
    --  warning or informational.  The command name can be used to known the originator.
-   --  The <tt>Log</tt> operation is redirected to the driver's <tt>Log</tt> procedure.
+   --  The `Log` operation is redirected to the driver's `Log` procedure.
    procedure Log (Command : in Command_Type;
                   Level   : in Util.Log.Level_Type;
                   Name    : in String;

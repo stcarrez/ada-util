@@ -11,7 +11,7 @@ package Util.Beans.Objects.Records is
 
    type Element_Type_Access is access all Element_Type;
 
-   --  Create an object which holds a record of the type <b>Element_Type</b>.
+   --  Create an object which holds a record of the type **Element_Type**.
    function Create return Object;
 
    --  Create an object which is initialized with the given value.

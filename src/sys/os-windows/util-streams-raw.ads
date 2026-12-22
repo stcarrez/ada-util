@@ -9,8 +9,8 @@ with Ada.Finalization;
 with Util.Systems.Os;
 with Util.Systems.Types;
 
---  The <b>Util.Streams.Raw</b> package provides a stream directly on top of
---  file system operations <b>ReadFile</b> and <b>WriteFile</b>.
+--  The **Util.Streams.Raw** package provides a stream directly on top of
+--  file system operations **ReadFile** and **WriteFile**.
 package Util.Streams.Raw is
 
    subtype File_Type is Util.Systems.Os.File_Type;
@@ -18,7 +18,7 @@ package Util.Streams.Raw is
    --  -----------------------
    --  File stream
    --  -----------------------
-   --  The <b>Raw_Stream</b> is an output/input stream that reads or writes
+   --  The **Raw_Stream** is an output/input stream that reads or writes
    --  into a file-based stream.
    type Raw_Stream is new Ada.Finalization.Limited_Controlled and Output_Stream
      and Input_Stream with private;
@@ -45,7 +45,7 @@ package Util.Streams.Raw is
                     Buffer : in Ada.Streams.Stream_Element_Array);
 
    --  Read into the buffer as many bytes as possible and return in
-   --  <b>last</b> the position of the last byte read.
+   --  **last** the position of the last byte read.
    overriding
    procedure Read (Stream : in out Raw_Stream;
                    Into   : out Ada.Streams.Stream_Element_Array;

@@ -8,7 +8,7 @@
 with Ada.Strings.Unbounded;
 with Ada.Containers.Doubly_Linked_Lists;
 
---  The <b>Util.Events.Channels</b> package implements a publish/subscribe event
+--  The **Util.Events.Channels** package implements a publish/subscribe event
 --  channel.  It is inspired from Event pattern and CosEvent service.
 package Util.Events.Channels is
 
@@ -45,12 +45,12 @@ package Util.Events.Channels is
      function (Name : String) return Channel_Access;
 
    --  Create an event channel with the given name.  The type of channel
-   --  is controlled by <b>Kind</b>.
+   --  is controlled by **Kind**.
    function Create (Name : String;
                     Kind : String) return Channel_Access;
 
    --  Create an event channel that post the event immediately.
-   --  This is similar to calling <b>Create</b> with <b>"direct"</b> as kind.
+   --  This is similar to calling **Create** with **"direct"** as kind.
    function Create_Direct_Channel (Name : String) return Channel_Access;
 
 private

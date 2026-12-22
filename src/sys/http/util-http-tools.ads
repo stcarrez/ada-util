@@ -8,7 +8,7 @@
 package Util.Http.Tools is
 
    --  Save the content stored in the HTTP response into a file.
-   --  The response headers are saved only when <b>Save_Headers</b> is true.
+   --  The response headers are saved only when **Save_Headers** is true.
    procedure Save_Response (Path         : in String;
                             Response     : in Abstract_Response'Class;
                             Save_Headers : in Boolean := False);

@@ -8,7 +8,7 @@
 with Util.Strings.Vectors;
 with Util.Streams.Texts;
 
---  The <b>Util.Serialize.IO.CSV</b> package allows to read and write CSV files.
+--  The **Util.Serialize.IO.CSV** package allows to read and write CSV files.
 --
 --  See RFC 4180 - Common Format and MIME Type for Comma-Separated Values (CSV) Files
 package Util.Serialize.IO.CSV is
@@ -19,7 +19,7 @@ package Util.Serialize.IO.CSV is
    --  ------------------------------
    --  CSV Output Stream
    --  ------------------------------
-   --  The <b>Output_Stream</b> provides methods for creating a CSV output stream.
+   --  The **Output_Stream** provides methods for creating a CSV output stream.
    --  The stream object takes care of the CSV escape rules.
    type Output_Stream is
      new Util.Streams.Texts.Print_Stream and Util.Serialize.IO.Output_Stream with private;
@@ -131,7 +131,7 @@ package Util.Serialize.IO.CSV is
    --  ------------------------------
    --  CSV Parser
    --  ------------------------------
-   --  The <b>Parser</b> type is a CSV parser which allows to map CVS rows directly
+   --  The **Parser** type is a CSV parser which allows to map CVS rows directly
    --  in Ada records.
    type Parser is new Serialize.IO.Parser with private;
 
@@ -142,7 +142,7 @@ package Util.Serialize.IO.CSV is
 
    --  Set the cell value at the given row and column.
    --  The default implementation finds the column header name and
-   --  invokes <b>Write_Entity</b> with the header name and the value.
+   --  invokes **Write_Entity** with the header name and the value.
    procedure Set_Cell (Handler : in out Parser;
                        Value   : in String;
                        Row     : in Row_Type;

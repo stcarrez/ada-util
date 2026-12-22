@@ -15,7 +15,7 @@ package Util.Serialize.IO.JSON is
    --  ------------------------------
    --  JSON Output Stream
    --  ------------------------------
-   --  The <b>Output_Stream</b> provides methods for creating a JSON output stream.
+   --  The **Output_Stream** provides methods for creating a JSON output stream.
    --  The stream object takes care of the JSON escape rules.
    type Output_Stream is limited new Util.Serialize.IO.Output_Stream with private;
 

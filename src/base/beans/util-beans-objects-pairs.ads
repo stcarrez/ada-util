@@ -9,7 +9,7 @@ with Util.Beans.Basic;
 
 package Util.Beans.Objects.Pairs is
 
-   --  The <tt>Pair</tt> type is a bean that contains two values named first/key and
+   --  The `Pair` type is a bean that contains two values named first/key and
    --  second/value.
    type Pair is new Util.Beans.Basic.Bean with record
       First  : Object;

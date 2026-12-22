@@ -10,8 +10,8 @@ with Ada.Containers;
 with Ada.Containers.Vectors;
 with Util.Beans.Objects;
 
---  The <b>Util.Beans.Basic.Lists</b> generic package implements a list of
---  elements that can be accessed through the <b>List_Bean</b> interface.
+--  The **Util.Beans.Basic.Lists** generic package implements a list of
+--  elements that can be accessed through the **List_Bean** interface.
 generic
    type Element_Type is new Util.Beans.Basic.Readonly_Bean with private;
 package Util.Beans.Basic.Lists is
@@ -23,7 +23,7 @@ package Util.Beans.Basic.Lists is
                                  Index_Type   => Positive);
 
    --  The list of elements is defined in a public part so that applications
-   --  can easily add or remove elements in the target list.  The <b>List_Bean</b>
+   --  can easily add or remove elements in the target list.  The **List_Bean**
    --  type holds the real implementation with the private parts.
    type Abstract_List_Bean is abstract new Ada.Finalization.Controlled
      and Util.Beans.Basic.List_Bean with record
@@ -33,7 +33,7 @@ package Util.Beans.Basic.Lists is
    --  ------------------------------
    --  List of objects
    --  ------------------------------
-   --  The <b>List_Bean</b> type gives access to a list of objects.
+   --  The **List_Bean** type gives access to a list of objects.
    type List_Bean is new Abstract_List_Bean with private;
    type List_Bean_Access is access all List_Bean'Class;
 

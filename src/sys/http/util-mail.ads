@@ -7,7 +7,7 @@
 with Ada.Strings.Unbounded;
 
 --  == Introduction ==
---  The <tt>Util.Mail</tt> package provides various operations related to sending email.
+--  The `Util.Mail` package provides various operations related to sending email.
 
 package Util.Mail is
 

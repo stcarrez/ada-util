@@ -9,7 +9,7 @@ with Util.Serialize.IO;
 with Util.Http.Clients;
 with Util.Serialize.Mappers.Record_Mapper;
 
---  The <b>Util.Http.Rest</b> package defines a REST client type which helps in writing
+--  The **Util.Http.Rest** package defines a REST client type which helps in writing
 --  REST client APIs.  A REST client is similar to an HTTP client but it provides additional
 --  operations that are useful in REST APIs.
 package Util.Http.Rest is
@@ -19,7 +19,7 @@ package Util.Http.Rest is
    --  -----------------------
    type Client is new Util.Http.Clients.Client with private;
 
-   --  Execute an HTTP GET operation using the <b>Http</b> client on the given <b>URI</b>.
+   --  Execute an HTTP GET operation using the **Http** client on the given **URI**.
    --  Upon successful reception of the response, parse the JSON result and populate the
    --  serialization context associated with the parser.
    procedure Get (Http   : in out Client;
@@ -27,9 +27,9 @@ package Util.Http.Rest is
                   Parser : in out Util.Serialize.IO.Parser'Class;
                   Sink   : in out Util.Serialize.IO.Reader'Class);
 
-   --  Execute an HTTP GET operation on the given <b>URI</b> and parse the JSON response
-   --  into the target object referred to by <b>Into</b> by using the mapping described
-   --  in <b>Mapping</b>.
+   --  Execute an HTTP GET operation on the given **URI** and parse the JSON response
+   --  into the target object referred to by **Into** by using the mapping described
+   --  in **Mapping**.
    generic
       --  Package that maps the element into a record.
       with package Element_Mapper is

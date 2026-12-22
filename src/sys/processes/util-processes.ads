@@ -31,9 +31,9 @@ package Util.Processes is
    --    <dt>WRITE</dt>
    --    <dd>a pipe is created to write on the process standard input.</dd>
    --    <dt>READ_WRITE</dt>
-   --    <dd>Combines the <b>READ</b> and <b>WRITE</b> modes.</dd>
+   --    <dd>Combines the **READ** and **WRITE** modes.</dd>
    --    <dt>READ_WRITE_ALL</dt>
-   --    <dd>Combines the <b>READ_ALL</b> and <b>WRITE</b> modes.</dd>
+   --    <dd>Combines the **READ_ALL** and **WRITE** modes.</dd>
    --    <dt>READ_WRITE_ALL_SEPARATE</dt>
    --    <dd>3 pipes are created for the input, output and error</dd>
    --  </dl>
@@ -56,31 +56,31 @@ package Util.Processes is
 
    --  Before launching the process, redirect the input stream of the process
    --  to the specified file.
-   --  Raises <b>Invalid_State</b> if the process is running.
+   --  Raises **Invalid_State** if the process is running.
    procedure Set_Input_Stream (Proc : in out Process;
                                File : in String);
 
    --  Set the output stream of the process.
-   --  Raises <b>Invalid_State</b> if the process is running.
+   --  Raises **Invalid_State** if the process is running.
    procedure Set_Output_Stream (Proc   : in out Process;
                                 File   : in String;
                                 Append : in Boolean := False);
 
    --  Set the error stream of the process.
-   --  Raises <b>Invalid_State</b> if the process is running.
+   --  Raises **Invalid_State** if the process is running.
    procedure Set_Error_Stream (Proc   : in out Process;
                                File   : in String;
                                Append : in Boolean := False);
 
    --  Set the working directory that the process will use once it is created.
-   --  The directory must exist or the <b>Invalid_Directory</b> exception will be raised.
+   --  The directory must exist or the **Invalid_Directory** exception will be raised.
    procedure Set_Working_Directory (Proc : in out Process;
                                     Path : in String);
 
    --  Set the shell executable path to use to launch a command.  The default on Unix is
    --  the /bin/sh command.  Argument splitting is done by the /bin/sh -c command.
    --  When setting an empty shell command, the argument splitting is done by the
-   --  <tt>Spawn</tt> procedure.
+   --  `Spawn` procedure.
    procedure Set_Shell (Proc  : in out Process;
                         Shell : in String);
 
@@ -88,12 +88,12 @@ package Util.Processes is
    procedure Set_Allocate_TTY (Proc     : in out Process;
                                Allocate : in Boolean := True);
 
-   --  Set the size of the terminal allocated by <tt>Set_Allocate_TTY</tt>:
+   --  Set the size of the terminal allocated by `Set_Allocate_TTY`:
    --  some programs query their terminal size and misbehave when it is
    --  unset (0x0). The size is applied on the pseudo terminal before the
    --  process is created. It is ignored when no pseudo terminal is
    --  allocated, and on Windows where no pseudo terminal is allocated.
-   --  Raises <b>Invalid_State</b> if the process is running.
+   --  Raises **Invalid_State** if the process is running.
    procedure Set_Terminal_Size (Proc : in out Process;
                                  Rows  : in Positive;
                                  Cols  : in Positive);
@@ -103,7 +103,7 @@ package Util.Processes is
                         Fd    : in File_Type);
 
    --  Append the argument to the current process argument list.
-   --  Raises <b>Invalid_State</b> if the process is running.
+   --  Raises **Invalid_State** if the process is running.
    procedure Append_Argument (Proc : in out Process;
                               Arg  : in String);
 
@@ -140,13 +140,13 @@ package Util.Processes is
    --  Wait for the process to terminate.
    procedure Wait (Proc : in out Process);
 
-   --  Wait for the process to terminate, at most <b>Timeout</b> seconds.
-   --  A negative timeout waits for the process termination, as <tt>Wait</tt>
+   --  Wait for the process to terminate, at most **Timeout** seconds.
+   --  A negative timeout waits for the process termination, as `Wait`
    --  does. Otherwise, the call returns when the process is terminated and
    --  reaped, or when the timeout has elapsed: the process may then still
-   --  be running, and <tt>Is_Running</tt> returns True. A zero timeout only
+   --  be running, and `Is_Running` returns True. A zero timeout only
    --  checks the process termination, without blocking. When the process
-   --  is reaped, its exit status is available through <tt>Get_Exit_Status</tt>.
+   --  is reaped, its exit status is available through `Get_Exit_Status`.
    --  On a timeout elapse, the process standard input is left open, so that
    --  a caller only checking the termination does not cut the process input;
    --  it is closed once the process is reaped.
@@ -182,7 +182,7 @@ private
    type File_Type_Array is array (Positive range <>) of File_Type;
    type File_Type_Array_Access is access all File_Type_Array;
 
-   --  The <b>System_Process</b> interface is specific to the system.  On Unix, it holds the
+   --  The **System_Process** interface is specific to the system.  On Unix, it holds the
    --  process identifier.  On Windows, more information is necessary, including the process
    --  and thread handles.  It's a little bit overkill to setup an interface for this but
    --  it looks cleaner than having specific system fields here.

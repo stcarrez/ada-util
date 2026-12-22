@@ -7,7 +7,7 @@
 with Ada.Characters.Handling;
 with Util.Texts.Transforms;
 
---  The <b>Util.Strings.Builders.Transforms</b> package provides an instantiation
+--  The **Util.Strings.Builders.Transforms** package provides an instantiation
 --  of the text transformation operations for the Builder type.
 package Util.Strings.Builders.Transforms is
   new Util.Texts.Transforms (Stream => Builder,

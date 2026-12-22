@@ -55,7 +55,7 @@ package Util.Encoders.Poly1305 with Preelaborate is
    procedure Update (Ctx  : in out Context;
                      Data : in Ada.Streams.Stream_Element_Array);
 
-   --  Finish the computation and return the 128-bit tag in <b>Tag</b>.
+   --  Finish the computation and return the 128-bit tag in **Tag**.
    procedure Finish (Ctx : in out Context;
                      Tag : out Ada.Streams.Stream_Element_Array) with
       Pre => Tag'Length = Tag_Size;

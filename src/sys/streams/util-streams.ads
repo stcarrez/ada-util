@@ -43,7 +43,7 @@ package Util.Streams is
    --  -----------------------
    --  Output stream
    --  -----------------------
-   --  The <b>Output_Stream</b> is an interface that accepts output bytes
+   --  The **Output_Stream** is an interface that accepts output bytes
    --  and sends them to a sink.
    type Output_Stream is limited interface;
    type Output_Stream_Access is access all Output_Stream'Class;
@@ -61,13 +61,13 @@ package Util.Streams is
    --  -----------------------
    --  Input stream
    --  -----------------------
-   --  The <b>Input_Stream</b> is the interface that reads input bytes
+   --  The **Input_Stream** is the interface that reads input bytes
    --  from a source and returns them.
    type Input_Stream is limited interface;
    type Input_Stream_Access is access all Input_Stream'Class;
 
    --  Read into the buffer as many bytes as possible and return in
-   --  <b>last</b> the position of the last byte read.
+   --  **last** the position of the last byte read.
    procedure Read (Stream : in out Input_Stream;
                    Into   : out Ada.Streams.Stream_Element_Array;
                    Last   : out Ada.Streams.Stream_Element_Offset) is abstract;
@@ -105,7 +105,7 @@ package Util.Streams is
 
    --  Notes:
    --  ------
-   --  The <b>Ada.Streams.Root_Stream_Type</b> implements the <b>Output_Stream</b>
-   --  and <b>Input_Stream</b>.  It is however not easy to use for composing various
+   --  The **Ada.Streams.Root_Stream_Type** implements the **Output_Stream**
+   --  and **Input_Stream**.  It is however not easy to use for composing various
    --  stream behaviors.
 end Util.Streams;

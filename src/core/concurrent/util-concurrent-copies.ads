@@ -10,14 +10,14 @@ package Util.Concurrent.Copies is
 
    pragma Preelaborate;
 
-   --  The <b>Atomic</b> protected type defines an element which can be obtained
+   --  The **Atomic** protected type defines an element which can be obtained
    --  and changed atomically.  The default Ada construct:
    --
    --     Val1 := Val2;
    --
    --  does not guarantee atomicity of the copy (assignment) and the possible
-   --  invocation of the <b>Adjust</b> operation on Val1.
-   --  Atomicity is achieved by this protected type through the <b>Get</b> and <b>Set</b>
+   --  invocation of the **Adjust** operation on Val1.
+   --  Atomicity is achieved by this protected type through the **Get** and **Set**
    --  methods.
    protected type Atomic is
 

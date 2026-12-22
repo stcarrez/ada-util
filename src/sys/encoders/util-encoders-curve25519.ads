@@ -7,6 +7,7 @@
 
 with Ada.Streams;
 with Interfaces;
+with Util.Encoders.Limbs;
 
 --  Big number arithmetic over the prime field GF(2^255 - 19)
 --  This private package provides the big number arithmetic shared by the
@@ -21,10 +22,10 @@ private package Util.Encoders.Curve25519 with Preelaborate is
    use type Interfaces.Unsigned_32;
 
    --  A 256-bit number held as 8 little-endian 32-bit limbs.
-   type Limbs8 is array (0 .. 7) of Interfaces.Unsigned_32;
+   subtype Limbs8 is Util.Encoders.Limbs.Limbs8;
 
    --  A 512-bit number held as 17 little-endian 32-bit limbs.
-   type Wide17 is array (0 .. 16) of Interfaces.Unsigned_32;
+   subtype Wide17 is Util.Encoders.Limbs.Wide17;
 
    --  A field element of GF(2^255 - 19), kept reduced in the range [0, p).
    type Fe is new Limbs8;
@@ -46,7 +47,7 @@ private package Util.Encoders.Curve25519 with Preelaborate is
    function Fe_From_U64 (V : Interfaces.Unsigned_64) return Fe;
 
    --  Returns True when A >= B.
-   function Fe_Ge (A, B : Fe) return Boolean;
+   function Fe_Ge (A, B : Fe) return Boolean is (Limbs.Ge (Limbs8 (A), Limbs8 (B)));
 
    --  If A >= p, returns A - p, otherwise returns A unchanged.
    function Fe_Cond_Sub_P (A : Fe) return Fe;
@@ -59,7 +60,7 @@ private package Util.Encoders.Curve25519 with Preelaborate is
 
    --  Schoolbook 256x256 -> 512 multiplication on 32-bit limbs with a 64-bit
    --  accumulator.
-   function Mul_Wide (A, B : Limbs8) return Wide17;
+   function Mul_Wide (A, B : Limbs8) return Wide17 renames Util.Encoders.Limbs.Mul_Wide;
 
    --  Reduce a 512-bit number modulo p using 2^256 = 38 (mod p).
    function Fe_Reduce_Wide (C : Wide17) return Fe;
@@ -71,7 +72,7 @@ private package Util.Encoders.Curve25519 with Preelaborate is
    function Fe_Pow (B : Fe; E : Fe) return Fe;
 
    --  A^(p-2) = A^-1 in the field.
-   function Fe_Inv (A : Fe) return Fe;
+   function Fe_Inv (A : Fe) return Fe is (Fe_Pow (A, Exp_P_Minus_2));
 
    --  Decode a 32-byte little-endian field element, clearing the top bit.
    --  The result is not reduced modulo p.

@@ -92,7 +92,7 @@ package Util.Measures is
    --  The measure set represent a collection of measures each of them being
    --  associated with a same name.  Several measure sets can be created to
    --  collect different kinds of runtime information.  The measure set can be
-   --  set on a per-thread data and every call to <b>Report</b> will be
+   --  set on a per-thread data and every call to **Report** will be
    --  associated with that measure set.
    --
    --  Measure set are thread-safe.
@@ -135,7 +135,7 @@ package Util.Measures is
    --  ------------------------------
    --  The stamp marks the beginning of a measure when the variable of such
    --  type is declared.  The measure represents the time that elapsed between
-   --  the stamp creation and when the <b>Report</b> method is called.
+   --  the stamp creation and when the **Report** method is called.
    type Stamp is limited private;
 
    --  Report the time spent between the stamp creation and this method call.
@@ -154,7 +154,7 @@ package Util.Measures is
 
    --  Report the time spent between the stamp creation and this method call.
    --  The report is written in the file with the given title.  The duration is
-   --  expressed in the unit defined in <tt>Unit</tt>.
+   --  expressed in the unit defined in `Unit`.
    procedure Report (S     : in out Stamp;
                      File  : in out Ada.Text_IO.File_Type;
                      Title : in String;
@@ -184,11 +184,11 @@ private
 
    --  To reduce contention we only protect insertion and updates of measures.
    --  To write the measure set, we steal the buckets and force the next call
-   --  to <b>Add</b> to reallocate the buckets.
+   --  to **Add** to reallocate the buckets.
    protected type Measure_Data is
 
       --  Get the measures and clear to start a new set of measures.
-      --  Return in <b>Time_Start</b> and <b>Time_End</b> the period of time.
+      --  Return in **Time_Start** and **Time_End** the period of time.
       procedure Steal_Map (Result     : out Buckets_Access;
                            Time_Start : out Ada.Calendar.Time;
                            Time_End   : out Ada.Calendar.Time);

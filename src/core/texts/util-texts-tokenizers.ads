@@ -17,11 +17,11 @@ package Util.Texts.Tokenizers is
 
    pragma Preelaborate;
 
-   --  Iterate over the tokens of the <b>Content</b> input.  Each token is separated by
-   --  a pattern represented by <b>Pattern</b>.  For each token, call the
-   --  procedure <b>Process</b> with the token.  When <b>Going</b> is <b>Backward</b>,
-   --  scan the input from the end.  Stop iterating over the tokens when the <b>Process</b>
-   --  procedure returns True in <b>Done</b>.
+   --  Iterate over the tokens of the **Content** input.  Each token is separated by
+   --  a pattern represented by **Pattern**.  For each token, call the
+   --  procedure **Process** with the token.  When **Going** is **Backward**,
+   --  scan the input from the end.  Stop iterating over the tokens when the **Process**
+   --  procedure returns True in **Done**.
    procedure Iterate_Tokens (Content   : in Input;
                              Pattern   : in Input;
                              Process   : access procedure (Token : in Input;

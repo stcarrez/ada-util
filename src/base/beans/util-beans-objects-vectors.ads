@@ -59,7 +59,7 @@ package Util.Beans.Objects.Vectors is
    --  ------------------------------
    --  Vector Bean
    --  ------------------------------
-   --  The `Vector_Bean` is a vector of objects that also exposes the <b>Bean</b> interface.
+   --  The `Vector_Bean` is a vector of objects that also exposes the **Bean** interface.
    --  This allows the vector to be available and accessed from an Object instance.
    type Vector_Bean is new Vectors.Vector and Util.Beans.Basic.Array_Bean
      and Iterator_Bean with private;

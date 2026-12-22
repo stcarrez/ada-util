@@ -8,20 +8,20 @@
 
 with Ada.Containers;
 
---  The <b>Locales</b> package defines the <b>Locale</b> type to represent
+--  The **Locales** package defines the **Locale** type to represent
 --  the language, country and variant.
 --
---  The language is a valid <b>ISO language code</b>.  This is a two-letter
+--  The language is a valid **ISO language code**.  This is a two-letter
 --  lower case code defined by IS-639
 --  See http://www.loc.gov/standards/iso639-2/englangn.html
 --
---  The country is a valid <b>ISO country code</b>.  These codes are
+--  The country is a valid **ISO country code**.  These codes are
 --  a two letter upper-case code defined by ISO-3166.
 --  See http://www.iso.ch/iso/en/prods-services/iso3166ma/02iso-3166-code-lists/list-en1.html
 --
 --  The variant part is a vendor or browser specific code.
 --
---  The <b>Locales</b> package tries to follow the Java <b>Locale</b> class.
+--  The **Locales** package tries to follow the Java **Locale** class.
 package Util.Locales is
 
    pragma Preelaborate;
@@ -60,7 +60,7 @@ package Util.Locales is
                         Country  : in String;
                         Variant  : in String) return Locale;
 
-   --  Get the locale code in the form <i>language</i>_<i>country</i>_<i>variant</i>.
+   --  Get the locale code in the form *language*_*country*_*variant*.
    function To_String (Loc : in Locale) return String;
 
    --  Compute the hash value of the locale.

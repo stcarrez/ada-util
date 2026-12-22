@@ -8,7 +8,7 @@ with Ada.Strings.Equal_Case_Insensitive;
 with Ada.Strings.Hash_Case_Insensitive;
 with Ada.Containers.Indefinite_Hashed_Maps;
 
---  The <b>Util.Strings.Maps</b> package provides an instantiation
+--  The **Util.Strings.Maps** package provides an instantiation
 --  of a hashed map with Strings.
 package Util.Strings.Maps_Incensitive is new Ada.Containers.Indefinite_Hashed_Maps
      (Key_Type        => String,

@@ -142,7 +142,7 @@ package Util.Encoders.AES with Preelaborate is
    --  ------------------------------
    --  AES encoder
    --  ------------------------------
-   --  This <b>Encoder</b> translates the (binary) input stream into
+   --  This **Encoder** translates the (binary) input stream into
    --  an SHA1 hexadecimal stream.  The encoding alphabet is: 0123456789ABCDEF.
    type Encoder is new Cipher and Util.Encoders.Transformer with private;
 
@@ -154,17 +154,17 @@ package Util.Encoders.AES with Preelaborate is
                       Mode : in AES_Mode := CBC)
      with Pre => Data.Length in 16 | 24 | 32;
 
-   --  Encodes the binary input stream represented by <b>Data</b> into
-   --  an SHA-1 hash output stream <b>Into</b>.
+   --  Encodes the binary input stream represented by **Data** into
+   --  an SHA-1 hash output stream **Into**.
    --
    --  If the transformer does not have enough room to write the result,
-   --  it must return in <b>Encoded</b> the index of the last encoded
-   --  position in the <b>Data</b> stream.
+   --  it must return in **Encoded** the index of the last encoded
+   --  position in the **Data** stream.
    --
-   --  The transformer returns in <b>Last</b> the last valid position
-   --  in the output stream <b>Into</b>.
+   --  The transformer returns in **Last** the last valid position
+   --  in the output stream **Into**.
    --
-   --  The <b>Encoding_Error</b> exception is raised if the input
+   --  The **Encoding_Error** exception is raised if the input
    --  stream cannot be transformed.
    overriding
    procedure Transform (E       : in out Encoder;
@@ -195,7 +195,7 @@ package Util.Encoders.AES with Preelaborate is
    --  ------------------------------
    --  AES encoder
    --  ------------------------------
-   --  This <b>Encoder</b> translates the (binary) input stream into
+   --  This **Encoder** translates the (binary) input stream into
    --  an SHA1 hexadecimal stream.  The encoding alphabet is: 0123456789ABCDEF.
    type Decoder is new Cipher and Util.Encoders.Transformer with private;
 
@@ -205,17 +205,17 @@ package Util.Encoders.AES with Preelaborate is
                       Mode : in AES_Mode := CBC)
      with Pre => Data.Length in 16 | 24 | 32;
 
-   --  Encodes the binary input stream represented by <b>Data</b> into
-   --  an SHA-1 hash output stream <b>Into</b>.
+   --  Encodes the binary input stream represented by **Data** into
+   --  an SHA-1 hash output stream **Into**.
    --
    --  If the transformer does not have enough room to write the result,
-   --  it must return in <b>Encoded</b> the index of the last encoded
-   --  position in the <b>Data</b> stream.
+   --  it must return in **Encoded** the index of the last encoded
+   --  position in the **Data** stream.
    --
-   --  The transformer returns in <b>Last</b> the last valid position
-   --  in the output stream <b>Into</b>.
+   --  The transformer returns in **Last** the last valid position
+   --  in the output stream **Into**.
    --
-   --  The <b>Encoding_Error</b> exception is raised if the input
+   --  The **Encoding_Error** exception is raised if the input
    --  stream cannot be transformed.
    overriding
    procedure Transform (E       : in out Decoder;

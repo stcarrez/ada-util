@@ -11,14 +11,14 @@ with Ada.Streams;
 --  The `Util.Encoders.KDF.HKDF` generic package implements the HKDF key
 --  derivation function defined by RFC 5869.  It is composed of two steps:
 --
---  * <b>Extract</b> (RFC 5869 section 2.2): the input keying material (IKM) is
+--  * **Extract** (RFC 5869 section 2.2): the input keying material (IKM) is
 --    mixed with an optional salt to produce a fixed-length pseudorandom key:
---    <tt>PRK = HMAC-Hash (salt, IKM)</tt>.  When no salt is given, a string of
+--    `PRK = HMAC-Hash (salt, IKM)`.  When no salt is given, a string of
 --    HashLen zeros is used.
---  * <b>Expand</b> (RFC 5869 section 2.3): the pseudorandom key is expanded into
+--  * **Expand** (RFC 5869 section 2.3): the pseudorandom key is expanded into
 --    L bytes of output keying material:
---    <tt>T(0) = empty, T(i) = HMAC-Hash (PRK, T(i-1) || info || i),
---        OKM = first L bytes of T(1) || T(2) || ...</tt>
+--    `T(0) = empty, T(i) = HMAC-Hash (PRK, T(i-1) || info || i),
+--        OKM = first L bytes of T(1) || T(2) || ...`
 --
 --  The generic package is instantiated with an HMAC function and the hash
 --  output length.  Instantiations with HMAC-SHA512 and HMAC-SHA256 are provided
@@ -44,8 +44,8 @@ generic
                          Into : out Ada.Streams.Stream_Element_Array);
 package Util.Encoders.KDF.HKDF is
 
-   --  HKDF-Extract (RFC 5869 section 2.2): <tt>PRK = HMAC-Hash (salt, IKM)</tt>.
-   --  <b>PRK</b> must have a length equal to the hash length.
+   --  HKDF-Extract (RFC 5869 section 2.2): `PRK = HMAC-Hash (salt, IKM)`.
+   --  **PRK** must have a length equal to the hash length.
    procedure Extract (Salt : in Ada.Streams.Stream_Element_Array;
                       IKM  : in Ada.Streams.Stream_Element_Array;
                       PRK  : out Ada.Streams.Stream_Element_Array) with
@@ -57,17 +57,17 @@ package Util.Encoders.KDF.HKDF is
                       PRK : out Ada.Streams.Stream_Element_Array) with
       Pre => PRK'Length = Length;
 
-   --  HKDF-Expand (RFC 5869 section 2.3): expand the pseudorandom key <b>PRK</b>
-   --  into <b>OKM</b> of at most 255 * HashLen bytes, optionally binding the
-   --  <b>Info</b> application-specific information.
+   --  HKDF-Expand (RFC 5869 section 2.3): expand the pseudorandom key **PRK**
+   --  into **OKM** of at most 255 * HashLen bytes, optionally binding the
+   --  **Info** application-specific information.
    procedure Expand (PRK  : in Ada.Streams.Stream_Element_Array;
                      Info : in Ada.Streams.Stream_Element_Array;
                      OKM  : out Ada.Streams.Stream_Element_Array) with
       Pre => PRK'Length = Length and then OKM'Length <= 255 * Length;
 
-   --  HKDF extract then expand: derive the key <b>Result</b> from the input
-   --  keying material <b>IKM</b>, the optional <b>Salt</b> and the optional
-   --  application-specific <b>Info</b>.
+   --  HKDF extract then expand: derive the key **Result** from the input
+   --  keying material **IKM**, the optional **Salt** and the optional
+   --  application-specific **Info**.
    procedure Derive_Key (Salt   : in Ada.Streams.Stream_Element_Array;
                          IKM    : in Ada.Streams.Stream_Element_Array;
                          Info   : in Ada.Streams.Stream_Element_Array;

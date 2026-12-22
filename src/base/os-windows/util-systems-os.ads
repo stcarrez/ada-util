@@ -12,7 +12,7 @@ with Interfaces.C.Strings;
 with Util.Systems.Types;
 with Util.Systems.Constants;
 
---  The <b>Util.Systems.Os</b> package defines various types and operations which are specific
+--  The **Util.Systems.Os** package defines various types and operations which are specific
 --  to the OS (Windows).
 package Util.Systems.Os is
 

@@ -14,17 +14,6 @@ package body Util.Encoders.Curve25519 is
            1 => Interfaces.Unsigned_32 (Interfaces.Shift_Right (V, 32)),
            others => 0]);
 
-   --  Returns True when A >= B.
-   function Fe_Ge (A, B : Fe) return Boolean is
-   begin
-      for I in reverse A'Range loop
-         if A (I) /= B (I) then
-            return A (I) > B (I);
-         end if;
-      end loop;
-      return True;
-   end Fe_Ge;
-
    function Fe_Cond_Sub_P (A : Fe) return Fe is
       R      : Fe;
       Borrow : Interfaces.Unsigned_64 := 0;
@@ -110,42 +99,6 @@ package body Util.Encoders.Curve25519 is
       return Fe_Cond_Sub_P (R);
    end Fe_Sub;
 
-   --  Schoolbook 256x256 -> 512 multiplication on 32-bit limbs with a 64-bit
-   --  accumulator.  The carry stays below 2^32 so each step fits in 64 bits.
-   function Mul_Wide (A, B : Limbs8) return Wide17 is
-      C : Wide17 := [others => 0];
-   begin
-      for I in 0 .. 7 loop
-         declare
-            Carry : Interfaces.Unsigned_64 := 0;
-            K     : Natural := I + 8;
-         begin
-            for J in 0 .. 7 loop
-               declare
-                  V : constant Interfaces.Unsigned_64
-                    := Interfaces.Unsigned_64 (A (I)) * Interfaces.Unsigned_64 (B (J))
-                         + Interfaces.Unsigned_64 (C (I + J)) + Carry;
-               begin
-                  C (I + J) := Interfaces.Unsigned_32 (V and 16#FFFFFFFF#);
-                  Carry := Interfaces.Shift_Right (V, 32);
-               end;
-            end loop;
-            while Carry /= 0 loop
-               declare
-                  V : constant Interfaces.Unsigned_64
-                    := Interfaces.Unsigned_64 (C (K)) + Carry;
-               begin
-                  C (K) := Interfaces.Unsigned_32 (V and 16#FFFFFFFF#);
-                  Carry := Interfaces.Shift_Right (V, 32);
-                  K := K + 1;
-               end;
-            end loop;
-         end;
-      end loop;
-      return C;
-   end Mul_Wide;
-
-
    --  Reduce a 512-bit number modulo p using 2^256 = 38 (mod p).
    function Fe_Reduce_Wide (C : Wide17) return Fe is
       R     : Fe;
@@ -200,10 +153,6 @@ package body Util.Encoders.Curve25519 is
       end loop;
       return R;
    end Fe_Pow;
-
-   --  A^(p-2) = A^-1 in the field.
-   function Fe_Inv (A : Fe) return Fe is
-     (Fe_Pow (A, Exp_P_Minus_2));
 
    --  Decode a 32-byte little-endian field element, clearing the top bit.
    --  The result is not reduced modulo p.

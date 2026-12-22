@@ -7,10 +7,10 @@
 with Ada.Finalization;
 with Util.Concurrent.Counters;
 
---  The <b>Util.Refs</b> package provides support to implement object reference counting.
+--  The **Util.Refs** package provides support to implement object reference counting.
 --
---  The data type to share through reference counting has to inherit from <b>Ref_Entity</b>
---  and the generic package <b>References</b> has to be instantiated.
+--  The data type to share through reference counting has to inherit from **Ref_Entity**
+--  and the generic package **References** has to be instantiated.
 --  <pre>
 --    type Data is new Util.Refs.Ref_Entity with record ... end record;
 --    type Data_Access is access all Data;
@@ -27,11 +27,11 @@ with Util.Concurrent.Counters;
 --  </pre>
 --
 --  When a reference is shared in a multi-threaded environment, the reference has to
---  be protected by using the <b>References.Atomic_Ref</b> type.
+--  be protected by using the **References.Atomic_Ref** type.
 --
 --     R : Data_Ref.Atomic_Ref;
 --
---  The reference is then obtained by the protected operation <b>Get</b>.
+--  The reference is then obtained by the protected operation **Get**.
 --
 --     D : Data_Ref.Ref := R.Get;
 --
@@ -65,7 +65,7 @@ package Util.Refs is
 
       function "=" (Left, Right : in Ref'Class) return Boolean with Inline_Always;
 
-      --  The <b>Atomic_Ref</b> protected type defines a reference to an
+      --  The **Atomic_Ref** protected type defines a reference to an
       --  element which can be obtained and changed atomically.  The default
       --  Ada construct:
       --
@@ -74,7 +74,7 @@ package Util.Refs is
       --  does not guarantee atomicity of the copy (assignment) and the increment
       --  of the reference counter (Adjust operation).  To replace shared reference
       --  by another one, the whole assignment and Adjust have to be protected.
-      --  This is achieved by this protected type through the <b>Get</b> and <b>Set</b>
+      --  This is achieved by this protected type through the **Get** and **Set**
       generic
       package Atomic is
          protected type Atomic_Ref is
@@ -96,7 +96,7 @@ package Util.Refs is
          Target : Element_Access := null;
       end record;
 
-      --  Release the reference.  Invoke <b>Finalize</b> and free the storage if it was
+      --  Release the reference.  Invoke **Finalize** and free the storage if it was
       --  the last reference.
       overriding
       procedure Finalize (Obj : in out Ref);
@@ -119,7 +119,7 @@ package Util.Refs is
       --  Create an element and return a reference to that element.
       function Create return Ref;
 
-      --  The <b>Atomic_Ref</b> protected type defines a reference to an
+      --  The **Atomic_Ref** protected type defines a reference to an
       --  element which can be obtained and changed atomically.  The default
       --  Ada construct:
       --
@@ -128,7 +128,7 @@ package Util.Refs is
       --  does not guarantee atomicity of the copy (assignment) and the increment
       --  of the reference counter (Adjust operation).  To replace shared reference
       --  by another one, the whole assignment and Adjust have to be protected.
-      --  This is achieved by this protected type through the <b>Get</b> and <b>Set</b>
+      --  This is achieved by this protected type through the **Get** and **Set**
 
    end References;
 
@@ -152,7 +152,7 @@ package Util.Refs is
 
       function "=" (Left, Right : in Ref'Class) return Boolean with Inline_Always;
 
-      --  The <b>Atomic_Ref</b> protected type defines a reference to an
+      --  The **Atomic_Ref** protected type defines a reference to an
       --  element which can be obtained and changed atomically.  The default
       --  Ada construct:
       --
@@ -161,7 +161,7 @@ package Util.Refs is
       --  does not guarantee atomicity of the copy (assignment) and the increment
       --  of the reference counter (Adjust operation).  To replace shared reference
       --  by another one, the whole assignment and Adjust have to be protected.
-      --  This is achieved by this protected type through the <b>Get</b> and <b>Set</b>
+      --  This is achieved by this protected type through the **Get** and **Set**
       generic
       package Atomic is
          protected type Atomic_Ref is
@@ -189,7 +189,7 @@ package Util.Refs is
          Target : Ref_Data_Access := null;
       end record;
 
-      --  Release the reference.  Invoke <b>Finalize</b> and free the storage if it was
+      --  Release the reference.  Invoke **Finalize** and free the storage if it was
       --  the last reference.
       overriding
       procedure Finalize (Obj : in out Ref);

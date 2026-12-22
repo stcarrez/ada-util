@@ -11,7 +11,7 @@ private with Util.Encoders.Random.Xorshiftr;
 
 --  === System random generator ===
 --  The `Util.Encoders.Random.System` package provides the `System_Generator`
---  type which reads the operating system random source (<tt>/dev/urandom</tt>).
+--  type which reads the operating system random source (`/dev/urandom`).
 --  When it is not available, the Xorshiftr pseudo-random generator seeded
 --  with the clock is used.
 package Util.Encoders.Random.System is

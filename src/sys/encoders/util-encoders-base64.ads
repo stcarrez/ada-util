@@ -8,7 +8,7 @@
 with Ada.Streams;
 with Interfaces;
 
---  The <b>Util.Encodes.Base64</b> packages encodes and decodes streams
+--  The **Util.Encodes.Base64** packages encodes and decodes streams
 --  in Base64 (See rfc4648: The Base16, Base32, and Base64 Data Encodings).
 package Util.Encoders.Base64 with Preelaborate is
 
@@ -22,23 +22,23 @@ package Util.Encoders.Base64 with Preelaborate is
    --  ------------------------------
    --  Base64 encoder
    --  ------------------------------
-   --  This <b>Encoder</b> translates the (binary) input stream into
+   --  This **Encoder** translates the (binary) input stream into
    --  a Base64 ascii stream.
    type Encoder is new Util.Encoders.Transformer with private;
 
    Max_Finish_Size : constant := 4;
 
-   --  Encodes the binary input stream represented by <b>Data</b> into
-   --  the a base64 output stream <b>Into</b>.
+   --  Encodes the binary input stream represented by **Data** into
+   --  the a base64 output stream **Into**.
    --
    --  If the transformer does not have enough room to write the result,
-   --  it must return in <b>Encoded</b> the index of the last encoded
-   --  position in the <b>Data</b> stream.
+   --  it must return in **Encoded** the index of the last encoded
+   --  position in the **Data** stream.
    --
-   --  The transformer returns in <b>Last</b> the last valid position
-   --  in the output stream <b>Into</b>.
+   --  The transformer returns in **Last** the last valid position
+   --  in the output stream **Into**.
    --
-   --  The <b>Encoding_Error</b> exception is raised if the input
+   --  The **Encoding_Error** exception is raised if the input
    --  stream cannot be transformed.
    overriding
    procedure Transform (E       : in out Encoder;
@@ -53,7 +53,7 @@ package Util.Encoders.Base64 with Preelaborate is
                      Into : in out Ada.Streams.Stream_Element_Array;
                      Last : in out Ada.Streams.Stream_Element_Offset);
 
-   --  Set the encoder to use the base64 URL alphabet when <b>Mode</b> is True.
+   --  Set the encoder to use the base64 URL alphabet when **Mode** is True.
    --  The URL alphabet uses the '-' and '_' instead of the '+' and '/' characters.
    procedure Set_URL_Mode (E    : in out Encoder;
                            Mode : in Boolean);
@@ -65,20 +65,20 @@ package Util.Encoders.Base64 with Preelaborate is
    --  ------------------------------
    --  Base64 decoder
    --  ------------------------------
-   --  The <b>Decoder</b> decodes a Base64 ascii stream into a binary stream.
+   --  The **Decoder** decodes a Base64 ascii stream into a binary stream.
    type Decoder is new Util.Encoders.Transformer with private;
 
-   --  Decodes the base64 input stream represented by <b>Data</b> into
-   --  the binary output stream <b>Into</b>.
+   --  Decodes the base64 input stream represented by **Data** into
+   --  the binary output stream **Into**.
    --
    --  If the transformer does not have enough room to write the result,
-   --  it must return in <b>Encoded</b> the index of the last encoded
-   --  position in the <b>Data</b> stream.
+   --  it must return in **Encoded** the index of the last encoded
+   --  position in the **Data** stream.
    --
-   --  The transformer returns in <b>Last</b> the last valid position
-   --  in the output stream <b>Into</b>.
+   --  The transformer returns in **Last** the last valid position
+   --  in the output stream **Into**.
    --
-   --  The <b>Encoding_Error</b> exception is raised if the input
+   --  The **Encoding_Error** exception is raised if the input
    --  stream cannot be transformed.
    overriding
    procedure Transform (E       : in out Decoder;
@@ -93,7 +93,7 @@ package Util.Encoders.Base64 with Preelaborate is
                      Into : in out Ada.Streams.Stream_Element_Array;
                      Last : in out Ada.Streams.Stream_Element_Offset);
 
-   --  Set the decoder to use the base64 URL alphabet when <b>Mode</b> is True.
+   --  Set the decoder to use the base64 URL alphabet when **Mode** is True.
    --  The URL alphabet uses the '-' and '_' instead of the '+' and '/' characters.
    procedure Set_URL_Mode (E    : in out Decoder;
                            Mode : in Boolean);

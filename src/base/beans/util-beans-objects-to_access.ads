@@ -6,7 +6,7 @@
 -----------------------------------------------------------------------
 
 --  Convert the object to the corresponding access type.
---  Returns null if the object is not a <b>TYPE_BEAN</b> or not of the given bean type.
+--  Returns null if the object is not a **TYPE_BEAN** or not of the given bean type.
 with Util.Beans.Basic;
 generic
    type T is limited new Util.Beans.Basic.Readonly_Bean with private;

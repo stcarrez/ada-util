@@ -65,18 +65,18 @@ package Util.Files is
    subtype Direction is Ada.Strings.Direction;
 
    --  Read a complete file into a string.
-   --  The <b>Max_Size</b> parameter indicates the maximum size that is read.
+   --  The **Max_Size** parameter indicates the maximum size that is read.
    procedure Read_File (Path     : in String;
                         Into     : in out Unbounded_String;
                         Max_Size : in Natural := 0);
 
-   --  Read the file with the given path, one line at a time and execute the <b>Process</b>
+   --  Read the file with the given path, one line at a time and execute the **Process**
    --  procedure with each line as argument.
    procedure Read_File (Path     : in String;
                         Process  : not null access procedure (Line : in String));
 
    --  Read the file with the given path, one line at a time and append each line to
-   --  the <b>Into</b> vector.
+   --  the **Into** vector.
    procedure Read_File (Path  : in String;
                         Into  : in out Util.Strings.Vectors.Vector);
 
@@ -88,21 +88,21 @@ package Util.Files is
    procedure Write_File (Path    : in String;
                          Content : in Unbounded_String);
 
-   --  Iterate over the search directories defined in <b>Path</b> and execute
-   --  <b>Process</b> with each directory until it returns <b>True</b> in <b>Done</b>
+   --  Iterate over the search directories defined in **Path** and execute
+   --  **Process** with each directory until it returns **True** in **Done**
    --  or the last search directory is found.  Each search directory
-   --  is separated by ';' (yes, even on Unix).  When <b>Going</b> is set to Backward, the
+   --  is separated by ';' (yes, even on Unix).  When **Going** is set to Backward, the
    --  directories are searched in reverse order.
    procedure Iterate_Path (Path     : in String;
                            Process  : not null access procedure (Dir  : in String;
                                                                  Done : out Boolean);
                            Going    : in Direction := Ada.Strings.Forward);
 
-   --  Iterate over the search directories defined in <b>Path</b> and search
-   --  for files matching the pattern defined by <b>Pattern</b>.  For each file,
-   --  execute <b>Process</b> with the file basename and the full file path.
-   --  Stop iterating when the <b>Process</b> procedure returns True.
-   --  Each search directory is separated by ';'.  When <b>Going</b> is set to Backward, the
+   --  Iterate over the search directories defined in **Path** and search
+   --  for files matching the pattern defined by **Pattern**.  For each file,
+   --  execute **Process** with the file basename and the full file path.
+   --  Stop iterating when the **Process** procedure returns True.
+   --  Each search directory is separated by ';'.  When **Going** is set to Backward, the
    --  directories are searched in reverse order.
    procedure Iterate_Files_Path (Pattern  : in String;
                                  Path     : in String;
@@ -120,8 +120,8 @@ package Util.Files is
                             Separator : in Character := ';') return String;
 
    --  Find the files which match the pattern in the directories specified in the
-   --  search path <b>Path</b>.  Each search directory is separated by ';'.
-   --  File names are added to the string set in <b>Into</b>.
+   --  search path **Path**.  Each search directory is separated by ';'.
+   --  File names are added to the string set in **Into**.
    procedure Find_Files_Path (Pattern : in String;
                               Path    : in String;
                               Into    : in out Util.Strings.Maps.Map);
@@ -144,9 +144,9 @@ package Util.Files is
                           Name      : in String;
                           Separator : in Character := ';') return String;
 
-   --  Returns a relative path whose origin is defined by <b>From</b> and which refers
-   --  to the absolute path referenced by <b>To</b>.  Both <b>From</b> and <b>To</b> are
-   --  assumed to be absolute paths.  Returns the absolute path <b>To</b> if the relative
+   --  Returns a relative path whose origin is defined by **From** and which refers
+   --  to the absolute path referenced by **To**.  Both **From** and **To** are
+   --  assumed to be absolute paths.  Returns the absolute path **To** if the relative
    --  path could not be found.  Both paths must have at least one root component in common.
    function Get_Relative_Path (From : in String;
                                To   : in String) return String;

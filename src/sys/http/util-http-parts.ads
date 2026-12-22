@@ -7,14 +7,14 @@
 
 with Ada.Finalization;
 
---  The <b>ASF.Parts</b> package is an Ada implementation of the Java servlet part
---  (JSR 315 3. The Request) provided by the <tt>javax.servlet.http.Part</tt> class.
+--  The **ASF.Parts** package is an Ada implementation of the Java servlet part
+--  (JSR 315 3. The Request) provided by the `javax.servlet.http.Part` class.
 package Util.Http.Parts is
 
    --  ------------------------------
    --  Multi part content
    --  ------------------------------
-   --  The <b>Part</b> type describes a mime part received in a request.
+   --  The **Part** type describes a mime part received in a request.
    --  The content is stored in a file and several operations are provided
    --  to manage the content.
    type Part is abstract new Ada.Finalization.Limited_Controlled with private;

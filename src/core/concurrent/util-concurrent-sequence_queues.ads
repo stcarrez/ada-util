@@ -73,7 +73,7 @@ package Util.Concurrent.Sequence_Queues is
 private
 
    --  To store the queue elements, we use an array which is allocated dynamically
-   --  by the <b>Set_Size</b> protected operation.  The generated code is smaller
+   --  by the **Set_Size** protected operation.  The generated code is smaller
    --  compared to the use of Ada vectors container.
    type Element_Array is array (Natural range <>) of Element_Type;
    type Element_Array_Access is access all Element_Array;

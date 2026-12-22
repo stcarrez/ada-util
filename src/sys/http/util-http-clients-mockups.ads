@@ -12,7 +12,7 @@ package Util.Http.Clients.Mockups is
    procedure Register;
 
    --  Set the path of the file that contains the response for the next
-   --  <b>Do_Get</b> and <b>Do_Post</b> calls.
+   --  **Do_Get** and **Do_Post** calls.
    procedure Set_File (Path : in String);
 
 private

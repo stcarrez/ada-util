@@ -46,7 +46,7 @@ package Util.Streams.Buffered.Encoders is
    --  -----------------------
    --  Encoding stream
    --  -----------------------
-   --  The <b>Encoding_Stream</b> is an output stream which uses an encoder to
+   --  The **Encoding_Stream** is an output stream which uses an encoder to
    --  transform the data before writing it to the output.  The transformer can
    --  change the data by encoding it in Base64, Base16 or encrypting it.
    type Encoder_Stream is limited new Util.Streams.Buffered.Input_Output_Buffer_Stream
@@ -55,7 +55,7 @@ package Util.Streams.Buffered.Encoders is
       Flushed     : Boolean := False;
    end record;
 
-   --  Initialize the stream with a buffer of <b>Size</b> bytes.
+   --  Initialize the stream with a buffer of **Size** bytes.
    overriding
    procedure Initialize (Stream  : in out Encoder_Stream;
                          Size    : in Positive);

@@ -6,7 +6,7 @@
 -----------------------------------------------------------------------
 with Ada.Containers.Indefinite_Vectors;
 
---  The <b>Util.Strings.Vectors</b> package provides an instantiation
+--  The **Util.Strings.Vectors** package provides an instantiation
 --  of a vector container with Strings.
 package Util.Strings.Vectors is new Ada.Containers.Indefinite_Vectors
   (Element_Type => String,

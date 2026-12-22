@@ -12,7 +12,7 @@ with Util.Serialize.IO.Form;
 with Util.Http.Cookies;
 
 --  == Client ==
---  The <tt>Util.Http.Clients</tt> package defines a set of API for an HTTP client to send
+--  The `Util.Http.Clients` package defines a set of API for an HTTP client to send
 --  requests to an HTTP server.
 --
 --  === GET request ===
@@ -26,13 +26,13 @@ with Util.Http.Cookies;
 --
 --    Http.Add_Header ("X-Requested-By", "wget");
 --
---  The GET operation is performed when the <tt>Get</tt> procedure is called:
+--  The GET operation is performed when the `Get` procedure is called:
 --
 --    Http.Get ("http://www.google.com", Response);
 --
---  Once the response is received, the <tt>Response</tt> object contains the status of the
+--  Once the response is received, the `Response` object contains the status of the
 --  HTTP response, the HTTP reply headers and the body.  A response header can be obtained
---  by using the <tt>Get_Header</tt> function and the body using <tt>Get_Body</tt>:
+--  by using the `Get_Header` function and the body using `Get_Body`:
 --
 --    Body : constant String := Response.Get_Body;
 --
@@ -48,7 +48,7 @@ package Util.Http.Clients is
    --  ------------------------------
    --  Http response
    --  ------------------------------
-   --  The <b>Response</b> type represents a response returned by an HTTP request.
+   --  The **Response** type represents a response returned by an HTTP request.
    type Response is limited new Abstract_Response with private;
 
    --  Returns a boolean indicating whether the named response header has already
@@ -81,7 +81,7 @@ package Util.Http.Clients is
                          Name    : in String;
                          Value   : in String);
 
-   --  Iterate over the response headers and executes the <b>Process</b> procedure.
+   --  Iterate over the response headers and executes the **Process** procedure.
    overriding
    procedure Iterate_Headers (Reply   : in Response;
                               Process : not null access
@@ -101,7 +101,7 @@ package Util.Http.Clients is
    --  ------------------------------
    --  Http client
    --  ------------------------------
-   --  The <b>Client</b> type allows to execute HTTP GET/POST requests.
+   --  The **Client** type allows to execute HTTP GET/POST requests.
    type Client is limited new Abstract_Request with private;
    type Client_Access is access all Client;
 
@@ -135,7 +135,7 @@ package Util.Http.Clients is
                          Name     : in String;
                          Value    : in String);
 
-   --  Iterate over the request headers and executes the <b>Process</b> procedure.
+   --  Iterate over the request headers and executes the **Process** procedure.
    overriding
    procedure Iterate_Headers (Request : in Client;
                               Process : not null access
@@ -161,7 +161,7 @@ package Util.Http.Clients is
                   URL      : in String;
                   Reply    : out Response'Class);
 
-   --  Execute an http POST request on the given URL.  The post data is passed in <b>Data</b>.
+   --  Execute an http POST request on the given URL.  The post data is passed in **Data**.
    --  Additional request cookies and headers should have been set on the client object.
    procedure Post (Request : in out Client;
                    URL     : in String;
@@ -172,14 +172,14 @@ package Util.Http.Clients is
                    Data    : in Form_Data'Class;
                    Reply   : out Response'Class);
 
-   --  Execute an http PUT request on the given URL.  The post data is passed in <b>Data</b>.
+   --  Execute an http PUT request on the given URL.  The post data is passed in **Data**.
    --  Additional request cookies and headers should have been set on the client object.
    procedure Put (Request : in out Client;
                   URL     : in String;
                   Data    : in String;
                   Reply   : out Response'Class);
 
-   --  Execute an http PATCH request on the given URL.  The post data is passed in <b>Data</b>.
+   --  Execute an http PATCH request on the given URL.  The post data is passed in **Data**.
    --  Additional request cookies and headers should have been set on the client object.
    procedure Patch (Request : in out Client;
                     URL     : in String;

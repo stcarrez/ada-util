@@ -11,9 +11,9 @@ with Interfaces;
 --  === Xorshift+ random generator ===
 --  The `Util.Encoders.Random.Xorshiftr` package provides the
 --  `Xorshiftr_Generator` type implementing the `Generator` interface with the
---  xorshift128+ algorithm (Sebastiano Vigna, <i>An experimental exploration of
---  Marsaglia's xorshift generators, scrambled</i>, 2014).  The generator has a
---  128-bit state and a period of 2^128 - 1.  It is fast but <b>not</b> suitable
+--  xorshift128+ algorithm (Sebastiano Vigna, *An experimental exploration of
+--  Marsaglia's xorshift generators, scrambled*, 2014).  The generator has a
+--  128-bit state and a period of 2^128 - 1.  It is fast but **not** suitable
 --  for cryptographic use; use `Util.Encoders.Random.Secure` for that.
 package Util.Encoders.Random.Xorshiftr with Preelaborate is
 

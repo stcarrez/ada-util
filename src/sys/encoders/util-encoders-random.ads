@@ -15,7 +15,7 @@ with Ada.Strings.Unbounded;
 --  The `Generator` interface is implemented by:
 --
 --  * `Util.Encoders.Random.System.System_Generator`: reads the operating
---    system random source (<tt>/dev/urandom</tt>); when it is not available,
+--    system random source (`/dev/urandom`); when it is not available,
 --    a Xorshiftr pseudo-random generator seeded with the clock is used,
 --  * `Util.Encoders.Random.Pseudo.Pseudo_Generator`: a pseudo-random
 --    generator based on `Ada.Numerics.Discrete_Random` (not suitable
@@ -51,12 +51,12 @@ package Util.Encoders.Random with Preelaborate is
    procedure Generate (Gen  : in out Generator'Class;
                        Into : out String);
 
-   --  Generate a random sequence of <b>Bits</b> bits and return the result
-   --  encoded as a base64url string (without the <tt>=</tt> padding).
+   --  Generate a random sequence of **Bits** bits and return the result
+   --  encoded as a base64url string (without the `=` padding).
    function Generate (Gen  : in out Generator'Class;
                       Bits : in Positive) return String;
 
-   --  Generate a random sequence of <b>Bits</b> bits, encode it as a base64url
+   --  Generate a random sequence of **Bits** bits, encode it as a base64url
    --  string and append it to the buffer.
    procedure Generate (Gen  : in out Generator'Class;
                        Bits : in Positive;

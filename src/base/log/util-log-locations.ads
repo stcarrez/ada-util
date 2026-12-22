@@ -13,8 +13,8 @@ package Util.Log.Locations is
    type File_Info (<>) is limited private;
    type File_Info_Access is access all File_Info;
 
-   --  Create a <b>File_Info</b> record to identify the file whose path is <b>Path</b>
-   --  and whose relative path portion starts at <b>Relative_Position</b>.
+   --  Create a **File_Info** record to identify the file whose path is **Path**
+   --  and whose relative path portion starts at **Relative_Position**.
    function Create_File_Info (Path              : in String;
                               Relative_Position : in Natural) return File_Info_Access;
 

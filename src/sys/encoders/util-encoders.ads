@@ -68,6 +68,7 @@ with Interfaces;
 --  @include util-encoders-aead.ads
 --  @include util-encoders-ed25519.ads
 --  @include util-encoders-x25519.ads
+--  @include util-encoders-rsa.ads
 --  @include util-encoders-ecc.ads
 --  @include util-encoders-crc32.ads
 --
@@ -123,20 +124,20 @@ package Util.Encoders with Preelaborate is
    --  ------------------------------
    --  Encoder context object
    --  ------------------------------
-   --  The <b>Encoder</b> provides operations to encode and decode
+   --  The **Encoder** provides operations to encode and decode
    --  strings or stream of data from one format to another.
-   --  The <b>Encoded</b> contains two <b>Transformer</b>
-   --  which either <i>encodes</i> or <i>decodes</i> the stream.
+   --  The **Encoded** contains two **Transformer**
+   --  which either *encodes* or *decodes* the stream.
    type Encoder is tagged limited private;
 
-   --  Encodes the input string <b>Data</b> using the transformation
-   --  rules provided by the <b>E</b> encoder.
+   --  Encodes the input string **Data** using the transformation
+   --  rules provided by the **E** encoder.
    --
    --  Returns the encoded string.
    --
-   --  Raises the <b>Encoding_Error</b> exception if the source string
+   --  Raises the **Encoding_Error** exception if the source string
    --  cannot be encoded.
-   --  Raises the <b>Not_Supported</b> exception if the encoding is not
+   --  Raises the **Not_Supported** exception if the encoding is not
    --  supported.
    function Encode (E    : in Encoder;
                     Data : in String) return String;
@@ -155,14 +156,14 @@ package Util.Encoders with Preelaborate is
 
    type Decoder is tagged limited private;
 
-   --  Decodes the input string <b>Data</b> using the transformation
-   --  rules provided by the <b>E</b> encoder.
+   --  Decodes the input string **Data** using the transformation
+   --  rules provided by the **E** encoder.
    --
    --  Returns the encoded string.
    --
-   --  Raises the <b>Encoding_Error</b> exception if the source string
+   --  Raises the **Encoding_Error** exception if the source string
    --  cannot be decoded.
-   --  Raises the <b>Not_Supported</b> exception if the decoding is not
+   --  Raises the **Not_Supported** exception if the decoding is not
    --  supported.
    function Decode (E    : in Decoder;
                     Data : in String) return String;
@@ -177,24 +178,24 @@ package Util.Encoders with Preelaborate is
    --  ------------------------------
    --  Stream Transformation interface
    --  ------------------------------
-   --  The <b>Transformer</b> interface defines the operation to transform
+   --  The **Transformer** interface defines the operation to transform
    --  a stream from one data format to another.
    type Transformer is limited interface;
    type Transformer_Access is access all Transformer'Class;
 
-   --  Transform the input array represented by <b>Data</b> into
-   --  the output array <b>Into</b>.  The transformation made by
+   --  Transform the input array represented by **Data** into
+   --  the output array **Into**.  The transformation made by
    --  the object can be of any nature (Hex encoding, Base64 encoding,
    --  Hex decoding, Base64 decoding, encryption, compression, ...).
    --
    --  If the transformer does not have enough room to write the result,
-   --  it must return in <b>Encoded</b> the index of the last encoded
-   --  position in the <b>Data</b> array.
+   --  it must return in **Encoded** the index of the last encoded
+   --  position in the **Data** array.
    --
-   --  The transformer returns in <b>Last</b> the last valid position
-   --  in the output array <b>Into</b>.
+   --  The transformer returns in **Last** the last valid position
+   --  in the output array **Into**.
    --
-   --  The <b>Encoding_Error</b> exception is raised if the input
+   --  The **Encoding_Error** exception is raised if the input
    --  array cannot be transformed.
    procedure Transform (E       : in out Transformer;
                         Data    : in Ada.Streams.Stream_Element_Array;
@@ -207,22 +208,22 @@ package Util.Encoders with Preelaborate is
                      Into : in out Ada.Streams.Stream_Element_Array;
                      Last : in out Ada.Streams.Stream_Element_Offset) is null;
 
-   --  Transform the input string <b>Data</b> using the transformation
-   --  rules provided by the <b>E</b> transformer.
+   --  Transform the input string **Data** using the transformation
+   --  rules provided by the **E** transformer.
    --
    --  Returns the transformed string.
    --
-   --  Raises the <b>Encoding_Error</b> exception if the source string
+   --  Raises the **Encoding_Error** exception if the source string
    --  cannot be transformed
    function Transform (E    : in out Transformer'Class;
                        Data : in String) return String;
 
-   --  Transform the input string <b>Data</b> using the transformation
-   --  rules provided by the <b>E</b> transformer.
+   --  Transform the input string **Data** using the transformation
+   --  rules provided by the **E** transformer.
    --
    --  Returns the transformed string.
    --
-   --  Raises the <b>Encoding_Error</b> exception if the source string
+   --  Raises the **Encoding_Error** exception if the source string
    --  cannot be transformed
    function Transform (E    : in out Transformer'Class;
                        Data : in Ada.Streams.Stream_Element_Array) return String;
@@ -230,57 +231,57 @@ package Util.Encoders with Preelaborate is
                        Data : in Ada.Streams.Stream_Element_Array)
                        return Ada.Streams.Stream_Element_Array;
 
-   --  Transform the input string <b>Data</b> using the transformation
-   --  rules provided by the <b>E</b> transformer and return the data in
-   --  the <b>Into</b> array, setting <b>Last</b> to the last index.
+   --  Transform the input string **Data** using the transformation
+   --  rules provided by the **E** transformer and return the data in
+   --  the **Into** array, setting **Last** to the last index.
    --
-   --  Raises the <b>Encoding_Error</b> exception if the source string
+   --  Raises the **Encoding_Error** exception if the source string
    --  cannot be transformed
    procedure Transform (E    : in out Transformer'Class;
                         Data : in String;
                         Into : out Ada.Streams.Stream_Element_Array;
                         Last : out Ada.Streams.Stream_Element_Offset);
 
-   --  Encode the value represented by <tt>Val</tt> in the stream array <tt>Into</tt> starting
-   --  at position <tt>Pos</tt> in that array.  The value is encoded using LEB128 format, 7-bits
-   --  at a time until all non zero bits are written.  The <tt>Last</tt> parameter is updated
-   --  to indicate the position of the last valid byte written in <tt>Into</tt>.
+   --  Encode the value represented by `Val` in the stream array `Into` starting
+   --  at position `Pos` in that array.  The value is encoded using LEB128 format, 7-bits
+   --  at a time until all non zero bits are written.  The `Last` parameter is updated
+   --  to indicate the position of the last valid byte written in `Into`.
    procedure Encode_LEB128 (Into  : in out Ada.Streams.Stream_Element_Array;
                             Pos   : in Ada.Streams.Stream_Element_Offset;
                             Val   : in Interfaces.Unsigned_64;
                             Last  : out Ada.Streams.Stream_Element_Offset);
 
-   --  Decode from the byte array <tt>From</tt> the value represented as LEB128 format starting
-   --  at position <tt>Pos</tt> in that array.  After decoding, the <tt>Last</tt> index is updated
+   --  Decode from the byte array `From` the value represented as LEB128 format starting
+   --  at position `Pos` in that array.  After decoding, the `Last` index is updated
    --  to indicate the last position in the byte array.
    procedure Decode_LEB128 (From  : in Ada.Streams.Stream_Element_Array;
                             Pos   : in Ada.Streams.Stream_Element_Offset;
                             Val   : out Interfaces.Unsigned_64;
                             Last  : out Ada.Streams.Stream_Element_Offset);
 
-   --  Load a 32-bit little-endian value from the byte array <b>Data</b> starting
-   --  at position <b>Offset</b>.
+   --  Load a 32-bit little-endian value from the byte array **Data** starting
+   --  at position **Offset**.
    function Load_LE32 (Data   : in Ada.Streams.Stream_Element_Array;
                        Offset : in Ada.Streams.Stream_Element_Offset)
                        return Interfaces.Unsigned_32;
    pragma Inline_Always (Load_LE32);
 
-   --  Store the 32-bit value <b>Value</b> as a little-endian value in the byte array
-   --  <b>Data</b> starting at position <b>Offset</b>.
+   --  Store the 32-bit value **Value** as a little-endian value in the byte array
+   --  **Data** starting at position **Offset**.
    procedure Store_LE32 (Value  : in Interfaces.Unsigned_32;
                          Data   : out Ada.Streams.Stream_Element_Array;
                          Offset : in Ada.Streams.Stream_Element_Offset);
    pragma Inline_Always (Store_LE32);
 
-   --  Load a 32-bit big-endian value from the byte array <b>Data</b> starting
-   --  at position <b>Offset</b>.
+   --  Load a 32-bit big-endian value from the byte array **Data** starting
+   --  at position **Offset**.
    function Load_BE32 (Data   : in Ada.Streams.Stream_Element_Array;
                        Offset : in Ada.Streams.Stream_Element_Offset)
                        return Interfaces.Unsigned_32;
    pragma Inline_Always (Load_BE32);
 
-   --  Store the 32-bit value <b>Value</b> as a big-endian value in the byte array
-   --  <b>Data</b> starting at position <b>Offset</b>.
+   --  Store the 32-bit value **Value** as a big-endian value in the byte array
+   --  **Data** starting at position **Offset**.
    procedure Store_BE32 (Data   : in out Ada.Streams.Stream_Element_Array;
                          Value  : in Interfaces.Unsigned_32;
                          Offset : in Ada.Streams.Stream_Element_Offset);

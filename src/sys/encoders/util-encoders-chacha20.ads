@@ -86,22 +86,22 @@ package Util.Encoders.ChaCha20 with Preelaborate is
    --  ------------------------------
    --  ChaCha20 encoder
    --  ------------------------------
-   --  This <b>Encoder</b> encrypts the binary input stream by XOR-ing it with
+   --  This **Encoder** encrypts the binary input stream by XOR-ing it with
    --  the ChaCha20 keystream.  As ChaCha20 is a stream cipher, the output has
    --  the same length as the input and no padding is added.
    type Encoder is new Cipher and Util.Encoders.Transformer with private;
 
-   --  Encrypt the binary input stream represented by <b>Data</b> into
-   --  the output stream <b>Into</b>.
+   --  Encrypt the binary input stream represented by **Data** into
+   --  the output stream **Into**.
    --
    --  If the transformer does not have enough room to write the result,
-   --  it must return in <b>Encoded</b> the index of the last encoded
-   --  position in the <b>Data</b> stream.
+   --  it must return in **Encoded** the index of the last encoded
+   --  position in the **Data** stream.
    --
-   --  The transformer returns in <b>Last</b> the last valid position
-   --  in the output stream <b>Into</b>.
+   --  The transformer returns in **Last** the last valid position
+   --  in the output stream **Into**.
    --
-   --  The <b>Encoding_Error</b> exception is raised if the input
+   --  The **Encoding_Error** exception is raised if the input
    --  stream cannot be transformed.
    overriding
    procedure Transform (E       : in out Encoder;
@@ -114,12 +114,12 @@ package Util.Encoders.ChaCha20 with Preelaborate is
    --  ------------------------------
    --  ChaCha20 decoder
    --  ------------------------------
-   --  This <b>Decoder</b> decrypts the binary input stream.  As ChaCha20 is
+   --  This **Decoder** decrypts the binary input stream.  As ChaCha20 is
    --  a stream cipher, the decryption is the same operation as the encryption.
    type Decoder is new Cipher and Util.Encoders.Transformer with private;
 
-   --  Decrypt the binary input stream represented by <b>Data</b> into
-   --  the output stream <b>Into</b>.
+   --  Decrypt the binary input stream represented by **Data** into
+   --  the output stream **Into**.
    overriding
    procedure Transform (E       : in out Decoder;
                         Data    : in Ada.Streams.Stream_Element_Array;

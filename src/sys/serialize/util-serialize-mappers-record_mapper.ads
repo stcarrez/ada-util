@@ -11,11 +11,11 @@ generic
    type Element_Type_Access is access all Element_Type;
    type Fields is (<>);
 
-   --  The <b>Set_Member</b> procedure will be called by the mapper when a mapping associated
-   --  with <b>Field</b> is recognized.  The <b>Value</b> holds the value that was extracted
-   --  according to the mapping.  The <b>Set_Member</b> procedure should save in the target
-   --  object <b>Into</b> the value.  If an error is detected, the procedure can raise the
-   --  <b>Util.Serialize.Mappers.Field_Error</b> exception.  The exception message will be
+   --  The **Set_Member** procedure will be called by the mapper when a mapping associated
+   --  with **Field** is recognized.  The **Value** holds the value that was extracted
+   --  according to the mapping.  The **Set_Member** procedure should save in the target
+   --  object **Into** the value.  If an error is detected, the procedure can raise the
+   --  **Util.Serialize.Mappers.Field_Error** exception.  The exception message will be
    --  reported by the IO reader as an error.
    with procedure Set_Member (Into   : in out Element_Type;
                               Field  : in Fields;
@@ -33,7 +33,7 @@ package Util.Serialize.Mappers.Record_Mapper is
      access function (From  : in Element_Type;
                       Field : in Fields) return Util.Beans.Objects.Object;
 
-   --  Procedure to give access to the <b>Element_Type</b> object from the context.
+   --  Procedure to give access to the **Element_Type** object from the context.
    type Process_Object is not null
    access procedure (Ctx     : in out Util.Serialize.Contexts.Context'Class;
                      Attr    : in Mapping'Class;
@@ -48,8 +48,8 @@ package Util.Serialize.Mappers.Record_Mapper is
                      Element : in out Element_Type;
                      Value   : in Util.Beans.Objects.Object);
 
-   --  Set the attribute member described by the <b>Attr</b> mapping
-   --  into the value passed in <b>Element</b>.  This operation will call
+   --  Set the attribute member described by the **Attr** mapping
+   --  into the value passed in **Element**.  This operation will call
    --  the package parameter function of the same name.
    procedure Set_Member (Attr    : in Mapping'Class;
                          Element : in out Element_Type;
@@ -65,14 +65,14 @@ package Util.Serialize.Mappers.Record_Mapper is
    --  Get the element object.
    function Get_Element (Data : in Element_Data) return Element_Type_Access;
 
-   --  Set the element object.  When <b>Release</b> is set, the element <b>Element</b>
-   --  will be freed when the reader context is deleted (by <b>Finalize</b>).
+   --  Set the element object.  When **Release** is set, the element **Element**
+   --  will be freed when the reader context is deleted (by **Finalize**).
    procedure Set_Element (Data    : in out Element_Data;
                           Element : in Element_Type_Access;
                           Release : in Boolean := False);
 
    --  Finalize the object when it is removed from the reader context.
-   --  If the <b>Release</b> parameter was set, the target element will be freed.
+   --  If the **Release** parameter was set, the target element will be freed.
    overriding
    procedure Finalize (Data : in out Element_Data);
 
@@ -83,29 +83,29 @@ package Util.Serialize.Mappers.Record_Mapper is
    type Mapper_Access is access all Mapper'Class;
 
    --  Execute the mapping operation on the object associated with the current context.
-   --  The object is extracted from the context and the <b>Execute</b> operation is called.
+   --  The object is extracted from the context and the **Execute** operation is called.
    overriding
    procedure Execute (Handler : in Mapper;
                       Map     : in Mapping'Class;
                       Ctx     : in out Util.Serialize.Contexts.Context'Class;
                       Value   : in Util.Beans.Objects.Object);
 
-   --  Add a mapping for setting a member.  When the attribute rule defined by <b>Path</b>
-   --  is matched, the <b>Set_Member</b> procedure will be called with the value and the
-   --  <b>Field</b> identification.
+   --  Add a mapping for setting a member.  When the attribute rule defined by **Path**
+   --  is matched, the **Set_Member** procedure will be called with the value and the
+   --  **Field** identification.
    procedure Add_Mapping (Into  : in out Mapper;
                           Path  : in String;
                           Field : in Fields);
 
    --  Add a mapping associated with the path and described by a mapper object.
-   --  The <b>Proxy</b> procedure is in charge of giving access to the target
-   --  object used by the <b>Map</b> mapper.
+   --  The **Proxy** procedure is in charge of giving access to the target
+   --  object used by the **Map** mapper.
    procedure Add_Mapping (Into  : in out Mapper;
                           Path  : in String;
                           Map   : in Util.Serialize.Mappers.Mapper_Access;
                           Proxy : in Proxy_Object);
 
-   --  Clone the <b>Handler</b> instance and get a copy of that single object.
+   --  Clone the **Handler** instance and get a copy of that single object.
    overriding
    function Clone (Handler : in Mapper) return Util.Serialize.Mappers.Mapper_Access;
 
@@ -118,14 +118,14 @@ package Util.Serialize.Mappers.Record_Mapper is
 
    function Get_Getter (From : in Mapper) return Get_Member_Access;
 
-   --  Set the element in the context.  When <b>Release</b> is set, the element <b>Element</b>
-   --  will be freed when the reader context is deleted (by <b>Finalize</b>).
+   --  Set the element in the context.  When **Release** is set, the element **Element**
+   --  will be freed when the reader context is deleted (by **Finalize**).
    procedure Set_Context (Ctx     : in out Util.Serialize.Contexts.Context'Class;
                           Element : in Element_Type_Access;
                           Release : in Boolean := False);
 
-   --  Build a default mapping based on the <b>Fields</b> enumeration.
-   --  The enumeration name is used for the mapping name with the optional <b>FIELD_</b>
+   --  Build a default mapping based on the **Fields** enumeration.
+   --  The enumeration name is used for the mapping name with the optional **FIELD_**
    --  prefix stripped.
    procedure Add_Default_Mapping (Into : in out Mapper);
 

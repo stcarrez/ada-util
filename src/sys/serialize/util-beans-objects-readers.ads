@@ -19,7 +19,7 @@ package Util.Beans.Objects.Readers is
 
    --  Start a new object associated with the given name.  This is called when
    --  the '{' is reached.  The reader must be updated so that the next
-   --  <b>Set_Member</b> procedure will associate the name/value pair on the
+   --  **Set_Member** procedure will associate the name/value pair on the
    --  new object.
    overriding
    procedure Start_Object (Handler : in out Reader;

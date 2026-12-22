@@ -45,7 +45,7 @@ package Util.Http.Mockups is
                          Name    : in String;
                          Value   : in String);
 
-   --  Iterate over the message headers and executes the <b>Process</b> procedure.
+   --  Iterate over the message headers and executes the **Process** procedure.
    overriding
    procedure Iterate_Headers (Message : in Mockup_Message;
                               Process : not null access

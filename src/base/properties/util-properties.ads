@@ -201,7 +201,7 @@ package Util.Properties is
 
    --  Load the properties from the file input stream.  The file must follow
    --  the definition of Java property files.  When a prefix is specified, keep
-   --  only the properties that starts with the prefix.  When <b>Strip</b> is True,
+   --  only the properties that starts with the prefix.  When **Strip** is True,
    --  the prefix part is removed from the property name.
    procedure Load_Properties (Self   : in out Manager'Class;
                               File   : in Ada.Text_IO.File_Type;
@@ -210,7 +210,7 @@ package Util.Properties is
 
    --  Load the properties from the file.  The file must follow the
    --  definition of Java property files.  When a prefix is specified, keep
-   --  only the properties that starts with the prefix.  When <b>Strip</b> is True,
+   --  only the properties that starts with the prefix.  When **Strip** is True,
    --  the prefix part is removed from the property name.
    --  Raises NAME_ERROR if the file does not exist.
    procedure Load_Properties (Self   : in out Manager'Class;
@@ -224,7 +224,7 @@ package Util.Properties is
                               Prefix : in String := "");
 
    --  Copy the properties from FROM which start with a given prefix.
-   --  If the prefix is empty, all properties are copied.  When <b>Strip</b> is True,
+   --  If the prefix is empty, all properties are copied.  When **Strip** is True,
    --  the prefix part is removed from the property name.
    procedure Copy (Self   : in out Manager'Class;
                    From   : in Manager'Class;

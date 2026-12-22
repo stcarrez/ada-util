@@ -206,7 +206,7 @@ package Util.Beans.Objects is
                        Name  : in String) return Object;
 
    --  Set into the target object a value identified by the name.
-   --  The target object must be a <tt>Bean</tt> instance that implements the <tt>Set_Value</tt>
+   --  The target object must be a `Bean` instance that implements the `Set_Value`
    --  procedure.  The operation does nothing if this is not the case.
    procedure Set_Value (Into  : in Object;
                         Name  : in String;
@@ -267,8 +267,8 @@ package Util.Beans.Objects is
    function To_Object (Value : in Util.Blobs.Blob_Ref) return Object;
 
    --  Create an object that refers to the bean object.  With the storage type
-   --  <b>DYNAMIC</b>, the default, the bean object will be freed when there is
-   --  no <b>Object</b> that refers to that bean.  With <b>STATIC</b>, the bean
+   --  **DYNAMIC**, the default, the bean object will be freed when there is
+   --  no **Object** that refers to that bean.  With **STATIC**, the bean
    --  is a static bean and it will not be freed automatically.
    function To_Object (Value   : access Util.Beans.Basic.Readonly_Bean'Class;
                        Storage : in Storage_Type := DYNAMIC) return Object;

@@ -8,7 +8,7 @@ with Ada.Streams;
 with Ada.Finalization;
 with Util.Encoders.SHA512;
 
---  The <b>Util.Encoders.HMAC.SHA512</b> package generates HMAC-SHA512 authentication
+--  The **Util.Encoders.HMAC.SHA512** package generates HMAC-SHA512 authentication
 --  (See RFC 2104 - HMAC: Keyed-Hashing for Message Authentication).
 package Util.Encoders.HMAC.SHA512 is
 
@@ -32,7 +32,7 @@ package Util.Encoders.HMAC.SHA512 is
                    Result : out Util.Encoders.SHA512.Hash_Array);
 
    --  Sign the data string with the key and return the HMAC-SHA512 code as base64 string.
-   --  When <b>URL</b> is True, use the base64 URL alphabet to encode in base64.
+   --  When **URL** is True, use the base64 URL alphabet to encode in base64.
    function Sign_Base64 (Key  : in String;
                          Data : in String;
                          URL  : in Boolean := False) return Util.Encoders.SHA512.Base64_Digest;
@@ -42,12 +42,12 @@ package Util.Encoders.HMAC.SHA512 is
    --  ------------------------------
    type Context is limited private;
 
-   --  Set the hmac private key.  The key must be set before calling any <b>Update</b>
+   --  Set the hmac private key.  The key must be set before calling any **Update**
    --  procedure.
    procedure Set_Key (E   : in out Context;
                       Key : in String);
 
-   --  Set the hmac private key.  The key must be set before calling any <b>Update</b>
+   --  Set the hmac private key.  The key must be set before calling any **Update**
    --  procedure.
    procedure Set_Key (E   : in out Context;
                       Key : in Ada.Streams.Stream_Element_Array);
@@ -67,18 +67,18 @@ package Util.Encoders.HMAC.SHA512 is
                      S : in Secret_Key);
 
    --  Computes the HMAC-SHA512 with the private key and the data collected by
-   --  the <b>Update</b> procedures.  Returns the raw binary hash in <b>Hash</b>.
+   --  the **Update** procedures.  Returns the raw binary hash in **Hash**.
    procedure Finish (E    : in out Context;
                      Hash : out Util.Encoders.SHA512.Hash_Array);
 
    --  Computes the HMAC-SHA512 with the private key and the data collected by
-   --  the <b>Update</b> procedures.  Returns the hexadecimal hash in <b>Hash</b>.
+   --  the **Update** procedures.  Returns the hexadecimal hash in **Hash**.
    procedure Finish (E    : in out Context;
                      Hash : out Util.Encoders.SHA512.Digest);
 
    --  Computes the HMAC-SHA512 with the private key and the data collected by
-   --  the <b>Update</b> procedures.  Returns the base64 hash in <b>Hash</b>.
-   --  When <b>URL</b> is True, use the base64 URL alphabet to encode in base64.
+   --  the **Update** procedures.  Returns the base64 hash in **Hash**.
+   --  When **URL** is True, use the base64 URL alphabet to encode in base64.
    procedure Finish_Base64 (E    : in out Context;
                             Hash : out Util.Encoders.SHA512.Base64_Digest;
                             URL  : in Boolean := False);

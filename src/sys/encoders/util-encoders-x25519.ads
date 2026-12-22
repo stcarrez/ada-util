@@ -10,7 +10,7 @@ with Util.Encoders.Random;
 
 --  == X25519 key exchange ==
 --  The `Util.Encoders.X25519` package implements the X25519 key agreement
---  defined by RFC 7748 (<i>Elliptic Curves for Security</i>).  It can be used
+--  defined by RFC 7748 (*Elliptic Curves for Security*).  It can be used
 --  with an HKDF algorithm for authentication with AES or ChaCha20.
 --
 --  The X25519 function computes a 32-byte shared secret from a 32-byte
@@ -58,7 +58,7 @@ package Util.Encoders.X25519 is
    subtype Shared_Key is Util.Encoders.Secret_Key (Length => Key_Size);
 
    --  The raw X25519 function of RFC 7748: compute the u-coordinate of
-   --  [scalar]P where P has the u-coordinate <tt>U</tt>.  The scalar is
+   --  [scalar]P where P has the u-coordinate `U`.  The scalar is
    --  clamped as specified by RFC 7748 before the scalar multiplication.
    procedure X25519 (Scalar : in Key;
                      U      : in Public_Key;

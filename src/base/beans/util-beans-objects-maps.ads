@@ -79,7 +79,7 @@ package Util.Beans.Objects.Maps is
    --  ------------------------------
    --  Map Bean
    --  ------------------------------
-   --  The <b>Map_Bean</b> is a map of objects that also exposes the <b>Bean</b> interface.
+   --  The **Map_Bean** is a map of objects that also exposes the **Bean** interface.
    --  This allows the map to be available and accessed from an Object instance.
    type Map_Bean is new Maps.Map and Util.Beans.Basic.Bean and Iterator_Bean with private;
    type Map_Bean_Access is access all Map_Bean'Class;
@@ -106,7 +106,7 @@ package Util.Beans.Objects.Maps is
    overriding
    function Last (From : in Map_Bean) return Iterators.Proxy_Iterator_Access;
 
-   --  Create an object that contains a <tt>Map_Bean</tt> instance.
+   --  Create an object that contains a `Map_Bean` instance.
    function Create return Object;
 
    --  Iterate over the members of the map.

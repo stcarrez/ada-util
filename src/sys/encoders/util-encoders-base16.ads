@@ -6,7 +6,7 @@
 -----------------------------------------------------------------------
 with Ada.Streams;
 
---  The <b>Util.Encodes.Base16</b> packages encodes and decodes streams
+--  The **Util.Encodes.Base16** packages encodes and decodes streams
 --  in hexadecimal.
 package Util.Encoders.Base16 with Preelaborate is
 
@@ -31,23 +31,23 @@ package Util.Encoders.Base16 with Preelaborate is
    --  ------------------------------
    --  Base16 encoder
    --  ------------------------------
-   --  This <b>Encoder</b> translates the (binary) input stream into
+   --  This **Encoder** translates the (binary) input stream into
    --  an ascii hexadecimal stream.  The encoding alphabet is: 0123456789ABCDEF.
    type Encoder is new Util.Encoders.Transformer with private;
 
    Max_Finish_Size : constant := 0;
 
-   --  Encodes the binary input stream represented by <b>Data</b> into
-   --  the a base16 (hexadecimal) output stream <b>Into</b>.
+   --  Encodes the binary input stream represented by **Data** into
+   --  the a base16 (hexadecimal) output stream **Into**.
    --
    --  If the transformer does not have enough room to write the result,
-   --  it must return in <b>Encoded</b> the index of the last encoded
-   --  position in the <b>Data</b> stream.
+   --  it must return in **Encoded** the index of the last encoded
+   --  position in the **Data** stream.
    --
-   --  The transformer returns in <b>Last</b> the last valid position
-   --  in the output stream <b>Into</b>.
+   --  The transformer returns in **Last** the last valid position
+   --  in the output stream **Into**.
    --
-   --  The <b>Encoding_Error</b> exception is raised if the input
+   --  The **Encoding_Error** exception is raised if the input
    --  stream cannot be transformed.
    overriding
    procedure Transform (E       : in out Encoder;
@@ -59,20 +59,20 @@ package Util.Encoders.Base16 with Preelaborate is
    --  ------------------------------
    --  Base16 decoder
    --  ------------------------------
-   --  The <b>Decoder</b> decodes an hexadecimal stream into a binary stream.
+   --  The **Decoder** decodes an hexadecimal stream into a binary stream.
    type Decoder is new Util.Encoders.Transformer with private;
 
-   --  Decodes the base16 input stream represented by <b>Data</b> into
-   --  the binary output stream <b>Into</b>.
+   --  Decodes the base16 input stream represented by **Data** into
+   --  the binary output stream **Into**.
    --
    --  If the transformer does not have enough room to write the result,
-   --  it must return in <b>Encoded</b> the index of the last encoded
-   --  position in the <b>Data</b> stream.
+   --  it must return in **Encoded** the index of the last encoded
+   --  position in the **Data** stream.
    --
-   --  The transformer returns in <b>Last</b> the last valid position
-   --  in the output stream <b>Into</b>.
+   --  The transformer returns in **Last** the last valid position
+   --  in the output stream **Into**.
    --
-   --  The <b>Encoding_Error</b> exception is raised if the input
+   --  The **Encoding_Error** exception is raised if the input
    --  stream cannot be transformed.
    overriding
    procedure Transform (E       : in out Decoder;

@@ -5,7 +5,7 @@
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
 
---  The <b>Counters</b> package defines the <b>Counter</b> type which provides
+--  The **Counters** package defines the **Counter** type which provides
 --  atomic increment and decrement operations.  It is intended to be used to
 --  implement reference counting in a multi-threaded environment.
 --
@@ -29,7 +29,7 @@ package Util.Concurrent.Counters is
    --  ------------------------------
    --  Atomic Counter
    --  ------------------------------
-   --  The atomic <b>Counter</b> implements a simple counter that can be
+   --  The atomic **Counter** implements a simple counter that can be
    --  incremented or decremented atomically.
    type Counter is limited private;
    type Counter_Access is access all Counter;

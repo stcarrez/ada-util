@@ -11,7 +11,7 @@ with Util.Beans.Basic;
 package Util.Beans.Objects.Lists is
 
    --  The list of elements is defined in a public part so that applications
-   --  can easily add or remove elements in the target list.  The <b>List_Bean</b>
+   --  can easily add or remove elements in the target list.  The **List_Bean**
    --  type holds the real implementation with the private parts.
    type Abstract_List_Bean is abstract new Util.Beans.Basic.List_Bean with record
       List : aliased Vectors.Vector;
@@ -20,7 +20,7 @@ package Util.Beans.Objects.Lists is
    --  ------------------------------
    --  List of objects
    --  ------------------------------
-   --  The <b>List_Bean</b> type gives access to a list of objects.
+   --  The **List_Bean** type gives access to a list of objects.
    type List_Bean is new Abstract_List_Bean with private;
    type List_Bean_Access is access all List_Bean'Class;
 

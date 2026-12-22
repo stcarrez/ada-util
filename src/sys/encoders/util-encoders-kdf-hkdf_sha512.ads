@@ -7,7 +7,7 @@
 with Util.Encoders.KDF.HKDF;
 with Util.Encoders.HMAC.SHA512;
 
---  The <b>Util.Encoders.KDF.HKDF_SHA512</b> package is the instantiation of the
+--  The **Util.Encoders.KDF.HKDF_SHA512** package is the instantiation of the
 --  RFC 5869 HKDF key derivation function with HMAC-SHA512.
 package Util.Encoders.KDF.HKDF_SHA512 is
   new Util.Encoders.KDF.HKDF (Length => Util.Encoders.HMAC.SHA512.HASH_SIZE,

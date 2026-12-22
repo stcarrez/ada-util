@@ -23,7 +23,7 @@ package Util.Streams.Files is
    --  -----------------------
    --  File stream
    --  -----------------------
-   --  The <b>File_Stream</b> is an output/input stream that reads or writes
+   --  The **File_Stream** is an output/input stream that reads or writes
    --  into a file-based stream.
    type File_Stream is limited new Output_Stream and Input_Stream with private;
 
@@ -49,7 +49,7 @@ package Util.Streams.Files is
                     Buffer : in Ada.Streams.Stream_Element_Array);
 
    --  Read into the buffer as many bytes as possible and return in
-   --  <b>last</b> the position of the last byte read.
+   --  **last** the position of the last byte read.
    overriding
    procedure Read (Stream : in out File_Stream;
                    Into   : out Ada.Streams.Stream_Element_Array;

@@ -22,7 +22,7 @@ package Util.Streams.Texts is
    --  -----------------------
    --  Print stream
    --  -----------------------
-   --  The <b>Print_Stream</b> is an output stream which provides helper methods
+   --  The **Print_Stream** is an output stream which provides helper methods
    --  for writing text streams.
    type Print_Stream is new Buffered.Output_Buffer_Stream with private;
    type Print_Stream_Access is access all Print_Stream'Class;
@@ -66,17 +66,17 @@ package Util.Streams.Texts is
    --  -----------------------
    --  Reader stream
    --  -----------------------
-   --  The <b>Reader_Stream</b> is an input stream which provides helper methods
+   --  The **Reader_Stream** is an input stream which provides helper methods
    --  for reading text streams.
    type Reader_Stream is new Buffered.Input_Buffer_Stream with private;
    type Reader_Stream_Access is access all Reader_Stream'Class;
 
-   --  Initialize the reader to read the input from the input stream given in <b>From</b>.
+   --  Initialize the reader to read the input from the input stream given in **From**.
    procedure Initialize (Stream : in out Reader_Stream;
                          From   : access Input_Stream'Class);
 
    --  Read an input line from the input stream.  The line is terminated by ASCII.LF.
-   --  When <b>Strip</b> is set, the line terminators (ASCII.CR, ASCII.LF) are removed.
+   --  When **Strip** is set, the line terminators (ASCII.CR, ASCII.LF) are removed.
    procedure Read_Line (Stream : in out Reader_Stream;
                         Into   : out Ada.Strings.Unbounded.Unbounded_String;
                         Strip  : in Boolean := False);

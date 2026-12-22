@@ -9,12 +9,12 @@ with Ada.Finalization;
 with Util.Concurrent.Counters;
 
 --  == Introduction ==
---  The <b>Util.Concurrent.Arrays</b> generic package defines an array which provides a
+--  The **Util.Concurrent.Arrays** generic package defines an array which provides a
 --  concurrent read only access and a protected exclusive write access.  This implementation
 --  is intended to be used in applications that have to frequently iterate over the array
 --  content.  Adding or removing elements in the array is assumed to be a not so frequent
 --  operation.  Based on these assumptions, updating the array is implemented by
---  using the <tt>copy on write</tt> design pattern.  Read access is provided through a
+--  using the `copy on write` design pattern.  Read access is provided through a
 --  reference object that can be shared by multiple readers.
 --
 --  == Declaration ==
@@ -64,12 +64,12 @@ package Util.Concurrent.Arrays is
    --  Returns True if the container is empty.
    function Is_Empty (Container : in Ref) return Boolean;
 
-   --  Iterate over the vector elements and execute the <b>Process</b> procedure
+   --  Iterate over the vector elements and execute the **Process** procedure
    --  with the element as parameter.
    procedure Iterate (Container : in Ref;
                       Process   : not null access procedure (Item : in Element_Type));
 
-   --  Iterate over the vector elements in reverse order and execute the <b>Process</b> procedure
+   --  Iterate over the vector elements in reverse order and execute the **Process** procedure
    --  with the element as parameter.
    procedure Reverse_Iterate (Container : in Ref;
                               Process   : not null access procedure (Item : in Element_Type));
@@ -82,12 +82,12 @@ package Util.Concurrent.Arrays is
    function Get (Container : in Vector'Class) return Ref;
 
    --  Append the element to the vector.  The modification will not be visible to readers
-   --  until they call the <b>Get</b> function.
+   --  until they call the **Get** function.
    procedure Append (Container : in out Vector;
                      Item      : in Element_Type);
 
-   --  Remove the element represented by <b>Item</b> from the vector.  The modification will
-   --  not be visible to readers until they call the <b>Get</b> function.
+   --  Remove the element represented by **Item** from the vector.  The modification will
+   --  not be visible to readers until they call the **Get** function.
    procedure Remove (Container : in out Vector;
                      Item      : in Element_Type);
 
@@ -114,7 +114,7 @@ private
       Target : Vector_Record_Access := null;
    end record;
 
-   --  Release the reference.  Invoke <b>Finalize</b> and free the storage if it was
+   --  Release the reference.  Invoke **Finalize** and free the storage if it was
    --  the last reference.
    overriding
    procedure Finalize (Obj : in out Ref);

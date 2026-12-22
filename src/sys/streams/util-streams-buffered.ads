@@ -99,7 +99,7 @@ package Util.Streams.Buffered is
                          Output  : access Output_Stream'Class;
                          Size    : in Positive);
 
-   --  Initialize the stream with a buffer of <b>Size</b> bytes.
+   --  Initialize the stream with a buffer of **Size** bytes.
    overriding
    procedure Initialize (Stream  : in out Output_Buffer_Stream;
                          Size    : in Positive);

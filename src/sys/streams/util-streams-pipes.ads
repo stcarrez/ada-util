@@ -83,37 +83,37 @@ package Util.Streams.Pipes is
    --  -----------------------
    --  Pipe stream
    --  -----------------------
-   --  The <b>Pipe_Stream</b> is an output/input stream that reads or writes
+   --  The **Pipe_Stream** is an output/input stream that reads or writes
    --  to or from a process.
    type Pipe_Stream is limited new Output_Stream and Input_Stream with private;
 
    --  Set the shell executable path to use to launch a command.  The default on Unix is
    --  the /bin/sh command.  Argument splitting is done by the /bin/sh -c command.
    --  When setting an empty shell command, the argument splitting is done by the
-   --  <tt>Spawn</tt> procedure.
+   --  `Spawn` procedure.
    procedure Set_Shell (Stream : in out Pipe_Stream;
                         Shell  : in String);
 
    --  Before launching the process, redirect the input stream of the process
    --  to the specified file.
-   --  Raises <b>Invalid_State</b> if the process is running.
+   --  Raises **Invalid_State** if the process is running.
    procedure Set_Input_Stream (Stream : in out Pipe_Stream;
                                File   : in String);
 
    --  Set the output stream of the process.
-   --  Raises <b>Invalid_State</b> if the process is running.
+   --  Raises **Invalid_State** if the process is running.
    procedure Set_Output_Stream (Stream : in out Pipe_Stream;
                                 File   : in String;
                                 Append : in Boolean := False);
 
    --  Set the error stream of the process.
-   --  Raises <b>Invalid_State</b> if the process is running.
+   --  Raises **Invalid_State** if the process is running.
    procedure Set_Error_Stream (Stream : in out Pipe_Stream;
                                File   : in String;
                                Append : in Boolean := False);
 
    --  Set the working directory that the process will use once it is created.
-   --  The directory must exist or the <b>Invalid_Directory</b> exception will be raised.
+   --  The directory must exist or the **Invalid_Directory** exception will be raised.
    procedure Set_Working_Directory (Stream : in out Pipe_Stream;
                                     Path   : in String);
 
@@ -121,8 +121,8 @@ package Util.Streams.Pipes is
    procedure Set_Allocate_TTY (Stream   : in out Pipe_Stream;
                                Allocate : in Boolean := True);
 
-   --  Set the size of the terminal allocated by <tt>Set_Allocate_TTY</tt>.
-   --  Raises <b>Invalid_State</b> if the process is running.
+   --  Set the size of the terminal allocated by `Set_Allocate_TTY`.
+   --  Raises **Invalid_State** if the process is running.
    procedure Set_Terminal_Size (Stream : in out Pipe_Stream;
                                 Rows   : in Positive;
                                 Cols   : in Positive);
@@ -153,7 +153,7 @@ package Util.Streams.Pipes is
                     Buffer : in Ada.Streams.Stream_Element_Array);
 
    --  Read into the buffer as many bytes as possible and return in
-   --  <b>last</b> the position of the last byte read.
+   --  **last** the position of the last byte read.
    overriding
    procedure Read (Stream : in out Pipe_Stream;
                    Into   : out Ada.Streams.Stream_Element_Array;

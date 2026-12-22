@@ -7,7 +7,7 @@
 with Ada.Finalization;
 with Interfaces;
 
---  The <b>Util.Encodes.SHA1</b> package generates SHA-1 hash according to
+--  The **Util.Encodes.SHA1** package generates SHA-1 hash according to
 --  RFC3174 or [FIPS-180-1].
 package Util.Encoders.SHA1 with Preelaborate is
 
@@ -34,22 +34,22 @@ package Util.Encoders.SHA1 with Preelaborate is
    procedure Update (E : in out Context;
                      S : in Ada.Streams.Stream_Element_Array);
 
-   --  Computes the SHA1 hash and returns the raw binary hash in <b>Hash</b>.
+   --  Computes the SHA1 hash and returns the raw binary hash in **Hash**.
    procedure Finish (E    : in out Context;
                      Hash : out Hash_Array);
 
-   --  Computes the SHA1 hash and returns the hexadecimal hash in <b>Hash</b>.
+   --  Computes the SHA1 hash and returns the hexadecimal hash in **Hash**.
    procedure Finish (E    : in out Context;
                      Hash : out Digest);
 
-   --  Computes the SHA1 hash and returns the base64 hash in <b>Hash</b>.
+   --  Computes the SHA1 hash and returns the base64 hash in **Hash**.
    procedure Finish_Base64 (E    : in out Context;
                             Hash : out Base64_Digest);
 
    --  ------------------------------
    --  SHA1 encoder
    --  ------------------------------
-   --  This <b>Encoder</b> translates the (binary) input stream into
+   --  This **Encoder** translates the (binary) input stream into
    --  an SHA1 hexadecimal stream.  The encoding alphabet is: 0123456789ABCDEF.
    type Encoder is limited new Util.Encoders.Transformer with private;
    type Encoder_Access is access all Encoder'Class;
@@ -63,17 +63,17 @@ package Util.Encoders.SHA1 with Preelaborate is
    procedure Set_Format (E : in out Encoder;
                          Format : in Format_Type);
 
-   --  Encodes the binary input stream represented by <b>Data</b> into
-   --  an SHA-1 hash output stream <b>Into</b>.
+   --  Encodes the binary input stream represented by **Data** into
+   --  an SHA-1 hash output stream **Into**.
    --
    --  If the transformer does not have enough room to write the result,
-   --  it must return in <b>Encoded</b> the index of the last encoded
-   --  position in the <b>Data</b> stream.
+   --  it must return in **Encoded** the index of the last encoded
+   --  position in the **Data** stream.
    --
-   --  The transformer returns in <b>Last</b> the last valid position
-   --  in the output stream <b>Into</b>.
+   --  The transformer returns in **Last** the last valid position
+   --  in the output stream **Into**.
    --
-   --  The <b>Encoding_Error</b> exception is raised if the input
+   --  The **Encoding_Error** exception is raised if the input
    --  stream cannot be transformed.
    overriding
    procedure Transform (E       : in out Encoder;
@@ -83,8 +83,8 @@ package Util.Encoders.SHA1 with Preelaborate is
                         Encoded : out Ada.Streams.Stream_Element_Offset);
 
    --  Finish the encoding: compute the SHA-1 hash of the data accumulated by
-   --  the successive <b>Transform</b> calls and write the hexadecimal digest
-   --  (40 characters) in <b>Into</b>.
+   --  the successive **Transform** calls and write the hexadecimal digest
+   --  (40 characters) in **Into**.
    overriding
    procedure Finish (E    : in out Encoder;
                      Into : in out Ada.Streams.Stream_Element_Array;

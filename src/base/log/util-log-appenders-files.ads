@@ -40,7 +40,7 @@ package Util.Log.Appenders.Files is
                      Logger  : in String);
 
    --  Set the file where the appender will write the logs.
-   --  When <tt>Append</tt> is true, the log message are appended to the existing file.
+   --  When `Append` is true, the log message are appended to the existing file.
    --  When set to false, the file is cleared before writing new messages.
    procedure Set_File (Self   : in out File_Appender;
                        Path   : in String;

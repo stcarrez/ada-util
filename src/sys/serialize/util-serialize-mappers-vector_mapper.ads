@@ -30,7 +30,7 @@ package Util.Serialize.Mappers.Vector_Mapper is
 
    type Vector_Type_Access is access all Vector;
 
-   --  Procedure to give access to the <b>Vector</b> object from the context.
+   --  Procedure to give access to the **Vector** object from the context.
    type Process_Object is not null
    access procedure (Ctx     : in out Util.Serialize.Contexts.Context'Class;
                      Process : not null access procedure (Item : in out Vector));
@@ -56,14 +56,14 @@ package Util.Serialize.Mappers.Vector_Mapper is
    type Mapper_Access is access all Mapper'Class;
 
    --  Execute the mapping operation on the object associated with the current context.
-   --  The object is extracted from the context and the <b>Execute</b> operation is called.
+   --  The object is extracted from the context and the **Execute** operation is called.
    overriding
    procedure Execute (Handler : in Mapper;
                       Map     : in Mapping'Class;
                       Ctx     : in out Util.Serialize.Contexts.Context'Class;
                       Value   : in Util.Beans.Objects.Object);
 
-   --  Set the <b>Data</b> vector in the context.
+   --  Set the **Data** vector in the context.
    procedure Set_Context (Ctx  : in out Util.Serialize.Contexts.Context'Class;
                           Data : in Vector_Type_Access);
 

@@ -145,19 +145,19 @@ package Util.Dates.Formats is
    AM_DEFAULT                : constant String := "AM";
    PM_DEFAULT                : constant String := "PM";
 
-   --  Format the date passed in <b>Date</b> using the date pattern specified in <b>Pattern</b>.
-   --  The date pattern is similar to the Unix <b>strftime</b> operation.
+   --  Format the date passed in **Date** using the date pattern specified in **Pattern**.
+   --  The date pattern is similar to the Unix **strftime** operation.
    --
-   --  For month and day of week strings, use the resource bundle passed in <b>Bundle</b>.
-   --  Append the formatted date in the <b>Into</b> string.
+   --  For month and day of week strings, use the resource bundle passed in **Bundle**.
+   --  Append the formatted date in the **Into** string.
    procedure Format (Into      : in out Ada.Strings.Unbounded.Unbounded_String;
                      Pattern   : in String;
                      Date      : in Date_Record;
                      Bundle    : in Util.Properties.Manager'Class);
 
-   --  Format the date passed in <b>Date</b> using the date pattern specified in <b>Pattern</b>.
-   --  For month and day of week strings, use the resource bundle passed in <b>Bundle</b>.
-   --  Append the formatted date in the <b>Into</b> string.
+   --  Format the date passed in **Date** using the date pattern specified in **Pattern**.
+   --  For month and day of week strings, use the resource bundle passed in **Bundle**.
+   --  Append the formatted date in the **Into** string.
    procedure Format (Into      : in out Ada.Strings.Unbounded.Unbounded_String;
                      Pattern   : in String;
                      Date      : in Ada.Calendar.Time;
@@ -167,7 +167,7 @@ package Util.Dates.Formats is
                     Date      : in Ada.Calendar.Time;
                     Bundle    : in Util.Properties.Manager'Class) return String;
 
-   --  Append the localized month string in the <b>Into</b> string.
+   --  Append the localized month string in the **Into** string.
    --  The month string is found in the resource bundle under the name:
    --    util.month<month number>.short
    --    util.month<month number>.long
@@ -177,7 +177,7 @@ package Util.Dates.Formats is
                            Bundle : in Util.Properties.Manager'Class;
                            Short  : in Boolean := True);
 
-   --  Append the localized month string in the <b>Into</b> string.
+   --  Append the localized month string in the **Into** string.
    --  The month string is found in the resource bundle under the name:
    --    util.month<month number>.short
    --    util.month<month number>.long

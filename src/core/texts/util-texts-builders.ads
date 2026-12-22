@@ -64,11 +64,11 @@ package Util.Texts.Builders is
    procedure Set_Block_Size (Source : in out Builder;
                              Size   : in Positive);
 
-   --  Append the <tt>New_Item</tt> at the end of the source growing the buffer if necessary.
+   --  Append the `New_Item` at the end of the source growing the buffer if necessary.
    procedure Append (Source   : in out Builder;
                      New_Item : in Input);
 
-   --  Append the <tt>New_Item</tt> at the end of the source growing the buffer if necessary.
+   --  Append the `New_Item` at the end of the source growing the buffer if necessary.
    procedure Append (Source   : in out Builder;
                      New_Item : in Element_Type);
 
@@ -86,7 +86,7 @@ package Util.Texts.Builders is
    --  Clear the source freeing any storage allocated for the buffer.
    procedure Clear (Source : in out Builder);
 
-   --  Iterate over the buffer content calling the <tt>Process</tt> procedure with each
+   --  Iterate over the buffer content calling the `Process` procedure with each
    --  chunk.
    procedure Iterate (Source  : in Builder;
                       Process : not null access procedure (Chunk : in Input));
@@ -102,7 +102,7 @@ package Util.Texts.Builders is
    --  Get the buffer content as an array.
    function To_Array (Source : in Builder) return Input;
 
-   --  Return the content starting from the tail and up to <tt>Length</tt> items.
+   --  Return the content starting from the tail and up to `Length` items.
    function Tail (Source : in Builder;
                   Length : in Natural) return Input;
 
@@ -119,7 +119,7 @@ package Util.Texts.Builders is
    function Find (Source   : in Builder;
                   Position : in Positive) return Natural;
 
-   --  Call the <tt>Process</tt> procedure with the full buffer content, trying to avoid
+   --  Call the `Process` procedure with the full buffer content, trying to avoid
    --  secondary stack copies as much as possible.
    generic
       with procedure Process (Content : in Input);

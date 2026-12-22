@@ -20,7 +20,7 @@ package Util.Serialize.IO is
    --  ------------------------------
    --  Output stream for serialization
    --  ------------------------------
-   --  The <b>Output_Stream</b> interface defines the abstract operations for
+   --  The **Output_Stream** interface defines the abstract operations for
    --  the serialization framework to write objects on the stream according to
    --  a target format such as XML or JSON.
    type Output_Stream is limited interface and Util.Streams.Output_Stream;
@@ -147,7 +147,7 @@ package Util.Serialize.IO is
 
    --  Start a new object associated with the given name.  This is called when
    --  the '{' is reached.  The reader must be updated so that the next
-   --  <b>Set_Member</b> procedure will associate the name/value pair on the
+   --  **Set_Member** procedure will associate the name/value pair on the
    --  new object.
    procedure Start_Object (Handler : in out Reader;
                            Name    : in String;
@@ -197,7 +197,7 @@ package Util.Serialize.IO is
                            Content : in String;
                            Sink    : in out Reader'Class);
 
-   --  Returns true if the <b>Parse</b> operation detected at least one error.
+   --  Returns true if the **Parse** operation detected at least one error.
    function Has_Error (Handler : in Parser) return Boolean;
 
    --  Set the error logger to report messages while parsing and reading the input file.
@@ -209,7 +209,7 @@ package Util.Serialize.IO is
 
    --  Report an error while parsing the input stream.  The error message will be reported
    --  on the logger associated with the parser.  The parser will be set as in error so that
-   --  the <b>Has_Error</b> function will return True after parsing the whole file.
+   --  the **Has_Error** function will return True after parsing the whole file.
    overriding
    procedure Error (Handler : in out Parser;
                     Message : in String);

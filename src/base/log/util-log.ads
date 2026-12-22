@@ -167,7 +167,7 @@ package Util.Log is
    function Get_Level (Value   : in String;
                        Default : in Level_Type := INFO_LEVEL) return Level_Type;
 
-   --  The <tt>Logging</tt> interface defines operations that can be implemented for a
+   --  The `Logging` interface defines operations that can be implemented for a
    --  type to report errors or messages.
    type Logging is limited interface;
 

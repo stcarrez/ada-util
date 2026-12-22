@@ -61,7 +61,7 @@ package Util.Http is
    --  ------------------------------
    --  Abstract Message
    --  ------------------------------
-   --  The <b>Abstract_Message</b> interface describe an HTTP message representing either
+   --  The **Abstract_Message** interface describe an HTTP message representing either
    --  a request or a response.
    type Abstract_Message is limited interface;
 
@@ -91,7 +91,7 @@ package Util.Http is
                          Name    : in String;
                          Value   : in String) is abstract;
 
-   --  Iterate over the message headers and executes the <b>Process</b> procedure.
+   --  Iterate over the message headers and executes the **Process** procedure.
    procedure Iterate_Headers (Message : in Abstract_Message;
                               Process : not null access
                                 procedure (Name  : in String;

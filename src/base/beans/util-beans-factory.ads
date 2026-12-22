@@ -12,14 +12,14 @@ with Util.Beans.Methods;
 private with Ada.Containers.Indefinite_Hashed_Maps;
 private with Ada.Strings.Unbounded.Hash;
 
---  The <b>EL.Beans.Factory</b> package is a registry for the creation
+--  The **EL.Beans.Factory** package is a registry for the creation
 --  of request, session and application beans.
 package Util.Beans.Factory is
 
    --  The bean definition is a small descriptor used by the
    --  factory to create the bean instance when it is needed.
    --  It also defines the methods that can be specified and
-   --  invoked as part of a <b>Method_Expression</b>.
+   --  invoked as part of a **Method_Expression**.
    type Bean_Definition (Method_Count : Natural) is abstract tagged limited record
       Methods : Util.Beans.Methods.Method_Binding_Array (1 .. Method_Count);
    end record;

@@ -28,7 +28,7 @@ package Util.Systems.DLLs is
    Extension  : constant String := ".so";
 
    --  Load the shared library with the given name or path and return a library handle.
-   --  Raises the <tt>Load_Error</tt> exception if the library cannot be loaded.
+   --  Raises the `Load_Error` exception if the library cannot be loaded.
    function Load (Path : in String;
                   Mode : in Flags := Util.Systems.Constants.RTLD_LAZY) return Handle;
 
@@ -36,7 +36,7 @@ package Util.Systems.DLLs is
    procedure Unload (Lib : in Handle);
 
    --  Get a global symbol with the given name in the library.
-   --  Raises the <tt>Not_Found</tt> exception if the symbol does not exist.
+   --  Raises the `Not_Found` exception if the symbol does not exist.
    function Get_Symbol (Lib  : in Handle;
                         Name : in String) return System.Address;
 
