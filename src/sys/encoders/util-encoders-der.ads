@@ -7,7 +7,6 @@
 
 with Ada.Streams;
 
---  == DER (ASN.1) decoding and encoding ==
 --  The `Util.Encoders.DER` package provides a minimal DER (Distinguished Encoding
 --  Rules, X.690) reader and writer used to parse and produce the ASN.1 structures
 --  that carry public and private keys (X.509 SubjectPublicKeyInfo, PKCS#8

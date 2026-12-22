@@ -68,7 +68,10 @@ with Interfaces;
 --  @include util-encoders-aead.ads
 --  @include util-encoders-ed25519.ads
 --  @include util-encoders-x25519.ads
+--  @include util-encoders-ecdsa.ads
 --  @include util-encoders-rsa.ads
+--  @include util-encoders-mldsa.ads
+--  @include util-encoders-mlkem.ads
 --  @include util-encoders-ecc.ads
 --  @include util-encoders-crc32.ads
 --
