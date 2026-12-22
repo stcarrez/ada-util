@@ -28,7 +28,7 @@ ifneq ($(UTIL_TIME_64),yes)
 MAKE_ARGS += -XUTIL_TIME_64=$(UTIL_TIME_64)
 endif
 
-STATIC_MAKE_ARGS = $(MAKE_ARGS) -XUTIL_LIBRARY_TYPE=static
+STATIC_MAKE_ARGS = $(GPRFLAGS) $(MAKE_ARGS) -XUTIL_LIBRARY_TYPE=static
 SHARED_MAKE_ARGS = $(MAKE_ARGS) -XUTIL_LIBRARY_TYPE=relocatable
 SHARED_MAKE_ARGS += -XXMLADA_BUILD=relocatable
 SHARED_MAKE_ARGS += -XLIBRARY_TYPE=relocatable
@@ -111,11 +111,11 @@ $(eval $(call ada_library,utilada_unit,unit))
 
 ifeq ($(HAVE_ALIRE),yes)
 build-test:: regtests/src/util-testsuite.adb regtests/utilada_tests.gpr regtests/alire.toml
-	cd regtests && $(BUILD_COMMAND) $(MAKE_ARGS)
+	cd regtests && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS)
 else
 build-test:: regtests/src/util-testsuite.adb regtests/utilada_tests.gpr
-	cd regtests && $(BUILD_COMMAND) $(MAKE_ARGS) -Ptests_proc.gpr
-	cd regtests && $(BUILD_COMMAND) $(MAKE_ARGS) -Putilada_tests.gpr
+	cd regtests && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS) -Ptests_proc.gpr
+	cd regtests && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS) -Putilada_tests.gpr
 endif
 
 # Build and run the unit tests
