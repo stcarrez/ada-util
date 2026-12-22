@@ -15,4 +15,7 @@ package Util.Encoders.Ed25519.Tests is
    --  Test the creation of a random Ed25519 private key.
    procedure Test_Create_Private_Key (T : in out Test);
 
+   --  Test loading Ed25519 keys from their DER encoding.
+   procedure Test_Load_DER (T : in out Test);
+
 end Util.Encoders.Ed25519.Tests;

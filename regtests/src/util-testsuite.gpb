@@ -26,10 +26,17 @@ with Util.Encoders.ECC.Tests;
 with Util.Encoders.CRC32.Tests;
 with Util.Encoders.ChaCha20.Tests;
 with Util.Encoders.Poly1305.Tests;
---  with Util.Encoders.RSA.Tests;
+with Util.Encoders.RSA.Tests;
 with Util.Encoders.Random.Tests;
 with Util.Encoders.Ed25519.Tests;
+with Util.Encoders.DER.Tests;
+with Util.Encoders.ECDSA.Tests;
 with Util.Encoders.X25519.Tests;
+with Util.Encoders.SHA3.Tests;
+with Util.Encoders.MLDSA.Ring_Tests;
+with Util.Encoders.MLDSA.Tests;
+with Util.Encoders.MLKEM.Ring_Tests;
+with Util.Encoders.MLKEM.Tests;
 with Util.Mail.Tests;
 with Util.Nullables.Tests;
 with Util.Commands.Tests;
@@ -66,6 +73,9 @@ with Util.Http.Clients.Curl.Tests;
 #if HAVE_AWS = "yes"
 with Util.Http.Clients.AWS.Tests;
 # end if;
+#if HAVE_SC = "yes"
+with Util.Http.Clients.SC.Tests;
+# end if;
 #if not (OS_VERSION = "os-none")
 with Util.Systems.DLLs.Tests;
 with Util.Systems.Os.Tests;
@@ -99,10 +109,17 @@ package body Util.Testsuite is
       Util.Encoders.CRC32.Tests.Add_Tests (Result);
       Util.Encoders.ChaCha20.Tests.Add_Tests (Result);
       Util.Encoders.Poly1305.Tests.Add_Tests (Result);
-      --  Util.Encoders.RSA.Tests.Add_Tests (Result);
+      Util.Encoders.RSA.Tests.Add_Tests (Result);
       Util.Encoders.Random.Tests.Add_Tests (Result);
       Util.Encoders.Ed25519.Tests.Add_Tests (Result);
+      Util.Encoders.DER.Tests.Add_Tests (Result);
+      Util.Encoders.ECDSA.Tests.Add_Tests (Result);
       Util.Encoders.X25519.Tests.Add_Tests (Result);
+      Util.Encoders.SHA3.Tests.Add_Tests (Result);
+      Util.Encoders.MLDSA.Ring_Tests.Add_Tests (Result);
+      Util.Encoders.MLDSA.Tests.Add_Tests (Result);
+      Util.Encoders.MLKEM.Ring_Tests.Add_Tests (Result);
+      Util.Encoders.MLKEM.Tests.Add_Tests (Result);
       Util.Encoders.KDF.Tests.Add_Tests (Result);
       Util.Streams.AEAD.Tests.Add_Tests (Result);
       Util.Streams.Buffered.Tests.Add_Tests (Result);
@@ -137,6 +154,9 @@ package body Util.Testsuite is
 #end if;
 #if HAVE_AWS = "yes"
       Util.Http.Clients.AWS.Tests.Add_Tests (Result);
+#end if;
+#if HAVE_SC = "yes"
+      Util.Http.Clients.SC.Tests.Add_Tests (Result);
 #end if;
 #if not(OS_VERSION = "os-none")
       Util.Systems.DLLs.Tests.Add_Tests (Result);

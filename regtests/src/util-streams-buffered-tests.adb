@@ -329,6 +329,8 @@ package body Util.Streams.Buffered.Tests is
    --  buffer, so a Constraint_Error is raised.
    --  ------------------------------
    procedure Test_Parts_6 (T : in out Test) is
+      procedure Check;
+
       SEP : constant String := "" & ASCII.LF;
 
       procedure Check is

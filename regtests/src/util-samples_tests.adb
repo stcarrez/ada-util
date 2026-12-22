@@ -60,6 +60,10 @@ package body Util.Samples_Tests is
                        Test_Proplist'Access);
       Caller.Add_Test (Suite, "Test properties",
                        Test_Properties'Access);
+      Caller.Add_Test (Suite, "Test sign_rsa/verify_rsa",
+                       Test_Sign_Verify_RSA'Access);
+      Caller.Add_Test (Suite, "Test sign_ed25519/verify_ed25519",
+                       Test_Sign_Verify_Ed25519'Access);
    end Add_Tests;
 
    --  ------------------------------
@@ -378,5 +382,90 @@ package body Util.Samples_Tests is
       Assert_Equals (T, 0, Status, "Invalid execution status");
       Assert_Equal_Vectors (T, Expect, List, "invalid log output");
    end Test_Properties;
+
+
+   --  ------------------------------
+   --  Tests the sign_rsa and verify_rsa examples with the RSA test key
+   --  (regtests/files/private.pem and its public key regtests/files/rsa-public.pem).
+   --  ------------------------------
+   procedure Test_Sign_Verify_RSA (T : in out Test) is
+      Sig    : constant String := Util.Tests.Get_Test_Path ("rsa-signature.bin");
+      Sig512 : constant String := Util.Tests.Get_Test_Path ("rsa-signature-512.bin");
+      List   : Util.Strings.Vectors.Vector;
+      Status : Integer;
+   begin
+      if Ada.Directories.Exists (Sig) then
+         Ada.Directories.Delete_File (Sig);
+      end if;
+
+      --  Sign the Makefile with the RSA private key (SHA-256 by default).
+      Util.Processes.Tools.Execute
+        ("bin/sign_rsa regtests/files/private.pem Makefile " & Sig, List, Status);
+      Assert_Equals (T, 0, Status, "sign_rsa execution failed");
+      T.Assert (Ada.Directories.Exists (Sig), "signature file was not created");
+
+      --  Verify the signature with the RSA public key.
+      Util.Processes.Tools.Execute
+        ("bin/verify_rsa regtests/files/rsa-public.pem Makefile " & Sig, List, Status);
+      Assert_Equals (T, 0, Status, "verify_rsa execution failed");
+      Assert (T, List.Contains ("Verified OK"), "Expected 'Verified OK'");
+
+      --  SHA-512 variant.
+      Util.Processes.Tools.Execute
+        ("bin/sign_rsa -sha512 regtests/files/private.pem Makefile " & Sig512,
+         List, Status);
+      Assert_Equals (T, 0, Status, "sign_rsa -sha512 execution failed");
+      Util.Processes.Tools.Execute
+        ("bin/verify_rsa -sha512 regtests/files/rsa-public.pem Makefile " & Sig512,
+         List, Status);
+      Assert_Equals (T, 0, Status, "verify_rsa -sha512 execution failed");
+      Assert (T, List.Contains ("Verified OK"), "Expected 'Verified OK' for SHA-512");
+
+      --  A different message must not verify.
+      Util.Processes.Tools.Execute
+        ("bin/verify_rsa regtests/files/rsa-public.pem regtests/files/utf-8.txt " & Sig,
+         List, Status);
+      Assert_Equals (T, 1, Status, "verify_rsa should reject a different message");
+      Assert (T, List.Contains ("Verification Failure"),
+              "Expected 'Verification Failure'");
+   end Test_Sign_Verify_RSA;
+
+
+   --  ------------------------------
+   --  Tests the sign_ed25519 and verify_ed25519 examples with the Ed25519 test
+   --  key (regtests/files/ed25519-private.pem and ed25519-public.pem).
+   --  ------------------------------
+   procedure Test_Sign_Verify_Ed25519 (T : in out Test) is
+      Sig    : constant String := Util.Tests.Get_Test_Path ("ed25519-signature.bin");
+      List   : Util.Strings.Vectors.Vector;
+      Status : Integer;
+   begin
+      if Ada.Directories.Exists (Sig) then
+         Ada.Directories.Delete_File (Sig);
+      end if;
+
+      --  Sign the Makefile with the Ed25519 private key.
+      Util.Processes.Tools.Execute
+        ("bin/sign_ed25519 regtests/files/ed25519-private.pem Makefile " & Sig,
+         List, Status);
+      Assert_Equals (T, 0, Status, "sign_ed25519 execution failed");
+      T.Assert (Ada.Directories.Exists (Sig), "signature file was not created");
+
+      --  Verify the signature with the Ed25519 public key.
+      Util.Processes.Tools.Execute
+        ("bin/verify_ed25519 regtests/files/ed25519-public.pem Makefile " & Sig,
+         List, Status);
+      Assert_Equals (T, 0, Status, "verify_ed25519 execution failed");
+      Assert (T, List.Contains ("Signature Verified Successfully"),
+              "Expected 'Signature Verified Successfully'");
+
+      --  A different message must not verify.
+      Util.Processes.Tools.Execute
+        ("bin/verify_ed25519 regtests/files/ed25519-public.pem regtests/files/utf-8.txt "
+         & Sig, List, Status);
+      Assert_Equals (T, 1, Status, "verify_ed25519 should reject a different message");
+      Assert (T, List.Contains ("Verification Failure"),
+              "Expected 'Verification Failure'");
+   end Test_Sign_Verify_Ed25519;
 
 end Util.Samples_Tests;

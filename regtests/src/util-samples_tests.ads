@@ -32,5 +32,7 @@ package Util.Samples_Tests is
    procedure Test_Serialize_XML (T : in out Test);
    procedure Test_Proplist (T : in out Test);
    procedure Test_Properties (T : in out Test);
+   procedure Test_Sign_Verify_RSA (T : in out Test);
+   procedure Test_Sign_Verify_Ed25519 (T : in out Test);
 
 end Util.Samples_Tests;

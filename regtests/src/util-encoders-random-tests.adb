@@ -21,6 +21,8 @@ package body Util.Encoders.Random.Tests is
 
    package Caller is new Util.Test_Caller (Test, "Encoders.Random");
    procedure Check_Base64url (T : in out Test; Token : in String);
+   procedure Benchmark (Gen   : in out Generator'Class;
+                        Title : in String);
 
    --  A fake random generator that only increments the bytes: its output is
    --  completely predictable (0, 1, 2, ... 255, 0, 1, ...).
@@ -244,6 +246,7 @@ package body Util.Encoders.Random.Tests is
    --  ------------------------------
    procedure Test_Xorshiftr (T : in out Test) is
       use Interfaces;
+      procedure Check (Expected : in Unsigned_64);
       Gen : Util.Encoders.Random.Xorshiftr.Xorshiftr_Generator;
 
       procedure Check (Expected : in Unsigned_64) is
