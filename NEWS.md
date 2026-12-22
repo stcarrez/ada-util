@@ -1,4 +1,7 @@
 Version 2.10.0 - Under development
+  - Add the Util.Http.Clients.SC HTTP client backend on top of the Simple Components
+    library with the new utilada_sc crate (GET, HEAD, POST, PUT, DELETE, OPTIONS),
+    with HTTPS support through OpenSSL (default verify paths)
   - Feature #74: expose a non blocking termination check (or a Wait with timeout)
   - Feature #73: Set_Terminal_Size, to give the allocated pseudo terminal a window size
   - New encoder/decoder for Base62
@@ -6,6 +9,12 @@ Version 2.10.0 - Under development
   - Add random bytes and token generation with several generators suitable for
     nonce, secret keys, access tokens...
   - Add Ed25519 digital signature signing and verification (RFC 8032)
+  - Add SHA3 and SHAKE hash functions (FIPS 202) with the Util.Encoders.SHA3 package
+  - Add the Util.Encoders.ML common package with the generic ML.Ring polynomial ring
+    (NTT over R_q = Z_q[X]/(X^256+1)) shared by ML-DSA and ML-KEM (FIPS 203, FIPS 204)
+  - Add the polynomial ring arithmetic (NTT) for ML-DSA with Util.Encoders.MLDSA.Ring (FIPS 204)
+  - Add ML-DSA-44 digital signature (KeyGen, Sign, Verify) with the Util.Encoders.MLDSA
+    package in pure Ada (FIPS 204)
   - Add HKDF generic package (RFC 5869) with instantiation with HMAC-256 and HMAC-512
   - Add X25519 key exchange (RFC 7748)
 
