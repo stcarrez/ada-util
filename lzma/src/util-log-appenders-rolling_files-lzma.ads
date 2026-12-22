@@ -7,7 +7,6 @@
 with Ada.Calendar;
 with Util.Properties;
 with Util.Files.Rolling.Lzma;
-with Util.Log.Appenders.Factories;
 
 --  === LZMA Rolling file appender ===
 --  The `LzmaRollingFile` appender is similar to the `RollingFile` appender
