@@ -10,6 +10,12 @@ package body Util.Encoders.AEAD is
    use Interfaces;
 
    Zeros : constant Stream_Element_Array (1 .. 16) := [others => 0];
+   procedure Start (E : in out Cipher'Class);
+   procedure Get_Key (E : in Cipher'Class; K : out Key);
+   procedure Next_Block (E : in out Cipher'Class);
+   procedure Begin_Data (E : in out Cipher'Class);
+   procedure Put_LE64 (Into  : out Stream_Element_Array;
+                       Value : in  Unsigned_64);
 
    --  ------------------------------
    --  Write a 64-bit value as 8 bytes little-endian.

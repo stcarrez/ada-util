@@ -176,6 +176,10 @@ package body Util.Encoders.DER is
    end Encode_Integer;
 
    function Encode_OID (OID : in String) return Ada.Streams.Stream_Element_Array is
+      --  Append one arc encoded in base-128 (big-endian) to B.
+      procedure Append_Arc (Arc : in Interfaces.Unsigned_64;
+                            B   : in out Ada.Streams.Stream_Element_Array;
+                            Len : in out Ada.Streams.Stream_Element_Offset);
 
       --  Append one arc encoded in base-128 (big-endian) to B.
       procedure Append_Arc (Arc : in Interfaces.Unsigned_64;
