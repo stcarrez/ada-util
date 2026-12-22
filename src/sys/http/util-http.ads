@@ -9,8 +9,9 @@ with Util.Blobs;
 
 --  = HTTP =
 --  The `Util.Http` package provides a set of APIs that allows applications to use
---  the HTTP protocol.  It defines a common interface on top of CURL and AWS so that
---  it is possible to use one of these two libraries in a transparent manner.
+--  the HTTP protocol.  It defines a common interface on top of CURL, AWS or
+--  Simple Components so that it is possible to use one of these two libraries
+--  in a transparent manner.
 --
 --  @include util-http-clients.ads
 package Util.Http is
