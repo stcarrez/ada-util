@@ -11,6 +11,7 @@ MAKE_ARGS += -XUTIL_BUILD=$(BUILD)
 HAVE_XML_ADA?=yes
 HAVE_CURL?=yes
 HAVE_AWS?=yes
+HAVE_SC?=yes
 HAVE_LZMA?=yes
 HAVE_UTILGEN?=no
 UTIL_OS?=unknown
@@ -67,6 +68,10 @@ ifeq ($(HAVE_CURL),yes)
 DEFAULT_ADA_PROJECT_PATH:=$(DEFAULT_ADA_PROJECT_PATH):$(SRC_ROOT)/curl
 endif
 
+ifeq ($(HAVE_SC),yes)
+DEFAULT_ADA_PROJECT_PATH:=$(DEFAULT_ADA_PROJECT_PATH):$(SRC_ROOT)/sc
+endif
+
 ifeq ($(HAVE_LZMA),yes)
 DEFAULT_ADA_PROJECT_PATH:=$(DEFAULT_ADA_PROJECT_PATH):$(SRC_ROOT)/lzma
 endif
@@ -77,6 +82,7 @@ setup:: $(UTIL_GEN_FILES)
 	echo "HAVE_XML_ADA=$(HAVE_XML_ADA)" >> Makefile.conf
 	echo "HAVE_CURL=$(HAVE_CURL)" >> Makefile.conf
 	echo "HAVE_AWS=$(HAVE_AWS)" >> Makefile.conf
+	echo "HAVE_SC=$(HAVE_SC)" >> Makefile.conf
 	echo "HAVE_LZMA=$(HAVE_LZMA)" >> Makefile.conf
 	echo "UTIL_OS=$(UTIL_OS)" >> Makefile.conf
 	echo "UTIL_TIME_64=$(UTIL_TIME_64)" >> Makefile.conf
@@ -95,6 +101,10 @@ endif
 
 ifeq ($(HAVE_AWS),yes)
 $(eval $(call ada_library,utilada_aws,aws))
+endif
+
+ifeq ($(HAVE_SC),yes)
+$(eval $(call ada_library,utilada_sc,sc))
 endif
 
 ifeq ($(HAVE_LZMA),yes)
@@ -125,6 +135,7 @@ test:	build samples
 regtests/src/util-testsuite.adb: regtests/src/util-testsuite.gpb
 	$(GNATPREP) -DHAVE_XML=$(HAVE_XML_ADA) -DHAVE_CURL=$(HAVE_CURL) \
 		 -DHAVE_AWS=$(HAVE_AWS) \
+		 -DHAVE_SC=$(HAVE_SC) \
 		 -DHAVE_LZMA=$(HAVE_LZMA) \
 		 -DOS_VERSION='"$(UTIL_OS)"' \
 		 regtests/src/util-testsuite.gpb $@
@@ -132,6 +143,7 @@ regtests/src/util-testsuite.adb: regtests/src/util-testsuite.gpb
 regtests/utilada_tests.gpr: regtests/utilada_tests.gpg
 	$(GNATPREP) -DHAVE_XML=$(HAVE_XML_ADA) -DHAVE_CURL=$(HAVE_CURL) \
 		 -DHAVE_AWS=$(HAVE_AWS) \
+		 -DHAVE_SC=$(HAVE_SC) \
 		 -DHAVE_LZMA=$(HAVE_LZMA) \
 		 -DOS_VERSION='"$(UTIL_OS)"' \
 		 regtests/utilada_tests.gpg $@
@@ -140,10 +152,12 @@ regtests/alire.toml: regtests/alire.tmpl
 	REP_XML=`test $(HAVE_XML_ADA) = 'yes' || echo '#'` ; \
         REP_CURL=`test $(HAVE_CURL) = 'yes' || echo '#'` ; \
         REP_AWS=`test $(HAVE_AWS) = 'yes' || echo '#'` ; \
+        REP_SC=`test $(HAVE_SC) = 'yes' || echo '#'` ; \
         REP_LZMA=`test $(HAVE_LZMA) = 'yes' || echo '#'` ; \
 	sed -e s,^@HAVE_XML@,$$REP_XML, \
             -e s,^@HAVE_CURL@,$$REP_CURL, \
             -e s,^@HAVE_AWS@,$$REP_AWS, \
+            -e s,^@HAVE_SC@,$$REP_SC, \
             -e s,^@HAVE_LZMA@,$$REP_LZMA, regtests/alire.tmpl > $@
 
 setup::
@@ -167,6 +181,13 @@ ifeq ($(HAVE_ALIRE),yes)
 	cd samples-curl && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS)
 else
 	cd samples-curl && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS) -Psamples_curl.gpr
+endif
+endif
+ifeq ($(HAVE_SC),yes)
+ifeq ($(HAVE_ALIRE),yes)
+	cd samples-sc && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS)
+else
+	cd samples-sc && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS) -Psamples_sc.gpr
 endif
 endif
 ifeq ($(HAVE_LZMA),yes)
@@ -252,6 +273,7 @@ $(eval $(call alire_publish,unit,ut/utilada_unit,utilada_unit-$(VERSION).toml))
 $(eval $(call alire_publish,xml,ut/utilada_xml,utilada_xml-$(VERSION).toml))
 $(eval $(call alire_publish,curl,ut/utilada_curl,utilada_curl-$(VERSION).toml))
 $(eval $(call alire_publish,aws,ut/utilada_aws,utilada_aws-$(VERSION).toml))
+$(eval $(call alire_publish,sc,ut/utilada_sc,utilada_sc-$(VERSION).toml))
 $(eval $(call alire_publish,lzma,ut/utilada_lzma,utilada_lzma-$(VERSION).toml))
 
 .PHONY: samples

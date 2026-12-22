@@ -27,7 +27,7 @@ Ada applications.  This includes:
 * Several concurrency tools (reference counters, counters, pools, fifos, arrays),
 * Process creation and pipes,
 * Support for loading shared libraries (on Windows or Unix),
-* HTTP client library on top of CURL or AWS.
+* HTTP client library on top of CURL, AWS or Simple Components.
 
 # Documentation
 
