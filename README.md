@@ -19,16 +19,17 @@
 This Ada library contains various utility packages for building
 Ada applications.  This includes:
 
-* A logging framework close to Java log4j framework,
+* A configurable and flexible logging framework close to Java log4j framework,
 * Support for INI and property files,
 * A serialization/deserialization framework for XML, JSON, CSV, Forms
 * Ada beans framework,
-* Encoding/decoding framework (Base16, Base32, Base64, SHA, HMAC-SHA, AES-256),
+* Encoding/decoding framework (Base16, Base32, Base64, SHA, HMAC-SHA, AES256, AEAD, PBKDF2, ECC, CRC32,
+  ChaCha20, Poly1305, Ed25519, X25519, ECDSA, RSA, ML-DSA, ML-KEM),
 * A composing stream framework (raw, files, buffers, pipes, sockets, encryption, decryption, LZMA compression, LZMA decompression),
 * Several concurrency tools (reference counters, counters, pools, fifos, arrays),
 * Process creation and pipes,
 * Support for loading shared libraries (on Windows or Unix),
-* HTTP client library on top of CURL or AWS.
+* HTTP client library on top of CURL, AWS or Simple Components.
 
 Ada Util also provides a small test utility library on top of
 Ahven or AUnit to help in writing unit tests.  Ahven is the default testing
@@ -74,6 +75,7 @@ Depending on your project, you may need one or some of the following other compo
 ```
 alr with utilada_aws
 alr with utilada_curl
+alr with utilada_sc
 alr with utilada_lzma
 alr with utilada_unit
 alr with utilada_xml
@@ -88,9 +90,9 @@ For a detailed description on how you can configure, build and install the libra
 refer to the [Installation](https://ada-util.readthedocs.io/en/latest/Installation/) guide.
 Otherwise, you can easily configure and build the library with the steps described below.
 
-The support for AWS, Curl, LZMA and XML/Ada are enabled only when a `HAVE_XXX=yes` configuration
-variable has defined.  Run the setup command that records in the `Makefile.conf` the configuration
-you want to build.
+The support for AWS, Curl, Simple Components, LZMA and XML/Ada are enabled only
+when a `HAVE_XXX=yes` configuration variable has defined.  Run the setup command
+that records in the `Makefile.conf` the configuration you want to build.
 
 The `HAVE_ALIRE` configuration allows you to build with [Alire](https://alire.ada.dev/) or not.
 
@@ -106,13 +108,13 @@ It must one of the allowed values defined in `utilada_conf.gpr` GNAT project in 
 ```
 
 The example below enables the XML/Ada and AWS components but disables
-the Curl and LZMA support and disables the use of [Alire](https://alire.ada.dev/) to build
+the Curl, Simple Components and LZMA support and disables the use of [Alire](https://alire.ada.dev/) to build
 the library.
 
 ```
 make setup BUILD=debug PREFIX=/build/install \
   UTIL_OS=linux64 \
-  HAVE_XML_ADA=yes HAVE_AWS=yes \
+  HAVE_XML_ADA=yes HAVE_AWS=yes HAVE_SC=no \
   HAVE_CURL=no HAVE_LZMA=no HAVE_ALIRE=no
 ```
 
@@ -167,6 +169,8 @@ make samples
 | `Util.Beans.Objects.Iterators` | [jsonread.adb](https://github.com/stcarrez/ada-util/tree/master/samples/src/jsonread.adb)|
 | `Util.Encoders` | [encodes.adb](https://github.com/stcarrez/ada-util/tree/master/samples/src/encodes.adb) |
 | `Util.Encoders.AES` | [decrypt.adb](https://github.com/stcarrez/ada-util/tree/master/samples/src/decrypt.adb), [encrypt.adb](https://github.com/stcarrez/ada-util/tree/master/samples/src/encrypt.adb), [decrypt_array.adb](https://github.com/stcarrez/ada-util/tree/master/samples/src/decrypt_array.adb), [encrypt_array.adb](https://github.com/stcarrez/ada-util/tree/master/samples/src/encrypt_array.adb) |
+| `Util.Encoders.Ed25519` | [sign_ed25519.adb](https://github.com/stcarrez/ada-util/tree/master/samples/src/sign_ed25519.adb), [verify_ed25519.adb](https://github.com/stcarrez/ada-util/tree/master/samples/src/verify_ed25519.adb) |
+| `Util.Encoders.RSA` | [sign_rsa.adb](https://github.com/stcarrez/ada-util/tree/master/samples/src/sign_rsa.adb), [verify_rsa.adb](https://github.com/stcarrez/ada-util/tree/master/samples/src/verify_rsa.adb) |
 | `Util.Encoders.SHA256` | [sha256.adb](https://github.com/stcarrez/ada-util/tree/master/samples/src/sha256.adb) |
 | `Util.Files` | [realpath.adb](https://github.com/stcarrez/ada-util/tree/master/samples/src/realpath.adb), [gperfhash.adb](https://github.com/stcarrez/ada-util/tree/master/samples/src/gperfhash.adb) |
 | `Util.Files.Rolling` | [rolling_file.adb](https://github.com/stcarrez/ada-util/tree/master/samples/src/rolling_file.adb) |
