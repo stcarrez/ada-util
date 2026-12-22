@@ -96,6 +96,7 @@ If you use only a subset of the library, you may use the following GNAT projects
 | utilada_lzma | Provides: Util.Encoders.Lzma, Util.Streams.Buffered.Lzma    |
 | utilada_aws  | Provides HTTP client support using AWS               |
 | utilada_curl | Provides HTTP client support using CURL              |
+| utilada_sc   | Provides HTTP client support using Simple Components |
 | utilada_http | Provides Util.Http                                          |
 | utilada      | Uses all utilada GNAT projects except the unit test library |
 | utilada_unit | Support to write unit tests on top of Ahven or AUnit |
