@@ -111,6 +111,15 @@ package Util.Encoders.MLKEM with Preelaborate => False is
    --  ML-KEM.KeyGen).
    function Get_Public_Key (Key : in Private_Key) return Public_Key;
 
+   --  Load an ML-KEM-768 private key from its raw 2400-byte representation
+   --  as returned by `Save_Private_Key`.  Raises **Encoding_Error** if the
+   --  data does not have the expected 2400-byte length.
+   function Load_Private_Key (Data : in Ada.Streams.Stream_Element_Array) return Private_Key;
+
+   --  Return the raw 2400-byte representation of the private key so that it
+   --  can be saved in a file and loaded back with `Load_Private_Key`.
+   function Save_Private_Key (Key : in Private_Key) return Ada.Streams.Stream_Element_Array;
+
    --  Encapsulate a random shared secret under the public key using the given
    --  random generator (FIPS 203, ML-KEM.Encaps): a random 32-byte message is
    --  drawn from **Gen**, the ciphertext is returned in **Ciphertext** and

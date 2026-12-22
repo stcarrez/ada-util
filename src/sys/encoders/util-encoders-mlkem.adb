@@ -512,6 +512,22 @@ package body Util.Encoders.MLKEM is
       end return;
    end Get_Public_Key;
 
+   function Load_Private_Key (Data : in Ada.Streams.Stream_Element_Array) return Private_Key is
+   begin
+      if Data'Length /= ML_KEM_768_Private_Key_Size then
+         raise Encoding_Error with "Invalid ML-KEM private key length";
+      end if;
+      return Key : Private_Key do
+         Key.Secret := Data;
+      end return;
+   end Load_Private_Key;
+
+   function Save_Private_Key (Key : in Private_Key)
+     return Ada.Streams.Stream_Element_Array is
+   begin
+      return Key.Secret;
+   end Save_Private_Key;
+
    procedure Encaps (Pub : in Public_Key;
                      Gen : in out Util.Encoders.Random.Generator'Class;
                      Shared : out Shared_Secret;
