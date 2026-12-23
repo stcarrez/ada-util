@@ -176,6 +176,14 @@ package body Util.Serialize.IO is
    end Get_Location;
 
    --  ------------------------------
+   --  Get the last error message reported by `Error`.
+   --  ------------------------------
+   function Get_Error_Message (Handler : in Parser) return String is
+   begin
+      return Ada.Strings.Unbounded.To_String (Handler.Last_Error);
+   end Get_Error_Message;
+
+   --  ------------------------------
    --  Report an error while parsing the input stream.  The error message will be reported
    --  on the logger associated with the parser.  The parser will be set as in error so that
    --  the <b>Has_Error</b> function will return True after parsing the whole file.
@@ -187,6 +195,7 @@ package body Util.Serialize.IO is
       Handler.Error_Logger.Error ("{0}: {1}",
                                   Parser'Class (Handler).Get_Location,
                                   Message);
+      Handler.Last_Error := Ada.Strings.Unbounded.To_Unbounded_String (Message);
       Handler.Error_Flag := True;
    end Error;
 

@@ -17,6 +17,7 @@ with Util.Streams.Buffered;
 with Util.Streams.Texts.TR;
 with Util.Streams.Texts.WTR;
 with Util.Dates.ISO8601;
+with Util.Files;
 with Util.Beans.Objects.Iterators;
 with Util.Beans.Objects.Readers;
 package body Util.Serialize.IO.JSON is
@@ -977,28 +978,115 @@ package body Util.Serialize.IO.JSON is
    end Parse;
 
    --  Read a JSON file and return an object.
+   --  ------------------------------
+   --  Build the Parse_Error message from the parser location and last error.
+   --  ------------------------------
+   function Error_Message (P : in Parser) return String is
+      Loc : constant String := P.Get_Location;
+      Msg : constant String := P.Get_Error_Message;
+   begin
+      if Loc'Length = 0 then
+         return Msg;
+      else
+         return Loc & ": " & Msg;
+      end if;
+   end Error_Message;
+
    function Read (Path : in String) return Util.Beans.Objects.Object is
+      Root : Util.Beans.Objects.Object;
+   begin
+      begin
+         Read (Path, Root);
+         return Root;
+      exception
+         when Parse_Error =>
+            return Util.Beans.Objects.Null_Object;
+      end;
+   end Read;
+
+   function Read (Content : in String) return Util.Properties.Manager is
+      Props : Util.Properties.Manager;
+   begin
+      begin
+         Parse (Content, Props);
+      exception
+         when Parse_Error =>
+            return Util.Properties.To_Manager (Util.Beans.Objects.Null_Object);
+      end;
+      return Props;
+   end Read;
+
+   procedure Read (Path : in String;
+                   Root : out Util.Beans.Objects.Object) is
       P : Parser;
       R : Util.Beans.Objects.Readers.Reader;
    begin
       P.Parse (Path, R);
       if P.Has_Error then
-         return Util.Beans.Objects.Null_Object;
-      else
-         return R.Get_Root;
+         raise Parse_Error with Error_Message (P);
       end if;
+      Root := R.Get_Root;
    end Read;
 
-   function Read (Content : in String) return Util.Properties.Manager is
+   procedure Parse (Content : in String;
+                    Root    : out Util.Beans.Objects.Object) is
       P : Parser;
       R : Util.Beans.Objects.Readers.Reader;
    begin
       P.Parse_String (Content, R);
       if P.Has_Error then
-         return Util.Properties.To_Manager (Util.Beans.Objects.Null_Object);
-      else
-         return Util.Properties.To_Manager (R.Get_Root);
+         raise Parse_Error with Error_Message (P);
       end if;
-   end Read;
+      Root := R.Get_Root;
+   end Parse;
+
+   procedure Parse (Content : in String;
+                    Props   : out Util.Properties.Manager) is
+      Root : Util.Beans.Objects.Object;
+   begin
+      Parse (Content, Root);
+      Props := Util.Properties.To_Manager (Root);
+   end Parse;
+
+   --  ------------------------------
+   --  An output stream that accumulates the content into a string.
+   --  Used by `To_JSON`.
+   --  ------------------------------
+   type String_Sink is new Util.Streams.Output_Stream with record
+      Content : Unbounded_String;
+   end record;
+
+   overriding
+   procedure Write (Sink : in out String_Sink;
+                    Data : in Ada.Streams.Stream_Element_Array) is
+      S : String (1 .. Data'Length);
+      for S'Address use Data'Address;
+   begin
+      Append (Sink.Content, S);
+   end Write;
+
+   function To_JSON (Root        : in Util.Beans.Objects.Object;
+                     Indentation : in Natural := 0) return String is
+      Sink   : aliased String_Sink;
+      Print  : aliased Util.Streams.Texts.Print_Stream;
+      Output : Output_Stream;
+   begin
+      Print.Initialize (Sink'Unchecked_Access);
+      Output.Initialize (Print'Unchecked_Access);
+      if Indentation > 0 then
+         Output.Set_Indentation (Indentation);
+      end if;
+      Output.Write_Entity ("", Root);
+      Output.Flush;
+      Print.Flush;
+      return To_String (Sink.Content);
+   end To_JSON;
+
+   procedure Write_JSON (Path        : in String;
+                         Root        : in Util.Beans.Objects.Object;
+                         Indentation : in Natural := 0) is
+   begin
+      Util.Files.Write_File (Path, To_JSON (Root, Indentation));
+   end Write_JSON;
 
 end Util.Serialize.IO.JSON;

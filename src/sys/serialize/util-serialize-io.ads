@@ -207,6 +207,9 @@ package Util.Serialize.IO is
    --  Get the current location (file and line) to report an error message.
    function Get_Location (Handler : in Parser) return String;
 
+   --  Get the last error message reported by `Error`.
+   function Get_Error_Message (Handler : in Parser) return String;
+
    --  Report an error while parsing the input stream.  The error message will be reported
    --  on the logger associated with the parser.  The parser will be set as in error so that
    --  the **Has_Error** function will return True after parsing the whole file.
@@ -224,6 +227,9 @@ private
 
       --  The logger which is used to report error messages when parsing an input file.
       Error_Logger   : Util.Log.Loggers.Logger_Access := null;
+
+      --  The last error message reported by `Error`.
+      Last_Error     : Ada.Strings.Unbounded.Unbounded_String;
    end record;
 
 end Util.Serialize.IO;

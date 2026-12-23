@@ -10,6 +10,23 @@ with Util.Streams.Texts;
 with Util.Stacks;
 with Util.Properties;
 with Util.Beans.Objects;
+--  == Reading and writing JSON in one call ==
+--  A JSON document is read into an object tree with a single call, and
+--  bean properties are read safely with the defaulted `Get_*` operations
+--  of `Util.Beans.Objects`:
+--
+--    Root := Util.Serialize.IO.JSON.Read ("config.json");
+--    Port := Util.Beans.Objects.Get_Integer (Root, "port", 5432);
+--
+--  An object tree is serialized to JSON with a single call:
+--
+--    Ada.Text_IO.Put_Line (Util.Serialize.IO.JSON.To_JSON (Root));
+--    Util.Serialize.IO.JSON.Write_JSON ("out.json", Root);
+--
+--  The `Read`/`Parse` procedure variants raise `Parse_Error` with the error
+--  location and message when the document cannot be parsed; the `Read`
+--  functions return a null object in that case.
+--
 package Util.Serialize.IO.JSON is
 
    --  ------------------------------
@@ -190,6 +207,34 @@ package Util.Serialize.IO.JSON is
    function Read (Path : in String) return Util.Beans.Objects.Object;
 
    function Read (Content : in String) return Util.Properties.Manager;
+
+   --  Read a JSON file and return an object in **Root**.
+   --  Raises **Parse_Error** with the error location and message when the
+   --  file cannot be parsed.
+   procedure Read (Path : in String;
+                   Root : out Util.Beans.Objects.Object);
+
+   --  Parse a JSON content and return an object in **Root**.
+   --  Raises **Parse_Error** with the error message when the content is
+   --  not a valid JSON document.
+   procedure Parse (Content : in String;
+                    Root    : out Util.Beans.Objects.Object);
+
+   --  Parse a JSON content and return a property manager in **Props**.
+   --  Nested JSON objects become property sections.
+   --  Raises **Parse_Error** with the error message when the content is
+   --  not a valid JSON document.
+   procedure Parse (Content : in String;
+                    Props   : out Util.Properties.Manager);
+
+   --  Serialize the object tree into a JSON string.
+   function To_JSON (Root        : in Util.Beans.Objects.Object;
+                     Indentation : in Natural := 0) return String;
+
+   --  Serialize the object tree into a JSON file.
+   procedure Write_JSON (Path        : in String;
+                         Root        : in Util.Beans.Objects.Object;
+                         Indentation : in Natural := 0);
 
 private
 
