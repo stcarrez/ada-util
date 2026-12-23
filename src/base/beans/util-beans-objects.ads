@@ -194,6 +194,9 @@ package Util.Beans.Objects is
    --  Get a type identification for the object value.
    function Get_Type (Value : in Object) return Data_Type;
 
+   --  Returns True if the object holds a bean (a `Readonly_Bean` instance).
+   function Is_Bean (Value : in Object) return Boolean;
+
    --  Get the type definition of the object value.
    function Get_Type (Value : in Object) return Object_Type_Access;
 
@@ -204,6 +207,12 @@ package Util.Beans.Objects is
    --  If the value object is not a bean, returns the null object.
    function Get_Value (Value : in Object;
                        Name  : in String) return Object;
+
+   --  Returns True if the object is a bean and contains a non-null value
+   --  for the given name.  This allows to distinguish a missing value from
+   --  an explicit null value.
+   function Has_Value (Value : in Object;
+                       Name  : in String) return Boolean;
 
    --  Get the value identified by the name in the bean object, or the
    --  **Default** value if the object is not a bean or does not contain
@@ -242,6 +251,14 @@ package Util.Beans.Objects is
    procedure Set_Value (Into  : in Object;
                         Name  : in String;
                         Value : in Object);
+
+   --  Set into the target object a value identified by the name.
+   --  Unlike `Set_Value` which silently does nothing when the target is not
+   --  a bean, this procedure raises **Conversion_Error** when the target
+   --  object is not a bean.
+   procedure Set_Value_Or_Raise (Into  : in Object;
+                                 Name  : in String;
+                                 Value : in Object);
 
    --  Get the number of elements in the array object.
    --  Returns 0 if the object is not an array.

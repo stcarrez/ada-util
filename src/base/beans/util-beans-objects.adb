@@ -1051,6 +1051,11 @@ package body Util.Beans.Objects is
    --  ------------------------------
    --  Get a type identification for the object value.
    --  ------------------------------
+   function Is_Bean (Value : in Object) return Boolean is
+   begin
+      return To_Bean (Value) /= null;
+   end Is_Bean;
+
    function Get_Type (Value : in Object) return Data_Type is
    begin
       return Value.V.Of_Type;
@@ -1133,6 +1138,17 @@ package body Util.Beans.Objects is
    end Get_Boolean;
 
    --  ------------------------------
+   --  Returns True if the object is a bean and contains a non-null value
+   --  for the given name.
+   --  ------------------------------
+   function Has_Value (Value : in Object;
+                       Name  : in String) return Boolean is
+      Bean : constant access Util.Beans.Basic.Readonly_Bean'Class := To_Bean (Value);
+   begin
+      return Bean /= null and then not Is_Null (Bean.Get_Value (Name));
+   end Has_Value;
+
+   --  ------------------------------
    --  Set into the target object a value identified by the name.
    --  The target object must be a <tt>Bean</tt> instance that implements the <tt>Set_Value</tt>
    --  procedure.  The operation does nothing if this is not the case.
@@ -1146,6 +1162,22 @@ package body Util.Beans.Objects is
          Util.Beans.Basic.Bean'Class (Bean.all).Set_Value (Name, Value);
       end if;
    end Set_Value;
+
+   --  ------------------------------
+   --  Set into the target object a value identified by the name.
+   --  Raises Conversion_Error if the target object is not a bean.
+   --  ------------------------------
+   procedure Set_Value_Or_Raise (Into  : in Object;
+                                 Name  : in String;
+                                 Value : in Object) is
+      Bean : constant access Util.Beans.Basic.Readonly_Bean'Class := To_Bean (Into);
+   begin
+      if Bean = null or else not (Bean.all in Util.Beans.Basic.Bean'Class) then
+         raise Conversion_Error
+           with "Object is not a bean, cannot set value '" & Name & "'";
+      end if;
+      Util.Beans.Basic.Bean'Class (Bean.all).Set_Value (Name, Value);
+   end Set_Value_Or_Raise;
 
    --  ------------------------------
    --  Get the number of elements in the array object.
