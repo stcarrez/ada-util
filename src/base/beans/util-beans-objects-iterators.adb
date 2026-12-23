@@ -127,6 +127,38 @@ package body Util.Beans.Objects.Iterators is
    end First;
 
    --  ------------------------------
+   --  Ada 2022 `Iterable` aspect primitives: the container and the cursor
+   --  are both the iterator itself.
+   --  ------------------------------
+   function Iter_First (Container : in Iterator) return Iterator is
+   begin
+      return Container;
+   end Iter_First;
+
+   function Iter_Next (Container : in Iterator;
+                       Position  : in Iterator) return Iterator is
+      pragma Unreferenced (Container);
+      Result : Iterator := Position;
+   begin
+      Next (Result);
+      return Result;
+   end Iter_Next;
+
+   function Iter_Has_Element (Container : in Iterator;
+                              Position  : in Iterator) return Boolean is
+      pragma Unreferenced (Container);
+   begin
+      return Has_Element (Position);
+   end Iter_Has_Element;
+
+   function Iter_Element (Container : in Iterator;
+                          Position  : in Iterator) return Object is
+      pragma Unreferenced (Container);
+   begin
+      return Element (Position);
+   end Iter_Element;
+
+   --  ------------------------------
    --  Create an iterator to iterate from the last element.
    --  ------------------------------
    function Last (Item : in Object) return Iterator is
@@ -155,35 +187,6 @@ package body Util.Beans.Objects.Iterators is
       end;
       return Iter;
    end Last;
-
-   package body Iter is
-
-      overriding
-      function First (Object : in Forward_Iterator) return Iterator is
-      begin
-         return Object.Iter;
-      end First;
-
-      overriding
-      function Next (Object : in Forward_Iterator;
-                     Pos    : in Iterator) return Iterator is
-         pragma Unreferenced (Object);
-
-         Result : Iterator := Pos;
-      begin
-         Next (Result);
-         return Result;
-      end Next;
-
-   end Iter;
-
-   function Iterate (Item : in Object) return
-     Object_Iterator_Interfaces.Forward_Iterator'Class is
-   begin
-      return Result : Iter.Forward_Iterator do
-         Result.Iter := First (Item);
-      end return;
-   end Iterate;
 
    overriding
    procedure Finalize (Proxy : in out Proxy_Iterator) is

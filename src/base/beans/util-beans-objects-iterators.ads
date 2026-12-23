@@ -5,7 +5,6 @@
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
 with Ada.Finalization;
-with Ada.Iterator_Interfaces;
 with Util.Beans.Basic;
 
 --  == Object iterator ==
@@ -34,9 +33,40 @@ with Util.Beans.Basic;
 --       end;
 --    end loop;
 --
+--  With Ada 2022, the `Iterator` type supports the generalized iterator
+--  interface (`Iterable` aspect) and can be used directly in a `for` loop:
+--
+--    for Item of Util.Beans.Objects.Iterators.First (Object) loop
+--       ...  --  Item : Object
+--    end loop;
+--
+--  The Ada 2012 style iterator object is provided by the child package
+--  `Util.Beans.Objects.Iterators.Interfaces` with its `Iterate` function:
+--
+--    for Item of Util.Beans.Objects.Iterators.Interfaces.Iterate (Object) loop
+--       ...  --  Item : Object
+--    end loop;
+--
+--
 package Util.Beans.Objects.Iterators is
 
-   type Iterator is tagged private;
+   --  The iterator supports the Ada 2022 `Iterable` aspect: it can be used
+   --  directly as the container of a `for ... of` loop, the iterator itself
+   --  being the cursor.
+   type Iterator is tagged private
+     with Iterable => (First => Iter_First, Next => Iter_Next,
+                       Has_Element => Iter_Has_Element, Element => Iter_Element);
+
+   --  Ada 2022 `Iterable` aspect primitives: the container and the cursor
+   --  are both the iterator itself.  They are named `Iter_*` to avoid any
+   --  clash with the `First`/`Next`/`Has_Element`/`Element` overloads.
+   function Iter_First (Container : in Iterator) return Iterator;
+   function Iter_Next (Container : in Iterator;
+                       Position  : in Iterator) return Iterator;
+   function Iter_Has_Element (Container : in Iterator;
+                              Position  : in Iterator) return Boolean;
+   function Iter_Element (Container : in Iterator;
+                          Position  : in Iterator) return Object;
 
    --  Returns True if the iterator provides a key for each element.
    function Has_Key (Iter : in Iterator) return Boolean;
@@ -61,12 +91,6 @@ package Util.Beans.Objects.Iterators is
 
    --  Create an iterator to iterate from the last element.
    function Last (Item : in Object) return Iterator;
-
-   package Object_Iterator_Interfaces is
-      new Ada.Iterator_Interfaces (Iterator, Has_Element);
-
-   function Iterate (Item : in Object) return
-            Object_Iterator_Interfaces.Forward_Iterator'Class;
 
    --  ------------------------------
    --  Proxy_Iterator
@@ -133,20 +157,5 @@ private
    end record;
 
    type Proxy_Map_Iterator is abstract new Proxy_Iterator with null record;
-
-   package Iter is
-
-      type Forward_Iterator is limited new Object_Iterator_Interfaces.Forward_Iterator with record
-         Iter : Iterator;
-      end record;
-
-      overriding
-      function First (Object : in Forward_Iterator) return Iterator;
-
-      overriding
-      function Next (Object : in Forward_Iterator;
-                     Pos    : in Iterator) return Iterator;
-
-   end Iter;
 
 end Util.Beans.Objects.Iterators;
