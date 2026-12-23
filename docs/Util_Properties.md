@@ -68,6 +68,30 @@ the name is known by using the `Exists` function.
    end if;
 ```
 
+## Naming conventions and sections
+Property names are flat strings: the dot `.` is only a convention (e.g.
+`test.count`) and has no special meaning.  A group of properties is
+represented by a sub-manager: in an INI file the `[section]` header
+creates one, and `Create (Name)` creates one programmatically.  Use
+`Exists` to check that a property exists, `Exists_Manager` to check that
+a name is a section, and `Get (Name) return Manager` to get the section
+(it raises `NO_PROPERTY` with the property name when the name is missing
+or is not a section).  `Load_Properties` and `Copy` accept a **Prefix**
+to keep only the matching names, and **Strip** to remove the prefix from
+the kept names.  JSON property files are supported by the
+`Util.Properties.JSON` child package, and localized bundles by
+`Util.Properties.Bundles`.
+
+## Typed properties with default values
+The `Get` function has an overload taking a **Default** value for string
+properties.  For discrete types, use the generic packages of
+`Util.Properties.Basic` which are pre-instantiated for `Boolean`,
+`Integer`, `Long_Integer` and `Long_Long_Integer`:
+
+```Ada
+ Count := Integer_Property.Get (Props, "test.count", 10);
+```
+
 ## Reading JSON property files
 The `Util.Properties.JSON` package provides operations to read a JSON
 content and put the result in a property manager.  The JSON content is flattened

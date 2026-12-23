@@ -57,6 +57,19 @@ Path : String := Util.Files.Find_File_Path ("ls",
 
 This will return `/usr/bin/ls` on most Unix systems.
 
+## Safe path composition
+When a file path is built from an untrusted relative path (for example one
+extracted from a HTTP request URI), the `Normalize_Path`, `Is_Safe_Path`,
+`Compose_Safe_Path` and `Find_Safe_File_Path` operations ensure that the
+resulting path stays inside a trusted root directory.  This prevents path
+traversal attacks such as `/../../etc/passwd`:
+
+```Ada
+if Util.Files.Is_Safe_Path ("/var/www", User_Path) then
+   Path := Util.Files.Compose_Safe_Path ("/var/www", User_Path);
+end if;
+```
+
 ## Rolling file manager
 The `Util.Files.Rolling` package provides a simple support to roll a file
 based on some rolling policy.  Such rolling is traditionally used for file
