@@ -24,6 +24,11 @@ Version 2.10.0 - Under development
     (Iterable aspect): for E of Iterators.First (Obj) loop ... end loop;
     the Ada 2012 Iterate iterator object moved to the new child package
     Util.Beans.Objects.Iterators.Interfaces
+  - Add Is_Bean, Has_Value and Set_Value_Or_Raise operations on Util.Beans.Objects.Object
+    to check bean objects and read/set bean properties safely
+  - Add Exists_Manager to Util.Properties to check that a property name is a section
+  - Add Normalize_Path, Is_Safe_Path, Compose_Safe_Path and Find_Safe_File_Path to
+    Util.Files to compose file paths safely and prevent path traversal attacks
 
 Version 2.9.0  - Jun 2026
   - Feature #67: Add To_Nanoseconds and To_Ada_Time to solve GNAT warnings
