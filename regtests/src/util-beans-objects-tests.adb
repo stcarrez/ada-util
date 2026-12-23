@@ -19,6 +19,8 @@ package body Util.Beans.Objects.Tests is
                        Test_Get_Count'Access);
       Caller.Add_Test (Suite, "Test Util.Beans.Objects.Get_Value",
                        Test_Get_Value'Access);
+      Caller.Add_Test (Suite, "Test Util.Beans.Objects.Get_Value (default)",
+                       Test_Get_Value_Default'Access);
       Caller.Add_Test (Suite, "Test Util.Beans.Objects.Set_Value",
                        Test_Set_Value'Access);
       Caller.Add_Test (Suite, "Test Util.Beans.Objects.&",
@@ -79,6 +81,43 @@ package body Util.Beans.Objects.Tests is
          T.Assert (not Is_Null (Item), "Item at " & Positive'Image (I) & " is null");
       end loop;
    end Test_Get_Value;
+
+   --  ------------------------------
+   --  Test the Get_Value operation with a default value.
+   --  ------------------------------
+   procedure Test_Get_Value_Default (T : in out Test) is
+      Value : constant Object := Maps.Create;
+   begin
+      Set_Value (Value, "username", To_Object (String '("joe")));
+      Set_Value (Value, "age", To_Object (Integer (32)));
+      Set_Value (Value, "admin", To_Object (True));
+
+      --  Existing values are returned and converted.
+      Util.Tests.Assert_Equals (T, "joe",
+                                Get_String (Value, "username", "unknown"));
+      Util.Tests.Assert_Equals (T, 32, Get_Integer (Value, "age", 0));
+      T.Assert (Get_Boolean (Value, "admin", False), "admin must be true");
+
+      --  Missing names return the default value.
+      Util.Tests.Assert_Equals (T, "unknown",
+                                Get_String (Value, "missing", "unknown"));
+      Util.Tests.Assert_Equals (T, 7, Get_Integer (Value, "missing", 7));
+      T.Assert (Get_Boolean (Value, "missing", True), "default must be true");
+      Util.Tests.Assert_Equals (T, 42,
+                                To_Integer (Get_Value (Value, "missing",
+                                                       To_Object (Integer (42)))));
+
+      --  A non bean object also returns the default value.
+      declare
+         Not_A_Bean : constant Object := To_Object (Integer (1));
+      begin
+         Util.Tests.Assert_Equals (T, "dflt",
+                                   Get_String (Not_A_Bean, "name", "dflt"));
+         Util.Tests.Assert_Equals (T, 9, Get_Integer (Not_A_Bean, "name", 9));
+         T.Assert (not Get_Boolean (Not_A_Bean, "name", False),
+                   "default must be false");
+      end;
+   end Test_Get_Value_Default;
 
    --  ------------------------------
    --  Test the Set_Value operation.

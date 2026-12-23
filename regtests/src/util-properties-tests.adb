@@ -9,6 +9,7 @@ with Util.Test_Caller;
 
 with Ada.Text_IO;
 with Ada.Containers;
+with Ada.Exceptions;
 
 with Util.Properties.Basic;
 
@@ -76,6 +77,30 @@ package body Util.Properties.Tests is
       V := Integer_Property.Get (Props, "unknown", 25);
       T.Assert (V = 25, "Default value must be returned for a Get");
    end Test_Integer_Property;
+
+   --  Test long integer properties (Util.Properties.Basic)
+   --     Get with default
+   --     Set
+   procedure Test_Long_Integer_Property (T : in out Test) is
+      Props : Properties.Manager;
+      V     : Long_Integer := 23;
+      W     : Long_Long_Integer := 1234567890123;
+   begin
+      Long_Integer_Property.Set (Props, "test-long", V);
+      Long_Long_Integer_Property.Set (Props, "test-long-long", W);
+      T.Assert (Props.Exists ("test-long"), "Invalid properties");
+      T.Assert (Props.Exists ("test-long-long"), "Invalid properties");
+
+      V := Long_Integer_Property.Get (Props, "test-long");
+      T.Assert (V = 23, "Long property was not inserted");
+      W := Long_Long_Integer_Property.Get (Props, "test-long-long");
+      T.Assert (W = 1234567890123, "Long long property was not inserted");
+
+      V := Long_Integer_Property.Get (Props, "unknown", 25);
+      T.Assert (V = 25, "Default value must be returned for a Get");
+      W := Long_Long_Integer_Property.Get (Props, "unknown", 26);
+      T.Assert (W = 26, "Default value must be returned for a Get");
+   end Test_Long_Integer_Property;
 
    --  Test loading of property files
    procedure Test_Load_Property (T : in out Test) is
@@ -280,8 +305,13 @@ package body Util.Properties.Tests is
             T.Fail ("Exception NO_PROPERTY was not raised");
 
          exception
-            when NO_PROPERTY =>
-               null;
+            when E : NO_PROPERTY =>
+               Util.Tests.Assert_Equals
+                 (T, "No property: 'missing'",
+                  Ada.Exceptions.Exception_Message (E),
+                  "NO_PROPERTY must report the missing property name");
+               T.Assert (Ada.Strings.Unbounded.Length (V) = 0,
+                         "Variable get's corrupted");
          end;
 
          Props.Set ("c", "d");
@@ -448,6 +478,9 @@ package body Util.Properties.Tests is
 
       Caller.Add_Test (Suite, "Test Util.Properties.Discrete.Set",
                        Test_Integer_Property'Access);
+
+      Caller.Add_Test (Suite, "Test Util.Properties.Basic.Long_Integer",
+                       Test_Long_Integer_Property'Access);
 
       Caller.Add_Test (Suite, "Test Util.Properties.Load_Properties",
                        Test_Load_Property'Access);
