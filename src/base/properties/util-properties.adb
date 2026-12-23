@@ -277,6 +277,19 @@ package body Util.Properties is
       return Self.Impl /= null and then Self.Impl.Exists (-Name);
    end Exists;
 
+   function Exists_Manager (Self : in Manager'Class;
+                            Name : in String) return Boolean is
+      Value : constant Util.Beans.Objects.Object := Self.Get_Value (Name);
+   begin
+      return not Util.Beans.Objects.Is_Null (Value) and then Is_Manager (Value);
+   end Exists_Manager;
+
+   function Exists_Manager (Self : in Manager'Class;
+                            Name : in Unbounded_String) return Boolean is
+   begin
+      return Exists_Manager (Self, -Name);
+   end Exists_Manager;
+
    function Get (Self : in Manager'Class;
                  Name : in String) return Unbounded_String is
       Value : constant Util.Beans.Objects.Object := Self.Get_Value (Name);

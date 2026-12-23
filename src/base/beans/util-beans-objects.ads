@@ -53,6 +53,42 @@
 --  | To_Duration  | Convert to a duration |
 --  | To_Bean | Convert to an access to the Read_Only_Bean'Class |
 --
+--  == Type coercion and conversion rules ==
+--  The `To_*` functions delegate the conversion to the type definition of the
+--  value:
+--
+--  * a string is parsed with the Ada `'Value` attribute for numeric
+--    conversions (a malformed string raises `Constraint_Error`),
+--  * numbers, booleans, durations and dates are converted to their string
+--    representation,
+--  * the null object (`Null_Object`) converts to the string `"null"`, 0,
+--    False or a zero duration depending on the target type,
+--  * a type that does not support the requested conversion raises
+--    `Conversion_Error`.
+--
+--  The arithmetic operators (`+`, `-`, `*`, `/`, `mod`, unary `-`) coerce both
+--  operands to a common type: float if either operand is a float, integer if
+--  either operand is an integer, duration when a time value is involved, and
+--  float otherwise.  String operands are parsed as numbers.  The `&` operator
+--  concatenates the string representation of both operands, or combines two
+--  booleans with `and`.  Comparison operators use the same coercion rules.
+--
+--  == Reading bean properties safely ==
+--  To read a property of a bean object, use `Has_Value` to check that the name
+--  exists (and holds a non-null value), and the `Get_Value`, `Get_String`,
+--  `Get_Integer` or `Get_Boolean` operations with a default value:
+--
+--     if Has_Value (Person, "age") then
+--        Age := Get_Integer (Person, "age", 0);
+--     end if;
+--
+--  To iterate over the elements of a map or vector bean, use the Ada 2022
+--  iterator provided by `Util.Beans.Objects.Iterators`:
+--
+--     for E of Util.Beans.Objects.Iterators.First (Person) loop
+--        ...
+--     end loop;
+--
 --  Conversion to a time or enumeration is provided by specific packages.
 --
 --  The support for enumeration is made by the generic package
