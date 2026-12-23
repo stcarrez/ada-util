@@ -16,6 +16,9 @@ package body Util.Encoders.Random.Secure is
    --  ------------------------------
    procedure Reseed (Gen : in out Secure_Generator) is
    begin
+      --  Refresh the underlying generator state first, otherwise the key
+      --  and nonce would be drawn from a predictable state.
+      Reseed (Gen.Rand);
       Gen.Rand.Generate (Gen.Key.Secret);
       Gen.Rand.Generate (Gen.Nonce);
       Gen.Counter := 0;

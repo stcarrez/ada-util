@@ -15,7 +15,7 @@ with Interfaces;
 --  Marsaglia's xorshift generators, scrambled*, 2014).  The generator has a
 --  128-bit state and a period of 2^128 - 1.  It is fast but **not** suitable
 --  for cryptographic use; use `Util.Encoders.Random.Secure` for that.
-package Util.Encoders.Random.Xorshiftr with Preelaborate is
+package Util.Encoders.Random.Xorshiftr is
 
    --  The xorshift128+ random generator.
    type Xorshiftr_Generator is limited new Generator with private;
@@ -37,6 +37,14 @@ package Util.Encoders.Random.Xorshiftr with Preelaborate is
    overriding
    procedure Generate (Gen  : in out Xorshiftr_Generator;
                        Into : out Ada.Streams.Stream_Element_Array);
+
+   --  Reseed the generator state by mixing the clock (in nanoseconds) and the
+   --  generator address into the current state (through SplitMix64).  This
+   --  gives a best-effort refresh; for cryptographic use, wrap the generator
+   --  with `Util.Encoders.Random.Secure` on top of `Util.Encoders.Random.System`
+   --  so that the state is refreshed from the operating system random source.
+   overriding
+   procedure Reseed (Gen : in out Xorshiftr_Generator);
 
 private
 

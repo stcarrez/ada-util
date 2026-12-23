@@ -21,7 +21,7 @@ with Util.Encoders.ChaCha20;
 --
 --    package Secure_Random is
 --      new Util.Encoders.Random.Secure
---        (Random_Generator => Util.Encoders.Random.Xsorshiftr.Xorshiftr_Generator);
+--        (Random_Generator => Util.Encoders.Random.Xorshiftr.Xorshiftr_Generator);
 --
 --    Gen : Secure_Random.Secure_Generator;
 --    ...
@@ -34,8 +34,9 @@ package Util.Encoders.Random.Secure with Preelaborate is
    --  between several tasks when wrapped in a protected type.
    type Secure_Generator is limited new Util.Encoders.Random.Generator with private;
 
-   --  Reseed the generator: draw a fresh ChaCha20 key and nonce from the
-   --  underlying random generator and reset the block counter.  The generator
+   --  Reseed the generator: first call `Reseed` on the underlying random
+   --  generator so that its state is refreshed, then draw a fresh ChaCha20
+   --  key and nonce from it and reset the block counter.  The generator
    --  is reseeded automatically on the first `Generate` call and when the
    --  block counter is about to wrap.
    procedure Reseed (Gen : in out Secure_Generator);

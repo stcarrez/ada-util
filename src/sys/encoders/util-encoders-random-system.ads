@@ -24,6 +24,14 @@ package Util.Encoders.Random.System is
    procedure Generate (Gen  : in out System_Generator;
                        Into : out Ada.Streams.Stream_Element_Array);
 
+   --  Reseed the generator.  When the operating system random source
+   --  (`/dev/urandom`) is available, `Generate` reads it directly and there
+   --  is no state to reseed: `Reseed` only re-enables it.  Otherwise the
+   --  fallback generator state is refreshed from `/dev/urandom` when possible,
+   --  or from the clock.
+   overriding
+   procedure Reseed (Gen : in out System_Generator);
+
 private
 
    type System_Generator is limited new Generator with record

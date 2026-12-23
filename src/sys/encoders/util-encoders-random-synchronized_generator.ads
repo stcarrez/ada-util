@@ -13,7 +13,7 @@ with Ada.Streams;
 --  safe to share it between several tasks:
 --
 --    package Sync_Generator is
---      new Util.Encoders.Random.Xorshiftr
+--      new Util.Encoders.Random.Synchronized_Generator
 --        (Random_Generator => Util.Encoders.Random.Xorshiftr.Xorshiftr_Generator);
 --
 --    Gen : Sync_Generator.Generator;

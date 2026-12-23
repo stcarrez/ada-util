@@ -5,12 +5,20 @@
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
 
+with System;
+with Ada.Calendar;
+with Ada.Unchecked_Conversion;
+with Util.Dates;
+
 package body Util.Encoders.Random.Xorshiftr is
 
    use Interfaces;
 
    function Splitmix64 (X : in out Unsigned_64) return Unsigned_64;
    procedure Fix_Zero_State (Gen : in out Xorshiftr_Generator);
+
+   function Address_To_U64 is
+     new Ada.Unchecked_Conversion (System.Address, Unsigned_64);
 
    --  ------------------------------
    --  SplitMix64 generator used to expand a 64-bit seed into the 128-bit state.
@@ -89,5 +97,20 @@ package body Util.Encoders.Random.Xorshiftr is
          end loop;
       end if;
    end Generate;
+
+   --  ------------------------------
+   --  Reseed the generator state by mixing the clock (in nanoseconds) and the
+   --  generator address into the current state with SplitMix64.
+   --  ------------------------------
+   overriding
+   procedure Reseed (Gen : in out Xorshiftr_Generator) is
+      X : Unsigned_64
+        := Unsigned_64 (Util.Dates.To_Nanoseconds (Ada.Calendar.Clock));
+   begin
+      X := X + Address_To_U64 (Gen.S (0)'Address);
+      Gen.S (0) := Gen.S (0) xor Splitmix64 (X);
+      Gen.S (1) := Gen.S (1) xor Splitmix64 (X);
+      Fix_Zero_State (Gen);
+   end Reseed;
 
 end Util.Encoders.Random.Xorshiftr;

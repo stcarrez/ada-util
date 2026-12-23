@@ -40,6 +40,11 @@ package Util.Encoders.Random with Preelaborate is
    procedure Generate (Gen  : in out Generator;
                        Into : out Ada.Streams.Stream_Element_Array) is abstract;
 
+   --  Reseed the generator with fresh entropy.  Generators whose state can
+   --  become predictable (or that were never seeded) must override this
+   --  procedure to refresh their state.  The default implementation does
+   --  nothing, which is suitable for stateless generators such as the system
+   --  random source.
    procedure Reseed (Gen : in out Generator) is null;
 
    --  Fill the array with random non-zero bytes (used for example by the

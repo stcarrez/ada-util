@@ -5,6 +5,9 @@
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
 
+with Ada.Calendar;
+with Util.Dates;
+
 package body Util.Encoders.Random.Pseudo is
 
    use Interfaces;
@@ -34,5 +37,17 @@ package body Util.Encoders.Random.Pseudo is
          end loop;
       end if;
    end Generate;
+
+   --  ------------------------------
+   --  Reseed the generator with a seed derived from the clock.
+   --  ------------------------------
+   overriding
+   procedure Reseed (Gen : in out Pseudo_Generator) is
+      Seed : constant Integer
+        := Integer (Unsigned_64 (Util.Dates.To_Nanoseconds (Ada.Calendar.Clock))
+                    and 16#7FFF_FFFF#);
+   begin
+      Id_Random.Reset (Gen.Rand, Seed);
+   end Reseed;
 
 end Util.Encoders.Random.Pseudo;

@@ -17,6 +17,10 @@ package Util.Encoders.Random.Pseudo is
    procedure Generate (Gen  : in out Pseudo_Generator;
                        Into : out Ada.Streams.Stream_Element_Array);
 
+   --  Reseed the generator with a seed derived from the clock.
+   overriding
+   procedure Reseed (Gen : in out Pseudo_Generator);
+
 private
 
    package Id_Random is new Ada.Numerics.Discrete_Random (Interfaces.Unsigned_32);
