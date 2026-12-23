@@ -300,6 +300,48 @@ Since Ada 2022, the `Util.Beans.Objects.Iterators.Iterator` type also
 supports the `Iterable` aspect and can be used directly in a `for` loop
 (see `Util.Beans.Objects.Iterators`).
 
+## Dot-path navigation
+The `Util.Beans.Objects.Paths` package navigates an `Object` tree by using a
+dot-separated path, similar to a simple JSONPath.  It works on any bean tree,
+in particular on the object tree built by `Util.Serialize.IO.JSON`.
+
+A path is made of segments separated by a dot (`.`).  Each segment is the name
+of a property of a map/bean object.  When the current object is an array, a
+segment made only of digits selects the array element, starting at 0:
+
+```Ada
+db.host            the "host" property of the "db" object
+servers.0.name     the "name" property of the first "servers" element
+a\.b.c             the "c" property of the "a.b" object ('\' escapes the dot)
+```
+
+Example:
+
+```Ada
+with Util.Serialize.IO.JSON;
+with Util.Beans.Objects.Paths;
+...
+declare
+   Root : Util.Beans.Objects.Object;
+begin
+   Util.Serialize.IO.JSON.Read ("config.json", Root);
+   Put_Line (Util.Beans.Objects.Paths.Get_String (Root, "db.host",
+                                                  "localhost"));
+   Put_Line (Util.Beans.Objects.Paths.Get_Integer (Root, "db.port", 5432)'Image);
+end;
+```
+
+When a segment is missing, or the current object does not have the expected
+kind (a name on an array, an index on a map), the navigation stops and the
+operations return the null object or the default value.  Only a final value
+that exists but cannot be converted raises an exception: **Conversion_Error**
+(a malformed number or boolean string raises **Constraint_Error**).
+
+Note: in this package, `Get_Value (Root, Path)` and `Has_Value (Root, Path)`
+hide the homonymous operations of `Util.Beans.Objects`.  Use the qualified name
+`Util.Beans.Objects.Get_Value (Value, Name)` when the single name variant is
+needed.
+
 ## Bean Interface
 An Ada Bean is an object which implements the `Util.Beans.Basic.Readonly_Bean` or the
 `Util.Beans.Basic.Bean` interface.  By implementing these interface, the object provides

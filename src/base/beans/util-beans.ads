@@ -39,6 +39,7 @@
 --  @include util-beans-objects-datasets.ads
 --  @include util-beans-objects-iterators.ads
 --  @include util-beans-objects-iterators-interfaces.ads
+--  @include util-beans-objects-paths.ads
 --  @include util-beans-basic.ads
 package Util.Beans is
 
