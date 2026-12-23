@@ -711,4 +711,41 @@ context:
   Context.Init (16#82F6_3B78#); -- CRC-32C (Castagnoli)
 ```
 
+## SHA-3 and SHAKE
+The `Util.Encoders.SHA3` package implements the SHA-3 family of hash functions
+and the SHAKE extendable-output functions (XOF) defined by [FIPS 202](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf).
+The implementation is written in pure Ada on top of the Keccak-f[1600]
+permutation and does not depend on any external cryptographic library.
+
+The SHA-3 hash functions (`SHA3_224`, `SHA3_256`, `SHA3_384`, `SHA3_512`) produce
+a fixed size digest while the SHAKE functions (`SHAKE_128`, `SHAKE_256`) can
+produce an output of arbitrary length.
+
+To compute a SHA3-256 digest, create a context and feed it with the content
+by calling `Update`.  At the end, get the digest by calling `Finish`:
+
+```Ada
+Ctx    : Util.Encoders.SHA3.Context (Util.Encoders.SHA3.SHA3_256);
+Digest : Ada.Streams.Stream_Element_Array (1 .. 32);
+...
+  Ctx.Update ("data...");
+  Ctx.Finish (Digest);
+```
+
+The SHAKE functions are extendable-output functions: after `Finish`, the
+`Squeeze` procedure can be called several times to extract as many bytes
+as needed:
+
+```Ada
+Ctx : Util.Encoders.SHA3.Context (Util.Encoders.SHA3.SHAKE_256);
+...
+  Ctx.Update (Data);
+  Ctx.Finish;
+  Ctx.Squeeze (Out1);
+  Ctx.Squeeze (Out2);
+```
+
+A one-shot `Hash` function is also provided to compute the digest or the
+XOF output in a single call.
+
 

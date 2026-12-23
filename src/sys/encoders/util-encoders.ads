@@ -74,6 +74,7 @@ with Interfaces;
 --  @include util-encoders-mlkem.ads
 --  @include util-encoders-ecc.ads
 --  @include util-encoders-crc32.ads
+--  @include util-encoders-sha3.ads
 --
 package Util.Encoders with Preelaborate is
 
