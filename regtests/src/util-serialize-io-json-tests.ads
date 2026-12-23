@@ -33,6 +33,9 @@ package Util.Serialize.IO.JSON.Tests is
    --  Test reading a JSON content into an Object tree.
    procedure Test_Read (T : in out Test);
 
+   --  Test the one-call Read/Parse/To_JSON/Write_JSON operations.
+   procedure Test_One_Call (T : in out Test);
+
    --  Test writing a JSON content from an Object tree.
    procedure Test_Write (T : in out Test);
 

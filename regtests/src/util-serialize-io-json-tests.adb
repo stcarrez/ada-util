@@ -8,9 +8,13 @@ with Ada.Streams.Stream_IO;
 with Ada.Characters.Wide_Wide_Latin_1;
 with Ada.Calendar.Formatting;
 
+with Ada.Exceptions;
 with Util.Test_Caller;
 with Util.Log.Loggers;
+with Util.Files;
+with Util.Properties;
 with Util.Streams.Files;
+with Util.Beans.Objects;
 with Util.Beans.Objects.Maps;
 with Util.Beans.Objects.Readers;
 
@@ -36,6 +40,8 @@ package body Util.Serialize.IO.JSON.Tests is
                        Test_Simple_Output'Access);
       Caller.Add_Test (Suite, "Test Util.Serialize.IO.JSON.Write (Nullable)",
                        Test_Nullable'Access);
+      Caller.Add_Test (Suite, "Test Util.Serialize.IO.JSON one-call Read/Write",
+                       Test_One_Call'Access);
       Caller.Add_Test (Suite, "Test Util.Serialize.IO.JSON.Read",
                        Test_Read'Access);
       Caller.Add_Test (Suite, "Test Util.Serialize.IO.JSON.Write_Entity",
@@ -363,6 +369,100 @@ package body Util.Serialize.IO.JSON.Tests is
    --  ------------------------------
    --  Test reading a JSON content into an Object tree.
    --  ------------------------------
+   procedure Test_One_Call (T : in out Test) is
+      use Util.Beans.Objects;
+      Root : constant Util.Beans.Objects.Object := Maps.Create;
+   begin
+      Set_Value (Root, "name", To_Object (String '("demo")));
+      Set_Value (Root, "port", To_Object (Integer (5432)));
+      declare
+         Db : constant Util.Beans.Objects.Object := Maps.Create;
+      begin
+         Set_Value (Db, "host", To_Object (String '("localhost")));
+         Set_Value (Root, "db", Db);
+      end;
+
+      --  To_JSON serializes the object tree, Parse reads it back.
+      declare
+         Json : constant String := To_JSON (Root);
+         Copy : Util.Beans.Objects.Object;
+      begin
+         T.Assert (Json'Length > 0 and then Json (Json'First) = '{',
+                   "To_JSON must produce a JSON object");
+         Parse (Json, Copy);
+         Util.Tests.Assert_Equals (T, "demo", Get_String (Copy, "name", ""),
+                                   "Invalid name after round trip");
+         Util.Tests.Assert_Equals (T, 5432, Get_Integer (Copy, "port", 0),
+                                   "Invalid port after round trip");
+         T.Assert (Has_Value (Copy, "db"), "db must exist after round trip");
+      end;
+
+      --  Write_JSON + raising Read from a file.
+      declare
+         Path      : constant String := Util.Tests.Get_Test_Path ("test-one-call.json");
+         File_Root : Util.Beans.Objects.Object;
+      begin
+         Write_JSON (Path, Root);
+         Read (Path, File_Root);
+         Util.Tests.Assert_Equals (T, 5432, Get_Integer (File_Root, "port", 0),
+                                   "Invalid port after file round trip");
+      end;
+
+      --  Parse raises Parse_Error with a message on invalid JSON.
+      begin
+         declare
+            Bad : Util.Beans.Objects.Object;
+         begin
+            Parse ("{ invalid json", Bad);
+            T.Fail ("Parse_Error not raised for invalid JSON");
+         end;
+      exception
+         when E : Parse_Error =>
+            T.Assert (Ada.Exceptions.Exception_Message (E)'Length > 0,
+                      "Parse_Error must carry a message");
+      end;
+
+      --  The Read function returns a null object on invalid JSON (compat),
+      --  the Read procedure raises Parse_Error with the file location.
+      declare
+         Path : constant String := Util.Tests.Get_Test_Path ("test-bad.json");
+      begin
+         Util.Files.Write_File (Path, "{ invalid json");
+         T.Assert (Is_Null (Read (Path)), "Read function must return null object");
+         begin
+            declare
+               Bad : Util.Beans.Objects.Object;
+            begin
+               Read (Path, Bad);
+               T.Fail ("Parse_Error not raised for invalid file");
+            end;
+         exception
+            when E : Parse_Error =>
+               T.Assert (Ada.Exceptions.Exception_Message (E)'Length > 0,
+                         "Parse_Error must carry the file location");
+         end;
+      end;
+
+      --  Parse into a property manager: nested objects stay map objects.
+      declare
+         Props : Util.Properties.Manager;
+      begin
+         Parse (To_JSON (Root), Props);
+         declare
+            Db : constant Util.Beans.Objects.Object := Props.Get_Value ("db");
+         begin
+            T.Assert (Has_Value (Db, "host"), "db.host must exist");
+            Util.Tests.Assert_Equals (T, "localhost", Get_String (Db, "host", ""),
+                                      "Invalid db.host");
+         end;
+         T.Assert (Props.Exists ("name"), "name must exist");
+         Util.Tests.Assert_Equals (T, "demo", Props.Get ("name", ""),
+                                   "Invalid name property");
+         Util.Tests.Assert_Equals (T, "5432", Props.Get ("port", ""),
+                                   "Invalid port property");
+      end;
+   end Test_One_Call;
+
    procedure Test_Read (T : in out Test) is
       use Util.Beans.Objects;
       Path  : constant String := Util.Tests.Get_Path ("regtests/files/pass01.json");
