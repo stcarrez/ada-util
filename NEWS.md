@@ -17,6 +17,13 @@ Version 2.10.0 - Under development
     package in pure Ada (FIPS 204)
   - Add HKDF generic package (RFC 5869) with instantiation with HMAC-256 and HMAC-512
   - Add X25519 key exchange (RFC 7748)
+  - Add Get_Value/Get_String/Get_Integer/Get_Boolean operations with a default value
+    on Util.Beans.Objects.Object to read a bean property safely
+  - Add Long_Integer_Property and Long_Long_Integer_Property to Util.Properties.Basic
+  - Support Ada 2022 generalized iteration on Util.Beans.Objects.Iterators.Iterator
+    (Iterable aspect): for E of Iterators.First (Obj) loop ... end loop;
+    the Ada 2012 Iterate iterator object moved to the new child package
+    Util.Beans.Objects.Iterators.Interfaces
 
 Version 2.9.0  - Jun 2026
   - Feature #67: Add To_Nanoseconds and To_Ada_Time to solve GNAT warnings
