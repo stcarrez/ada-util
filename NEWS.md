@@ -29,6 +29,14 @@ Version 2.10.0 - Under development
   - Add Exists_Manager to Util.Properties to check that a property name is a section
   - Add Normalize_Path, Is_Safe_Path, Compose_Safe_Path and Find_Safe_File_Path to
     Util.Files to compose file paths safely and prevent path traversal attacks
+  - Add Get_Error_Message on Util.Serialize.IO.Parser to report the last parse
+    error with its location
+  - Add one-call operations on Util.Serialize.IO.JSON: Read and Parse raise
+    Parse_Error with the location and message on invalid JSON, and To_JSON and
+    Write_JSON serialize an object tree in a single call
+  - Add the Util.Beans.Objects.Paths package to navigate an object tree with a
+    dot-separated path (Get_Value, Has_Value, Get_String, Get_Integer,
+    Get_Boolean with a default value), with 0-based array indexes
 
 Version 2.9.0  - Jun 2026
   - Feature #67: Add To_Nanoseconds and To_Ada_Time to solve GNAT warnings
