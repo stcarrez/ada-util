@@ -25,6 +25,8 @@ package body Util.Beans.Objects.Tests is
                        Test_Get_Value_Default'Access);
       Caller.Add_Test (Suite, "Test Util.Beans.Objects for loop iterator",
                        Test_For_Loop_Iterator'Access);
+      Caller.Add_Test (Suite, "Test Util.Beans.Objects Is_Bean/Has_Value",
+                       Test_Bean_Access'Access);
       Caller.Add_Test (Suite, "Test Util.Beans.Objects.Set_Value",
                        Test_Set_Value'Access);
       Caller.Add_Test (Suite, "Test Util.Beans.Objects.&",
@@ -171,6 +173,36 @@ package body Util.Beans.Objects.Tests is
          Util.Tests.Assert_Equals (T, 3, Count, "Wrong element count in while loop");
       end;
    end Test_For_Loop_Iterator;
+
+   --  ------------------------------
+   --  Test the Is_Bean, Has_Value and Set_Value_Or_Raise operations.
+   --  ------------------------------
+   procedure Test_Bean_Access (T : in out Test) is
+      Value      : constant Object := Maps.Create;
+      Not_A_Bean : constant Object := To_Object (Integer (1));
+   begin
+      T.Assert (Is_Bean (Value), "Map object must be a bean");
+      T.Assert (not Is_Bean (Not_A_Bean), "Integer object must not be a bean");
+      T.Assert (not Is_Bean (Null_Object), "Null object must not be a bean");
+
+      T.Assert (not Has_Value (Value, "username"), "username must not exist");
+      Set_Value (Value, "username", To_Object (String '("joe")));
+      T.Assert (Has_Value (Value, "username"), "username must exist");
+      T.Assert (not Has_Value (Value, "missing"), "missing must not exist");
+      T.Assert (not Has_Value (Not_A_Bean, "username"),
+                "A non bean object has no value");
+
+      Set_Value_Or_Raise (Value, "age", To_Object (Integer (32)));
+      Util.Tests.Assert_Equals (T, 32, To_Integer (Get_Value (Value, "age")));
+
+      begin
+         Set_Value_Or_Raise (Not_A_Bean, "age", To_Object (Integer (1)));
+         T.Fail ("Conversion_Error not raised for a non bean object");
+      exception
+         when Conversion_Error =>
+            null;
+      end;
+   end Test_Bean_Access;
 
    --  ------------------------------
    --  Test the Set_Value operation.

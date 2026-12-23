@@ -28,6 +28,9 @@ package Util.Beans.Objects.Tests is
    --  Test the Ada 2022 for loop iteration over an object (Iterable aspect).
    procedure Test_For_Loop_Iterator (T : in out Test);
 
+   --  Test the Is_Bean/Has_Value/Set_Value_Or_Raise operations.
+   procedure Test_Bean_Access (T : in out Test);
+
    --  Test the Set_Value operation.
    procedure Test_Set_Value (T : in out Test);
 
