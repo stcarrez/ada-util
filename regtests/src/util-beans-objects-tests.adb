@@ -7,6 +7,8 @@
 
 with Util.Test_Caller;
 with Util.Beans.Objects.Maps;
+with Util.Beans.Objects.Iterators;
+with Util.Beans.Objects.Iterators.Interfaces;
 package body Util.Beans.Objects.Tests is
 
    package Caller is new Util.Test_Caller (Test, "Beans.Objects");
@@ -21,6 +23,8 @@ package body Util.Beans.Objects.Tests is
                        Test_Get_Value'Access);
       Caller.Add_Test (Suite, "Test Util.Beans.Objects.Get_Value (default)",
                        Test_Get_Value_Default'Access);
+      Caller.Add_Test (Suite, "Test Util.Beans.Objects for loop iterator",
+                       Test_For_Loop_Iterator'Access);
       Caller.Add_Test (Suite, "Test Util.Beans.Objects.Set_Value",
                        Test_Set_Value'Access);
       Caller.Add_Test (Suite, "Test Util.Beans.Objects.&",
@@ -118,6 +122,55 @@ package body Util.Beans.Objects.Tests is
                    "default must be false");
       end;
    end Test_Get_Value_Default;
+
+   --  ------------------------------
+   --  Test the Ada 2022 for loop iteration over an object.
+   --  ------------------------------
+   procedure Test_For_Loop_Iterator (T : in out Test) is
+      Value : constant Object := Maps.Create;
+      Count : Natural := 0;
+      Sum   : Natural := 0;
+   begin
+      Set_Value (Value, "a", To_Object (Integer (1)));
+      Set_Value (Value, "b", To_Object (Integer (2)));
+      Set_Value (Value, "c", To_Object (Integer (3)));
+
+      --  Ada 2022 generalized iteration over the iterator (Iterable aspect).
+      for E of Iterators.First (Value) loop
+         Count := Count + 1;
+         Sum := Sum + To_Integer (E);
+      end loop;
+      Util.Tests.Assert_Equals (T, 3, Count, "Wrong element count in for loop");
+      Util.Tests.Assert_Equals (T, 6, Sum, "Wrong element sum in for loop");
+
+      --  Ada 2012 style iterator object (Iterate function in the child package).
+      declare
+         package OII renames
+           Util.Beans.Objects.Iterators.Interfaces.Object_Iterator_Interfaces;
+         It  : constant OII.Forward_Iterator'Class
+           := Util.Beans.Objects.Iterators.Interfaces.Iterate (Value);
+         Pos : Iterators.Iterator := It.First;
+      begin
+         Count := 0;
+         while Iterators.Has_Element (Pos) loop
+            Count := Count + 1;
+            Pos := It.Next (Pos);
+         end loop;
+         Util.Tests.Assert_Equals (T, 3, Count, "Wrong element count in Iterate");
+      end;
+
+      --  The classic while loop still works.
+      declare
+         Iter : Iterators.Iterator := Iterators.First (Value);
+      begin
+         Count := 0;
+         while Iterators.Has_Element (Iter) loop
+            Count := Count + 1;
+            Iterators.Next (Iter);
+         end loop;
+         Util.Tests.Assert_Equals (T, 3, Count, "Wrong element count in while loop");
+      end;
+   end Test_For_Loop_Iterator;
 
    --  ------------------------------
    --  Test the Set_Value operation.

@@ -25,6 +25,9 @@ package Util.Beans.Objects.Tests is
    --  Test the Get_Value/Get_String/Get_Integer/Get_Boolean with a default value.
    procedure Test_Get_Value_Default (T : in out Test);
 
+   --  Test the Ada 2022 for loop iteration over an object (Iterable aspect).
+   procedure Test_For_Loop_Iterator (T : in out Test);
+
    --  Test the Set_Value operation.
    procedure Test_Set_Value (T : in out Test);
 
