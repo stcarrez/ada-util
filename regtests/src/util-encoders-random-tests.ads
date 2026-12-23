@@ -31,6 +31,10 @@ package Util.Encoders.Random.Tests is
    --  generator and with the Pseudo_Generator as basis.
    procedure Test_Random_Secure (T : in out Test);
 
+   --  Test the Reseed operation on the generators and on the
+   --  Synchronized_Generator + Secure composition.
+   procedure Test_Reseed (T : in out Test);
+
    --  Test the Xorshiftr_Generator (xorshift128+) with reference vectors.
    procedure Test_Xorshiftr (T : in out Test);
 

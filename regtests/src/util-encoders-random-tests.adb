@@ -11,6 +11,7 @@ with Util.Test_Caller;
 with Util.Encoders.ChaCha20;
 with Util.Encoders.Random.Pseudo;
 with Util.Encoders.Random.Secure;
+with Util.Encoders.Random.Synchronized_Generator;
 with Util.Encoders.Random.System;
 with Util.Encoders.Random.Xorshiftr;
 
@@ -34,6 +35,21 @@ package body Util.Encoders.Random.Tests is
    procedure Generate (Gen  : in out Increment_Generator;
                        Into : out Stream_Element_Array);
 
+   --  A generator that counts the Reseed calls in a package level variable,
+   --  to check that Reseed is forwarded through the generator wrappers.
+   Reseed_Calls : Natural := 0;
+
+   type Counting_Generator is limited new Generator with record
+      Counter : Natural := 0;
+   end record;
+
+   overriding
+   procedure Generate (Gen  : in out Counting_Generator;
+                       Into : out Stream_Element_Array);
+
+   overriding
+   procedure Reseed (Gen : in out Counting_Generator);
+
    procedure Add_Tests (Suite : in Util.Tests.Access_Test_Suite) is
    begin
       Caller.Add_Test (Suite, "Test Util.Encoders.Random.Generate (bytes)",
@@ -48,6 +64,8 @@ package body Util.Encoders.Random.Tests is
                        Test_Random_Generators'Access);
       Caller.Add_Test (Suite, "Test Util.Encoders.Random.Secure",
                        Test_Random_Secure'Access);
+      Caller.Add_Test (Suite, "Test Util.Encoders.Random.Reseed",
+                       Test_Reseed'Access);
       Caller.Add_Test (Suite, "Test Util.Encoders.Random.Xorshiftr",
                        Test_Xorshiftr'Access);
       Caller.Add_Test (Suite, "Test Util.Encoders.Random.Xorshiftr benchmark",
@@ -176,6 +194,130 @@ package body Util.Encoders.Random.Tests is
          Gen.Counter := Gen.Counter + 1;
       end loop;
    end Generate;
+
+   overriding
+   procedure Generate (Gen  : in out Counting_Generator;
+                       Into : out Stream_Element_Array) is
+   begin
+      for I in Into'Range loop
+         Into (I) := Stream_Element (Gen.Counter mod 256);
+         Gen.Counter := Gen.Counter + 1;
+      end loop;
+   end Generate;
+
+   overriding
+   procedure Reseed (Gen : in out Counting_Generator) is
+      pragma Unreferenced (Gen);
+   begin
+      Reseed_Calls := Reseed_Calls + 1;
+   end Reseed;
+
+   --  ------------------------------
+   --  Test the Reseed operation: Secure must forward the reseed to the
+   --  underlying generator, and the Synchronized_Generator + Secure
+   --  composition must give a properly reseeded secure generator.
+   --  ------------------------------
+   procedure Test_Reseed (T : in out Test) is
+      package Secure_Counting is
+        new Util.Encoders.Random.Secure (Random_Generator => Counting_Generator);
+      package Sync_Counting is
+        new Util.Encoders.Random.Synchronized_Generator
+          (Random_Generator => Counting_Generator);
+      package Sync_Secure_Counting is
+        new Util.Encoders.Random.Synchronized_Generator
+          (Random_Generator => Secure_Counting.Secure_Generator);
+      package Secure_Xor is
+        new Util.Encoders.Random.Secure
+          (Random_Generator => Util.Encoders.Random.Xorshiftr.Xorshiftr_Generator);
+      package Sync_Secure_Xor is
+        new Util.Encoders.Random.Synchronized_Generator
+          (Random_Generator => Secure_Xor.Secure_Generator);
+
+      B1, B2 : Stream_Element_Array (1 .. 32);
+   begin
+      --  Secure.Reseed forwards the reseed to the underlying generator:
+      --  the first Generate auto-reseeds once, an explicit Reseed adds one.
+      declare
+         Gen : Secure_Counting.Secure_Generator;
+      begin
+         Reseed_Calls := 0;
+         Gen.Generate (B1);
+         Assert_Equals (T, 1, Reseed_Calls,
+                       "Secure must reseed the underlying generator on first use");
+         Gen.Reseed;
+         Assert_Equals (T, 2, Reseed_Calls,
+                       "Secure.Reseed must forward to the underlying Reseed");
+      end;
+
+      --  Synchronized_Generator.Reseed forwards to the wrapped generator.
+      declare
+         Gen : Sync_Counting.Generator;
+      begin
+         Reseed_Calls := 0;
+         Gen.Reseed;
+         Assert_Equals (T, 1, Reseed_Calls,
+                       "Synchronized_Generator.Reseed must forward the reseed");
+      end;
+
+      --  The full Synchronized + Secure chain reseeds the inner generator.
+      declare
+         Gen : Sync_Secure_Counting.Generator;
+      begin
+         Reseed_Calls := 0;
+         Gen.Reseed;
+         Assert_Equals (T, 1, Reseed_Calls,
+                       "Synchronized+Secure must reseed the inner generator");
+         Gen.Generate (B1);
+         Gen.Reseed;
+         Gen.Generate (B2);
+         T.Assert (B1 /= B2, "Reseeded secure generator repeated the keystream");
+      end;
+
+      --  Xorshiftr.Reseed refreshes the state.
+      declare
+         use Util.Encoders.Random.Xorshiftr;
+         use type Interfaces.Unsigned_64;
+         G1, G2 : Xorshiftr_Generator;
+      begin
+         G1.Set_Seed (42);
+         G2.Set_Seed (42);
+         T.Assert (G1.Next = G2.Next, "Same seed must give the same sequence");
+         G2.Reseed;
+         T.Assert (G1.Next /= G2.Next, "Xorshiftr.Reseed did not change the state");
+      end;
+
+      --  Pseudo.Reseed refreshes the generator.
+      declare
+         P1, P2 : Util.Encoders.Random.Pseudo.Pseudo_Generator;
+      begin
+         P1.Generate (B1);
+         P2.Reseed;
+         P2.Generate (B2);
+         T.Assert (B1 /= B2, "Pseudo.Reseed did not change the sequence");
+      end;
+
+      --  System.Reseed refreshes the fallback generator from /dev/urandom.
+      declare
+         Sys : System_Generator;
+      begin
+         Sys.Reseed;
+         Sys.Generate (B1);
+         Sys.Reseed;
+         Sys.Generate (B2);
+         T.Assert (B1 /= B2, "System.Reseed did not refresh the generator");
+      end;
+
+      --  The Synchronized + Secure + Xorshiftr chain produces secure output.
+      declare
+         Gen : Sync_Secure_Xor.Generator;
+      begin
+         Gen.Generate (B1);
+         Gen.Reseed;
+         Gen.Generate (B2);
+         T.Assert (B1 /= B2, "Synchronized+Secure+Xorshiftr chain repeated bytes");
+         T.Assert ((for some B of B1 => B /= 0), "Secure output is all zeros");
+      end;
+   end Test_Reseed;
 
    --  ------------------------------
    --  Test the Random.Secure generic package: the ChaCha20 keystream seeded
