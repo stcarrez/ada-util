@@ -55,6 +55,17 @@ with Util.Strings.Vectors;
 --
 --  This will return `/usr/bin/ls` on most Unix systems.
 --
+--  == Safe path composition ==
+--  When a file path is built from an untrusted relative path (for example one
+--  extracted from a HTTP request URI), the `Normalize_Path`, `Is_Safe_Path`,
+--  `Compose_Safe_Path` and `Find_Safe_File_Path` operations ensure that the
+--  resulting path stays inside a trusted root directory.  This prevents path
+--  traversal attacks such as `/../../etc/passwd`:
+--
+--    if Util.Files.Is_Safe_Path ("/var/www", User_Path) then
+--       Path := Util.Files.Compose_Safe_Path ("/var/www", User_Path);
+--    end if;
+--
 --  @include util-files-rolling.ads
 --  @include util-files-filters.ads
 --  @include util-files-walk.ads
@@ -119,6 +130,15 @@ package Util.Files is
                             Paths     : in String;
                             Separator : in Character := ';') return String;
 
+   --  Search the file `Name` in the list of directories `Paths` (separated by
+   --  `Separator`) and return the full path of the first existing ordinary
+   --  file whose path is contained in the search directory.  Returns the
+   --  empty string when no such file exists or when `Name` would escape the
+   --  search directory.
+   function Find_Safe_File_Path (Name      : in String;
+                                 Paths     : in String;
+                                 Separator : in Character := ';') return String;
+
    --  Find the files which match the pattern in the directories specified in the
    --  search path **Path**.  Each search directory is separated by ';'.
    --  File names are added to the string set in **Into**.
@@ -131,6 +151,29 @@ package Util.Files is
    --  a relative path and thus include directory separators.
    function Compose (Directory : in String;
                      Name      : in String) return String;
+
+   --  Normalize a path lexically: `.` segments are removed and `..` segments
+   --  are resolved against the preceding segment.  Both `/` and `\` are
+   --  treated as directory separators so that the result is conservative on
+   --  all platforms.  For a relative path, `..` segments that go above the
+   --  first segment are kept in the result.
+   function Normalize_Path (Path : in String) return String;
+
+   --  Returns True if the path `Name`, when composed with the directory
+   --  `Root`, designates `Root` itself or a path contained in `Root`.
+   --  Returns False when `Name` would escape `Root` (for example with `..`
+   --  segments), or when `Name` contains a NUL character.  A leading `/` in
+   --  `Name` is ignored so that an absolute looking path is treated as
+   --  relative to `Root`.
+   --
+   --  Note: the check is lexical, symbolic links inside `Root` are not
+   --  resolved.
+   function Is_Safe_Path (Root : in String; Name : in String) return Boolean;
+
+   --  Compose the directory `Root` with the path `Name` (like `Compose`) but
+   --  only when the resulting path is contained in `Root`.  Returns the empty
+   --  string when `Name` would escape `Root`.
+   function Compose_Safe_Path (Root : in String; Name : in String) return String;
 
    --  Compose an existing path by adding the specified name to each path component
    --  and return a new paths having only existing directories.  Each directory is

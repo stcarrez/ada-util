@@ -346,6 +346,165 @@ package body Util.Files is
    end Compose;
 
    --  ------------------------------
+   --  Both '/' and '\' are treated as directory separators so that a path
+   --  using Windows separators cannot bypass the check on Unix systems.
+   --  ------------------------------
+   function Is_Dir_Separator (C : in Character) return Boolean is
+     (C = '/' or else C = '\');
+
+   --  ------------------------------
+   --  Returns True if the absolute normalized path `Path` is equal to the
+   --  absolute normalized directory `Root` or is contained in it.
+   --  ------------------------------
+   function Is_Under (Path : in String; Root : in String) return Boolean is
+   begin
+      if Path'Length < Root'Length then
+         return False;
+      end if;
+      if Path (Path'First .. Path'First + Root'Length - 1) /= Root then
+         return False;
+      end if;
+      if Path'Length = Root'Length then
+         return True;
+      end if;
+      return Root (Root'Last) = '/'
+        or else Is_Dir_Separator (Path (Path'First + Root'Length));
+   end Is_Under;
+
+   --  ------------------------------
+   --  Normalize a path lexically: remove '.' segments and resolve '..' segments
+   --  against the preceding segment.  For a relative path, '..' segments that
+   --  go above the first segment are kept in the result.
+   --  ------------------------------
+   function Normalize_Path (Path : in String) return String is
+      Segs     : Util.Strings.Vectors.Vector;
+      Absolute : constant Boolean := Path'Length > 0
+        and then Is_Dir_Separator (Path (Path'First));
+      First    : Positive := Path'First;
+      Last     : Natural;
+      Result   : Unbounded_String;
+   begin
+      while First <= Path'Last loop
+         while First <= Path'Last and then Is_Dir_Separator (Path (First)) loop
+            First := First + 1;
+         end loop;
+         exit when First > Path'Last;
+         Last := First;
+         while Last <= Path'Last and then not Is_Dir_Separator (Path (Last)) loop
+            Last := Last + 1;
+         end loop;
+         declare
+            Seg : constant String := Path (First .. Last - 1);
+         begin
+            if Seg = "." then
+               null;
+            elsif Seg = ".." then
+               if not Segs.Is_Empty and then Segs.Last_Element /= ".." then
+                  Segs.Delete_Last;
+               elsif not Absolute then
+                  Segs.Append ("..");
+               end if;
+            else
+               Segs.Append (Seg);
+            end if;
+         end;
+         First := Last + 1;
+      end loop;
+      if Absolute then
+         Append (Result, '/');
+      end if;
+      for Seg of Segs loop
+         if Length (Result) > 0 and then Element (Result, Length (Result)) /= '/' then
+            Append (Result, '/');
+         end if;
+         Append (Result, Seg);
+      end loop;
+      if Length (Result) = 0 then
+         return (if Absolute then "/" else ".");
+      end if;
+      return To_String (Result);
+   end Normalize_Path;
+
+   --  ------------------------------
+   --  Returns True if the path `Name`, when composed with the directory
+   --  `Root`, designates `Root` itself or a path contained in `Root`.
+   --  ------------------------------
+   function Is_Safe_Path (Root : in String; Name : in String) return Boolean is
+      use Ada.Directories;
+   begin
+      if Name'Length > 0
+        and then Util.Strings.Index (Name, ASCII.NUL, Name'First) > 0
+      then
+         return False;
+      end if;
+      declare
+         Root_Dir : constant String := (if Root'Length = 0 then "." else Root);
+         Composed : constant String := Util.Files.Compose (Root_Dir, Name);
+         Root_Abs : constant String := Normalize_Path (Full_Name (Root_Dir));
+         Full_Abs : constant String := Normalize_Path (Full_Name (Composed));
+      begin
+         return Is_Under (Full_Abs, Root_Abs);
+      end;
+   exception
+      when Name_Error | Use_Error =>
+         return False;
+   end Is_Safe_Path;
+
+   --  ------------------------------
+   --  Compose the directory `Root` with the path `Name` but only when the
+   --  resulting path is contained in `Root`.  Returns the empty string when
+   --  `Name` would escape `Root`.
+   --  ------------------------------
+   function Compose_Safe_Path (Root : in String; Name : in String) return String is
+   begin
+      if Is_Safe_Path (Root, Name) then
+         return Util.Files.Compose ((if Root'Length = 0 then "." else Root), Name);
+      else
+         return "";
+      end if;
+   end Compose_Safe_Path;
+
+   --  ------------------------------
+   --  Search the file `Name` in the list of directories `Paths` and return
+   --  the full path of the first existing ordinary file whose path is
+   --  contained in the search directory.  Returns the empty string when no
+   --  such file exists or when `Name` would escape the search directory.
+   --  ------------------------------
+   function Find_Safe_File_Path (Name      : in String;
+                                 Paths     : in String;
+                                 Separator : in Character := ';') return String is
+      Sep_Pos : Natural;
+      Pos     : Positive := Paths'First;
+      Last    : constant Natural := Paths'Last;
+   begin
+      while Pos <= Last loop
+         Sep_Pos := Util.Strings.Index (Paths, Separator, Pos);
+         if Sep_Pos = 0 then
+            Sep_Pos := Last;
+         else
+            Sep_Pos := Sep_Pos - 1;
+         end if;
+         declare
+            use Ada.Directories;
+
+            Dir  : constant String := Paths (Pos .. Sep_Pos);
+            Path : constant String := Compose_Safe_Path (Dir, Name);
+         begin
+            if Path'Length > 0 and then Exists (Path)
+              and then Kind (Path) = Ordinary_File
+            then
+               return Path;
+            end if;
+         exception
+            when Name_Error | Use_Error =>
+               null;
+         end;
+         Pos := Sep_Pos + 2;
+      end loop;
+      return "";
+   end Find_Safe_File_Path;
+
+   --  ------------------------------
    --  Returns a relative path whose origin is defined by <b>From</b> and which refers
    --  to the absolute path referenced by <b>To</b>.  Both <b>From</b> and <b>To</b> are
    --  assumed to be absolute paths.  Returns the absolute path <b>To</b> if the relative
