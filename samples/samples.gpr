@@ -18,6 +18,7 @@ project Samples is
    "encrypt_array.adb", "decrypt_array.adb", "crc32.adb",
    "sign_rsa.adb", "verify_rsa.adb",
    "sign_ed25519.adb", "verify_ed25519.adb",
+   "bean_access.adb", "prop_sections.adb",
    "mlkem_keygen.adb", "mlkem_crypt.adb", "mlkem_decrypt.adb");
 
    for Main use Mains;
