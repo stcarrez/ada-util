@@ -205,6 +205,37 @@ package Util.Beans.Objects is
    function Get_Value (Value : in Object;
                        Name  : in String) return Object;
 
+   --  Get the value identified by the name in the bean object, or the
+   --  **Default** value if the object is not a bean or does not contain
+   --  a value for the name.
+   function Get_Value (Value   : in Object;
+                       Name    : in String;
+                       Default : in Object) return Object;
+
+   --  Get the value identified by the name and convert it to a string.
+   --  Returns **Default** if the object is not a bean or does not contain
+   --  a value for the name.  Raises **Conversion_Error** if the value
+   --  cannot be converted to a string.
+   function Get_String (Value   : in Object;
+                        Name    : in String;
+                        Default : in String) return String;
+
+   --  Get the value identified by the name and convert it to an integer.
+   --  Returns **Default** if the object is not a bean or does not contain
+   --  a value for the name.  Raises **Conversion_Error** if the value
+   --  cannot be converted to an integer.
+   function Get_Integer (Value   : in Object;
+                         Name    : in String;
+                         Default : in Integer) return Integer;
+
+   --  Get the value identified by the name and convert it to a boolean.
+   --  Returns **Default** if the object is not a bean or does not contain
+   --  a value for the name.  Raises **Conversion_Error** if the value
+   --  cannot be converted to a boolean.
+   function Get_Boolean (Value   : in Object;
+                         Name    : in String;
+                         Default : in Boolean) return Boolean;
+
    --  Set into the target object a value identified by the name.
    --  The target object must be a `Bean` instance that implements the `Set_Value`
    --  procedure.  The operation does nothing if this is not the case.

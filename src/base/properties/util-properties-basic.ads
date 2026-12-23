@@ -15,4 +15,10 @@ package Util.Properties.Basic is
    --  Get/Set integer properties.
    package Integer_Property is new Util.Properties.Discrete (Integer);
 
+   --  Get/Set long integer properties.
+   package Long_Integer_Property is new Util.Properties.Discrete (Long_Integer);
+
+   --  Get/Set long long integer properties.
+   package Long_Long_Integer_Property is new Util.Properties.Discrete (Long_Long_Integer);
+
 end Util.Properties.Basic;

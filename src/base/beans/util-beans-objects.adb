@@ -1080,6 +1080,59 @@ package body Util.Beans.Objects is
    end Get_Value;
 
    --  ------------------------------
+   --  Get the value identified by the name in the bean object, or the
+   --  default value if the object is not a bean or does not contain
+   --  a value for the name.
+   --  ------------------------------
+   function Get_Value (Value   : in Object;
+                       Name    : in String;
+                       Default : in Object) return Object is
+      Result : constant Object := Get_Value (Value, Name);
+   begin
+      if Is_Null (Result) then
+         return Default;
+      else
+         return Result;
+      end if;
+   end Get_Value;
+
+   function Get_String (Value   : in Object;
+                        Name    : in String;
+                        Default : in String) return String is
+      Result : constant Object := Get_Value (Value, Name);
+   begin
+      if Is_Null (Result) then
+         return Default;
+      else
+         return To_String (Result);
+      end if;
+   end Get_String;
+
+   function Get_Integer (Value   : in Object;
+                         Name    : in String;
+                         Default : in Integer) return Integer is
+      Result : constant Object := Get_Value (Value, Name);
+   begin
+      if Is_Null (Result) then
+         return Default;
+      else
+         return To_Integer (Result);
+      end if;
+   end Get_Integer;
+
+   function Get_Boolean (Value   : in Object;
+                         Name    : in String;
+                         Default : in Boolean) return Boolean is
+      Result : constant Object := Get_Value (Value, Name);
+   begin
+      if Is_Null (Result) then
+         return Default;
+      else
+         return To_Boolean (Result);
+      end if;
+   end Get_Boolean;
+
+   --  ------------------------------
    --  Set into the target object a value identified by the name.
    --  The target object must be a <tt>Bean</tt> instance that implements the <tt>Set_Value</tt>
    --  procedure.  The operation does nothing if this is not the case.
