@@ -42,6 +42,8 @@ package body Util.Files.Tests is
                        Test_Write_File'Access);
       Caller.Add_Test (Suite, "Test Util.Files.Iterate_Path",
                        Test_Iterate_Path'Access);
+      Caller.Add_Test (Suite, "Test Util.Files.Safe_Paths",
+                       Test_Safe_Paths'Access);
       Caller.Add_Test (Suite, "Test Util.Files.Find_File_Path",
                        Test_Find_File_Path'Access);
       Caller.Add_Test (Suite, "Test Util.Files.Compose_Path",
@@ -135,6 +137,45 @@ package body Util.Files.Tests is
    --  ------------------------------
    --  Check Iterate_Path
    --  ------------------------------
+   procedure Test_Safe_Paths (T : in out Test) is
+      Dir : constant String := Util.Tests.Get_Test_Path ("");
+   begin
+      --  Normalize_Path
+      Util.Tests.Assert_Equals (T, "a/c", Normalize_Path ("a/b/../c"), "normalize 1");
+      Util.Tests.Assert_Equals (T, "a/b", Normalize_Path ("./a/./b/"), "normalize 2");
+      Util.Tests.Assert_Equals (T, "/a/b", Normalize_Path ("/a//b/"), "normalize 3");
+      Util.Tests.Assert_Equals (T, "../x", Normalize_Path ("../x"), "normalize 4");
+      Util.Tests.Assert_Equals (T, "/", Normalize_Path ("/.."), "normalize 5");
+      Util.Tests.Assert_Equals (T, ".", Normalize_Path (""), "normalize 6");
+      Util.Tests.Assert_Equals (T, "a/c", Normalize_Path ("a\b\..\c"),
+                                "normalize 7");
+
+      --  Is_Safe_Path / Compose_Safe_Path
+      Write_File (Compose (Dir, "safe-test.txt"), "ok");
+      T.Assert (Is_Safe_Path (Dir, "safe-test.txt"), "safe file must be safe");
+      Util.Tests.Assert_Equals (T, Compose (Dir, "safe-test.txt"),
+                                Compose_Safe_Path (Dir, "safe-test.txt"),
+                                "compose safe");
+      T.Assert (not Is_Safe_Path (Dir, "../evil"), "parent escape must be unsafe");
+      Util.Tests.Assert_Equals (T, "", Compose_Safe_Path (Dir, "../evil"),
+                                "compose unsafe");
+      T.Assert (Is_Safe_Path (Dir, "/safe-test.txt"), "leading slash is relative");
+      T.Assert (not Is_Safe_Path (Dir, "a" & ASCII.NUL & "b"), "NUL must be unsafe");
+
+      --  Find_Safe_File_Path
+      Util.Tests.Assert_Equals (T, Compose (Dir, "safe-test.txt"),
+                                Find_Safe_File_Path ("safe-test.txt", Dir),
+                                "find safe");
+      Util.Tests.Assert_Equals (T, Compose (Dir, "safe-test.txt"),
+                                Find_Safe_File_Path ("safe-test.txt",
+                                                     "/nonexistent-dir;" & Dir),
+                                "find safe in path list");
+      Util.Tests.Assert_Equals (T, "", Find_Safe_File_Path ("../evil", Dir),
+                                "find unsafe returns empty");
+      Util.Tests.Assert_Equals (T, "", Find_Safe_File_Path ("missing.txt", Dir),
+                                "find missing returns empty");
+   end Test_Safe_Paths;
+
    procedure Test_Iterate_Path (T : in out Test) is
       procedure Check_Path (Dir : in String;
                             Done : out Boolean);
