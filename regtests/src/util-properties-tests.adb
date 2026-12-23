@@ -318,6 +318,24 @@ package body Util.Properties.Tests is
       end loop;
    end Test_Missing_Property;
 
+   procedure Test_Exists_Manager (T : in out Test) is
+      Props : Properties.Manager;
+   begin
+      Props.Set ("a", "b");
+      T.Assert (Props.Exists ("a"), "Property a must exist");
+      T.Assert (not Props.Exists_Manager ("a"), "a is not a section");
+      T.Assert (not Props.Exists_Manager ("missing"), "missing is not a section");
+
+      declare
+         S : Properties.Manager := Props.Create ("sect");
+      begin
+         S.Set ("x", "y");
+      end;
+      T.Assert (Props.Exists_Manager ("sect"), "sect must be a section");
+      T.Assert (Props.Exists_Manager (+("sect")),
+                "sect must be a section (unbounded name)");
+   end Test_Exists_Manager;
+
    procedure Test_Load_Ini_Property (T : in out Test) is
       Props : Properties.Manager;
       F : File_Type;
@@ -472,6 +490,8 @@ package body Util.Properties.Tests is
                        Test_Remove_Property'Access);
       Caller.Add_Test (Suite, "Test Util.Properties.Get (NO_PROPERTY)",
                        Test_Missing_Property'Access);
+      Caller.Add_Test (Suite, "Test Util.Properties.Exists_Manager",
+                       Test_Exists_Manager'Access);
 
       Caller.Add_Test (Suite, "Test Util.Properties.Discrete.Get",
                        Test_Integer_Property'Access);
