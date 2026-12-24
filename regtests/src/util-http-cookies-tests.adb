@@ -105,6 +105,40 @@ package body Util.Http.Cookies.Tests is
          Util.Measures.Report (S     => Start,
                                Title => "Generation of 1000 cookies");
       end;
+
+      --  SameSite attribute serialization.
+      declare
+         C : Cookie := Create ("session", "abc123");
+      begin
+         T.Assert (Get_Same_Site (C) = No_Same_Site, "Default SameSite must be unset");
+         declare
+            S : constant String := To_Http_Header (C);
+         begin
+            T.Assert (Index (S, "SameSite") = 0, "SameSite must not be emitted: " & S);
+         end;
+         Set_Same_Site (C, Same_Site_Strict);
+         declare
+            S : constant String := To_Http_Header (C);
+         begin
+            T.Assert (Index (S, "; SameSite=Strict") > 0,
+                      "Missing SameSite=Strict in: " & S);
+         end;
+         Set_Same_Site (C, Same_Site_Lax);
+         declare
+            S : constant String := To_Http_Header (C);
+         begin
+            T.Assert (Index (S, "; SameSite=Lax") > 0,
+                      "Missing SameSite=Lax in: " & S);
+         end;
+         Set_Same_Site (C, Same_Site_None);
+         Set_Secure (C, True);
+         declare
+            S : constant String := To_Http_Header (C);
+         begin
+            T.Assert (Index (S, "; SameSite=None") > 0,
+                      "Missing SameSite=None in: " & S);
+         end;
+      end;
    end Test_To_Http_Header;
 
    --  ------------------------------
@@ -192,6 +226,28 @@ package body Util.Http.Cookies.Tests is
       Test_Parse ("A=B; ", 1, "A", "B");
       Test_Parse ("A=B; C&3", 1, "A", "B");
       Test_Parse ("A=C; C<3=4", 2, "A", "C");
+
+      --  A Set-Cookie header: the SameSite attribute is attached to the
+      --  previous cookie, not parsed as a cookie.
+      declare
+         C : Cookie_Array_Access := Get_Cookies ("sid=abc123; SameSite=Strict");
+      begin
+         T.Assert (C'Length = 1, "Invalid count with SameSite attribute");
+         Assert_Equals (T, "sid", Get_Name (C (1)), "Invalid cookie name");
+         Assert_Equals (T, "abc123", Get_Value (C (1)), "Invalid cookie value");
+         T.Assert (Get_Same_Site (C (1)) = Same_Site_Strict,
+                   "Invalid SameSite attribute");
+         Free (C);
+      end;
+      declare
+         C : Cookie_Array_Access := Get_Cookies ("A=B; samesite=lax; C=D");
+      begin
+         T.Assert (C'Length = 2, "Invalid count with SameSite attribute");
+         T.Assert (Get_Same_Site (C (1)) = Same_Site_Lax,
+                   "Invalid SameSite attribute (case-insensitive)");
+         Assert_Equals (T, "C", Get_Name (C (2)), "Invalid second cookie name");
+         Free (C);
+      end;
    end Test_Parse_Http_Header;
 
 end Util.Http.Cookies.Tests;
