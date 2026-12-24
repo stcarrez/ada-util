@@ -131,6 +131,27 @@ package Util.Http.Cookies is
    procedure Set_Http_Only (Object    : in out Cookie;
                             Http_Only : in Boolean);
 
+   --  The SameSite attribute of a cookie (RFC 6265bis, section 4.1.2.7).  It
+   --  controls whether the browser sends the cookie along with cross-site
+   --  requests:
+   --  * `Same_Site_Strict`: the cookie is sent only for same-site requests,
+   --  * `Same_Site_Lax`: the cookie is sent for same-site requests and for
+   --    top-level cross-site navigations using a safe method (GET),
+   --  * `Same_Site_None`: the cookie is sent with all requests; RFC 6265bis
+   --    requires the `Secure` attribute to be set as well,
+   --  * `No_Same_Site`: the attribute is not emitted and the browser default
+   --    applies.
+   type Same_Site_Type is (No_Same_Site, Same_Site_None, Same_Site_Lax,
+                           Same_Site_Strict);
+
+   --  Returns the SameSite attribute of the cookie.
+   function Get_Same_Site (Object : in Cookie) return Same_Site_Type;
+
+   --  Sets the SameSite attribute of the cookie.  `Same_Site_None` should be
+   --  combined with `Set_Secure (True)` as required by RFC 6265bis.
+   procedure Set_Same_Site (Object    : in out Cookie;
+                            Same_Site : in Same_Site_Type);
+
    --  Get the cookie definition
    function To_Http_Header (Object : in Cookie) return String;
 
@@ -148,6 +169,7 @@ private
       Max_Age   : Integer := -1;
       Secure    : Boolean := False;
       Http_Only : Boolean := False;
+      Same_Site : Same_Site_Type := No_Same_Site;
       Version   : Natural := 0;
    end record;
 

@@ -6,6 +6,7 @@
 -----------------------------------------------------------------------
 
 with Ada.Calendar;
+with Ada.Strings.Equal_Case_Insensitive;
 with Ada.Strings.Maps;
 
 with Util.Strings;
@@ -281,6 +282,40 @@ package body Util.Http.Cookies is
    end Set_Http_Only;
 
    --  ------------------------------
+   --  Returns the SameSite attribute of the cookie.
+   --  ------------------------------
+   function Get_Same_Site (Object : in Cookie) return Same_Site_Type is
+   begin
+      return Object.Same_Site;
+   end Get_Same_Site;
+
+   --  ------------------------------
+   --  Sets the SameSite attribute of the cookie.
+   --  ------------------------------
+   procedure Set_Same_Site (Object    : in out Cookie;
+                            Same_Site : in Same_Site_Type) is
+   begin
+      Object.Same_Site := Same_Site;
+   end Set_Same_Site;
+
+   --  ------------------------------
+   --  Convert a string to the SameSite attribute value.
+   --  Returns No_Same_Site when the value is not recognized.
+   --  ------------------------------
+   function To_Same_Site (Value : in String) return Same_Site_Type is
+   begin
+      if Ada.Strings.Equal_Case_Insensitive (Value, "Strict") then
+         return Same_Site_Strict;
+      elsif Ada.Strings.Equal_Case_Insensitive (Value, "Lax") then
+         return Same_Site_Lax;
+      elsif Ada.Strings.Equal_Case_Insensitive (Value, "None") then
+         return Same_Site_None;
+      else
+         return No_Same_Site;
+      end if;
+   end To_Same_Site;
+
+   --  ------------------------------
    --  Get the cookie definition
    --  ------------------------------
    function To_Http_Header (Object : in Cookie) return String is
@@ -353,6 +388,16 @@ package body Util.Http.Cookies is
       if Object.Http_Only then
          Append (Result, "; HttpOnly");
       end if;
+      case Object.Same_Site is
+         when Same_Site_Strict =>
+            Append (Result, "; SameSite=Strict");
+         when Same_Site_Lax =>
+            Append (Result, "; SameSite=Lax");
+         when Same_Site_None =>
+            Append (Result, "; SameSite=None");
+         when No_Same_Site =>
+            null;
+      end case;
 
       return Util.Strings.Builders.To_Array (Result);
    end To_Http_Header;
@@ -395,8 +440,9 @@ package body Util.Http.Cookies is
       Idx        : Positive := 1;
       Start_Pos  : Natural;
       End_Pos    : Natural;
-      Is_Special : Boolean;
-      C          : Character;
+      Is_Special   : Boolean;
+      Is_Attribute : Boolean;
+      C            : Character;
    begin
       while Pos < Header'Last loop
          --  Skip spaces
@@ -421,7 +467,14 @@ package body Util.Http.Cookies is
 
          End_Pos := Pos - 1;
          exit when Start_Pos > End_Pos;
-         Result (Idx).Name := To_Unbounded_String (Header (Start_Pos .. End_Pos));
+         --  A `SameSite=...` token after the first cookie is a Set-Cookie
+         --  attribute of the previous cookie, not a cookie.
+         Is_Attribute := Idx > 1
+           and then Ada.Strings.Equal_Case_Insensitive (Header (Start_Pos .. End_Pos),
+                                                         "SameSite");
+         if not Is_Attribute then
+            Result (Idx).Name := To_Unbounded_String (Header (Start_Pos .. End_Pos));
+         end if;
 
          --  Skip spaces
          while Pos < Header'Last loop
@@ -454,11 +507,18 @@ package body Util.Http.Cookies is
                end loop;
             end if;
             if Start_Pos < Pos then
-               Result (Idx).Value := To_Unbounded_String (Header (Start_Pos .. Pos - 1));
+               if Is_Attribute then
+                  Set_Same_Site (Result (Idx - 1),
+                                 To_Same_Site (Header (Start_Pos .. Pos - 1)));
+               else
+                  Result (Idx).Value := To_Unbounded_String (Header (Start_Pos .. Pos - 1));
+               end if;
             end if;
          end if;
-         Idx := Idx + 1;
-         exit when Idx > Cnt;
+         if not Is_Attribute then
+            Idx := Idx + 1;
+            exit when Idx > Cnt;
+         end if;
          while Pos <= Header'Last loop
             C := Header (Pos);
             exit when C /= ' ' and then C /= ASCII.HT;
@@ -468,6 +528,16 @@ package body Util.Http.Cookies is
             Pos := Pos + 1;
          end if;
       end loop;
+      if Idx - 1 < Cnt then
+         --  The header contained attributes (counted as cookies): shrink the
+         --  result to the actual cookies.
+         declare
+            R : constant Cookie_Array_Access := new Cookie_Array (1 .. Idx - 1);
+         begin
+            R.all := Result (1 .. Idx - 1);
+            return R;
+         end;
+      end if;
       return Result;
    end Get_Cookies;
 
