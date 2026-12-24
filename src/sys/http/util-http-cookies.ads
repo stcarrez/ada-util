@@ -1,6 +1,6 @@
 -----------------------------------------------------------------------
 --  util-http-cookies -- HTTP Cookies
---  Copyright (C) 2011, 2012, 2022 Stephane Carrez
+--  Copyright (C) 2011, 2012, 2022, 2026 Stephane Carrez
 --  Written by Stephane Carrez (Stephane.Carrez@gmail.com)
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
@@ -168,7 +168,7 @@ private
       Comment   : Ada.Strings.Unbounded.Unbounded_String;
       Max_Age   : Integer := -1;
       Secure    : Boolean := False;
-      Http_Only : Boolean := False;
+      Http_Only : Boolean := True;
       Same_Site : Same_Site_Type := No_Same_Site;
       Version   : Natural := 0;
    end record;

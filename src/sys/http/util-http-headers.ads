@@ -47,4 +47,20 @@ package Util.Http.Headers is
                           Mimes  : in Util.Http.Mimes.Mime_List)
                          return Util.Http.Mimes.Mime_Access;
 
+   --  Returns True if the string is a valid HTTP header name (RFC 7230 `token`):
+   --  one or more `tchar` characters, that is ALPHA / DIGIT or one of
+   --  !#$%&'*+-.^_`|~
+   function Is_Valid_Header_Name (Name : in String) return Boolean is
+     (Name'Length > 0
+      and then (for all C of Name =>
+                  C in 'A' .. 'Z' | 'a' .. 'z' | '0' .. '9'
+                    | '!' | '#' | '$' | '%' | '&' | Character'Val (39) | '*' | '+' | '-'
+                    | '.' | '^' | '_' | '`' | '|' | '~'));
+
+   --  Returns True if the string is a valid HTTP header value (RFC 7230
+   --  `field-content`): control characters are rejected except HTAB, and DEL
+   --  is rejected; SP, VCHAR and obs-text are allowed.  An empty value is valid.
+   function Is_Valid_Header_Value (Value : in String) return Boolean is
+     (for all C of Value => C = ASCII.HT or else (C >= ' ' and then C /= ASCII.DEL));
+
 end Util.Http.Headers;
