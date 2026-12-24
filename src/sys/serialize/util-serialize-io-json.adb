@@ -1,6 +1,6 @@
 -----------------------------------------------------------------------
 --  util-serialize-io-json -- JSON Serialization Driver
---  Copyright (C) 2010 - 2024 Stephane Carrez
+--  Copyright (C) 2010 - 2026 Stephane Carrez
 --  Written by Stephane Carrez (Stephane.Carrez@gmail.com)
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
@@ -25,6 +25,7 @@ package body Util.Serialize.IO.JSON is
    use Ada.Strings.Unbounded;
 
    package UBO renames Util.Beans.Objects;
+   function Error_Message (P : in Parser) return String;
 
    --  -----------------------
    --  Set the target output stream.
@@ -977,7 +978,6 @@ package body Util.Serialize.IO.JSON is
       Parse_Value (Handler, "");
    end Parse;
 
-   --  Read a JSON file and return an object.
    --  ------------------------------
    --  Build the Parse_Error message from the parser location and last error.
    --  ------------------------------
@@ -1055,6 +1055,10 @@ package body Util.Serialize.IO.JSON is
    type String_Sink is new Util.Streams.Output_Stream with record
       Content : Unbounded_String;
    end record;
+
+   overriding
+   procedure Write (Sink : in out String_Sink;
+                    Data : in Ada.Streams.Stream_Element_Array);
 
    overriding
    procedure Write (Sink : in out String_Sink;

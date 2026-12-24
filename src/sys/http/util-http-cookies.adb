@@ -1,6 +1,6 @@
 -----------------------------------------------------------------------
 --  util-http-cookies -- HTTP Cookies
---  Copyright (C) 2011, 2012, 2015, 2022 Stephane Carrez
+--  Copyright (C) 2011, 2012, 2015, 2022, 2026 Stephane Carrez
 --  Written by Stephane Carrez (Stephane.Carrez@gmail.com)
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
@@ -25,6 +25,8 @@ package body Util.Http.Cookies is
    --  Check that the value contains valid character
    --  Raises Invalid_Value if an invalid character is found
    procedure Check_Value (S : in String);
+
+   function To_Same_Site (Value : in String) return Same_Site_Type;
 
    --  Check that the value contains valid character
    --  Raises Invalid_Value if an invalid character is found

@@ -16,9 +16,8 @@ package body Util.Encoders.Random.System is
    use type Interfaces.Unsigned_64;
    use type Util.Systems.Os.File_Type;
 
-   --  ------------------------------
-   --  Fill the array with random bytes using the system generator.
-   --  ------------------------------
+   function Read_Urandom (Into : out Ada.Streams.Stream_Element_Array) return Boolean;
+
    --  ------------------------------
    --  Read random bytes from `/dev/urandom`.
    --  Returns False when the device is not available or the read fails.

@@ -7,6 +7,12 @@
 
 package body Util.Beans.Objects.Paths is
 
+   function Is_Index (Segment : in String) return Boolean;
+   function Step (Current : in Object;
+                  Segment : in String) return Object;
+   function Navigate (Root : in Object;
+                      Path : in String) return Object;
+
    --  ------------------------------
    --  Returns True if the segment is made only of digits (an array index).
    --  ------------------------------
@@ -49,7 +55,7 @@ package body Util.Beans.Objects.Paths is
    --  Navigate the dot-separated path from the root object.
    --  ------------------------------
    function Navigate (Root : in Object;
-                       Path : in String) return Object is
+                      Path : in String) return Object is
       Current : Object := Root;
       Segment : Unbounded_String;
       Escaped : Boolean := False;
