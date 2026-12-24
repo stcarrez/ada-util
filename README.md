@@ -69,6 +69,9 @@ framework as it provides better reports.
   - Add the Util.Beans.Objects.Paths package to navigate an object tree with a
     dot-separated path (Get_Value, Has_Value, Get_String, Get_Integer,
     Get_Boolean with a default value), with 0-based array indexes
+  - Add SameSite support to Util.Http.Cookies with the Same_Site_Type
+    enumeration and the Get_Same_Site/Set_Same_Site operations; the attribute
+    is emitted by To_Http_Header and recognized by Get_Cookies
 
 ## Version 2.9.0  - Jun 2026
   - Feature #67: Add To_Nanoseconds and To_Ada_Time to solve GNAT warnings
