@@ -21,6 +21,8 @@ package body Util.Files is
 
    Null_Dir : constant Util.Systems.Os.DIR := Util.Systems.Os.DIR (System.Null_Address);
 
+   function Is_Under (Path : in String; Root : in String) return Boolean;
+
    --  ------------------------------
    --  Read a complete file into a string.
    --  The <b>Max_Size</b> parameter indicates the maximum size that is read.
@@ -449,6 +451,54 @@ package body Util.Files is
       when Name_Error | Use_Error =>
          return False;
    end Is_Safe_Path;
+
+   --  ------------------------------
+   --  Verify that the existing file Path, once canonicalized with
+   --  Util.Files.Realpath (symbolic links resolved), is still contained in one
+   --  of the search directories Paths.
+   --  ------------------------------
+   function Is_Safe_Real_Path (Paths : in String;
+                               Path  : in String) return Boolean is
+      Pos  : Positive := Paths'First;
+      Last : constant Natural := Paths'Last;
+   begin
+      --  Canonicalize the path first (symbolic links are resolved by Realpath).
+      --  The computation is in the statement part so that a failure is caught
+      --  by the exception handler below.
+      declare
+         Real_Path : constant String := Util.Files.Realpath (Path);
+      begin
+         while Pos <= Last loop
+            declare
+               Sep      : constant Natural := Util.Strings.Index (Paths, ';', Pos);
+               Last_Pos : constant Natural := (if Sep = 0 then Last else Sep - 1);
+               Dir      : constant String := Paths (Pos .. Last_Pos);
+            begin
+               if Dir'Length > 0 then
+                  declare
+                     Real_Dir : constant String := Util.Files.Realpath (Dir);
+                  begin
+                     if Real_Path = Real_Dir
+                       or else
+                         (Real_Path'Length > Real_Dir'Length
+                          and then Real_Path (Real_Path'First
+                                             .. Real_Path'First + Real_Dir'Length - 1) = Real_Dir
+                          and then (Real_Dir (Real_Dir'Last) = '/'
+                                    or else Real_Path (Real_Path'First + Real_Dir'Length) = '/'))
+                     then
+                        return True;
+                     end if;
+                  end;
+               end if;
+               Pos := Last_Pos + 2;
+            end;
+         end loop;
+         return False;
+      end;
+   exception
+      when Ada.Directories.Name_Error | Ada.Directories.Use_Error =>
+         return False;
+   end Is_Safe_Real_Path;
 
    --  ------------------------------
    --  Compose the directory `Root` with the path `Name` but only when the

@@ -170,6 +170,14 @@ package Util.Files is
    --  resolved.
    function Is_Safe_Path (Root : in String; Name : in String) return Boolean;
 
+   --  Verify that the existing file `Path`, once canonicalized with
+   --  `Realpath` (symbolic links resolved), is still contained
+   --  in one of the search directories `Paths`.  This complements the lexical
+   --  check performed by `Find_Safe_File_Path` by resolving
+   --  symbolic links that could point outside of the search directories.
+   function Is_Safe_Real_Path (Paths : in String;
+                               Path  : in String) return Boolean;
+
    --  Compose the directory `Root` with the path `Name` (like `Compose`) but
    --  only when the resulting path is contained in `Root`.  Returns the empty
    --  string when `Name` would escape `Root`.
