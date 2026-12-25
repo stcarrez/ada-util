@@ -37,7 +37,7 @@ framework as it provides better reports.
 
 ## Version 2.10.0 - Under development
   - Add the Util.Http.Clients.SC HTTP client backend on top of the Simple Components
-    library with the new utilada_sc crate (GET, HEAD, POST, PUT, DELETE, OPTIONS),
+    library with the new utilada_simple_components crate (GET, HEAD, POST, PUT, DELETE, OPTIONS),
     with HTTPS support through OpenSSL (default verify paths)
   - Feature #74: expose a non blocking termination check (or a Wait with timeout)
   - Feature #73: Set_Terminal_Size, to give the allocated pseudo terminal a window size
@@ -93,7 +93,7 @@ Depending on your project, you may need one or some of the following other compo
 ```
 alr with utilada_aws
 alr with utilada_curl
-alr with utilada_sc
+alr with utilada_simple_components
 alr with utilada_lzma
 alr with utilada_unit
 alr with utilada_xml
@@ -132,7 +132,7 @@ the library.
 ```
 make setup BUILD=debug PREFIX=/build/install \
   UTIL_OS=linux64 \
-  HAVE_XML_ADA=yes HAVE_AWS=yes HAVE_SC=no \
+  HAVE_XML_ADA=yes HAVE_AWS=yes HAVE_SIMPLE_COMPONENTS=no \
   HAVE_CURL=no HAVE_LZMA=no HAVE_ALIRE=no
 ```
 

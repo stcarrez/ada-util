@@ -1,6 +1,6 @@
 description = "Tests for Ada Utility Library "
 name = "utilada_tests"
-version = "2.9.0"
+version = "2.10.0"
 authors = ["Stephane.Carrez@gmail.com"]
 licenses = "Apache-2.0"
 maintainers = ["Stephane.Carrez@gmail.com"]
@@ -10,13 +10,13 @@ tags = ["xml", "serialization"]
 website = "https://gitlab.com/stcarrez/ada-util"
 
 [[depends-on]]
-utilada = "^2.9.0"
-utilada_unit = "^2.9.0"
-@HAVE_XML@utilada_xml = "^2.9.0"
-@HAVE_CURL@utilada_curl = "^2.9.0"
-@HAVE_AWS@utilada_aws = "^2.9.0"
-@HAVE_SC@utilada_sc = "^2.9.0"
-@HAVE_LZMA@utilada_lzma = "^2.9.0"
+utilada = "^2.10.0"
+utilada_unit = "^2.10.0"
+@HAVE_XML@utilada_xml = "^2.10.0"
+@HAVE_CURL@utilada_curl = "^2.10.0"
+@HAVE_AWS@utilada_aws = "^2.10.0"
+@HAVE_SIMPLE_COMPONENTS@utilada_simple_components = "^2.10.0"
+@HAVE_LZMA@utilada_lzma = "^2.10.0"
 
 [configuration]
 disabled = true
@@ -27,7 +27,7 @@ utilada_unit = { path = '../unit' }
 @HAVE_XML@utilada_xml = { path = '../xml' }
 @HAVE_CURL@utilada_curl = { path = '../curl' }
 @HAVE_AWS@utilada_aws = { path = '../aws' }
-@HAVE_SC@utilada_sc = { path = '../sc' }
+@HAVE_SIMPLE_COMPONENTS@utilada_simple_components = { path = '../simple_components' }
 @HAVE_LZMA@utilada_lzma = { path = '../lzma' }
 
 

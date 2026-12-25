@@ -1,9 +1,9 @@
 with "utilada_config";
 with "utilada_conf";
 with "utilada_sys";
-with "utilada_sc";
+with "utilada_simple_components";
 
-project Samples_SC is
+project Samples_Simple_Components is
 
    for Create_Missing_Dirs use "True";
 
@@ -12,7 +12,7 @@ project Samples_SC is
 
    for Source_Dirs use ("src");
 
-   for Object_Dir use "../" & UtilAda_Config'Object_Dir & "/obj/samples_sc";
+   for Object_Dir use "../" & UtilAda_Config'Object_Dir & "/obj/samples_simple_components";
    for Exec_Dir use "../bin";
 
    package Binder renames UtilAda_Config.Binder;
@@ -20,4 +20,4 @@ project Samples_SC is
    package Compiler renames UtilAda_Config.Compiler;
    package Linker renames UtilAda_Config.Linker;
 
-end Samples_SC;
+end Samples_Simple_Components;

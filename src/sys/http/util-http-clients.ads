@@ -20,7 +20,7 @@ with Util.Http.Cookies;
 --  | --------------------- | -------------------------------------------- |
 --  | alr with utilada_curl | Provides the http support with CURL library  |
 --  | alr with utilada_aws  | Provides the http support with Ada Web Server client |
---  | alr with utilada_sc  | Provides the http support with Simple Components client |
+--  | alr with utilada_simple_components  | Provides the http support with Simple Components client |
 --
 --  === GET request ===
 --  To retrieve a content using the HTTP GET operation, a client instance must be created.

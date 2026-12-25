@@ -54,6 +54,7 @@ with Util.Texts.Builders_Tests;
 with Util.Beans.Objects.Discretes;
 with Util.Beans.Objects.Record_Tests;
 with Util.Beans.Objects.Datasets.Tests;
+with Util.Beans.Objects.Paths.Tests;
 with Util.Beans.Objects.Tests;
 with Util.Beans.Ranges.Tests;
 with Util.Serialize.IO.JSON.Tests;
@@ -73,7 +74,7 @@ with Util.Http.Clients.Curl.Tests;
 #if HAVE_AWS = "yes"
 with Util.Http.Clients.AWS.Tests;
 # end if;
-#if HAVE_SC = "yes"
+#if HAVE_SIMPLE_COMPONENTS = "yes"
 with Util.Http.Clients.SC.Tests;
 # end if;
 #if not (OS_VERSION = "os-none")
@@ -135,6 +136,7 @@ package body Util.Testsuite is
       Util.Beans.Objects.Discretes.Add_Tests (Result);
       Util.Beans.Objects.Record_Tests.Add_Tests (Result);
       Util.Beans.Objects.Datasets.Tests.Add_Tests (Result);
+      Util.Beans.Objects.Paths.Tests.Add_Tests (Result);
       Util.Beans.Objects.Tests.Add_Tests (Result);
       Util.Beans.Ranges.Tests.Add_Tests (Result);
       Util.Serialize.IO.JSON.Tests.Add_Tests (Result);
@@ -155,7 +157,7 @@ package body Util.Testsuite is
 #if HAVE_AWS = "yes"
       Util.Http.Clients.AWS.Tests.Add_Tests (Result);
 #end if;
-#if HAVE_SC = "yes"
+#if HAVE_SIMPLE_COMPONENTS = "yes"
       Util.Http.Clients.SC.Tests.Add_Tests (Result);
 #end if;
 #if not(OS_VERSION = "os-none")
