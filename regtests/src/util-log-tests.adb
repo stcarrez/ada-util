@@ -1,6 +1,6 @@
 -----------------------------------------------------------------------
 --  log.tests -- Unit tests for loggers
---  Copyright (C) 2009 - 2024 Stephane Carrez
+--  Copyright (C) 2009 - 2026 Stephane Carrez
 --  Written by Stephane Carrez (Stephane.Carrez@gmail.com)
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
@@ -19,11 +19,14 @@ with Util.Strings.Builders;
 with Util.Properties;
 with Util.Measures;
 with Util.Log.Formatters.Factories;
+with Util.Log.Filters;
 package body Util.Log.Tests is
 
    Log : constant Loggers.Logger := Loggers.Create ("util.log.test");
 
    use Util.Log.Formatters;
+
+   function Mask (Value : in String) return String;
 
    type Test_Formatter is new Util.Log.Formatters.Formatter with null record;
 
@@ -514,6 +517,8 @@ package body Util.Log.Tests is
                        Test_Console_Appender'Access);
       Caller.Add_Test (Suite, "Test Util.Log.Get_Level",
                        Test_Level_Custom'Access);
+      Caller.Add_Test (Suite, "Test Util.Log.Filters mask transform",
+                       Test_Filters'Access);
       Caller.Add_Test (Suite, "Test Util.Log.Loggers.Log (Perf)",
                        Test_Log_Perf'Access);
       Caller.Add_Test (Suite, "Test Util.Log.Appenders.Rolling_Appender",
@@ -521,5 +526,77 @@ package body Util.Log.Tests is
       Caller.Add_Test (Suite, "Test Util.Log.Formatters.Factories",
                        Test_Custom_Formatter'Access);
    end Add_Tests;
+
+   --  ------------------------------
+   --  Transform the string into a sequence of 'X' of the same length,
+   --  masking the original content.
+   --  ------------------------------
+   function Mask (Value : in String) return String is
+      Result : String (1 .. Value'Length);
+   begin
+      for I in Result'Range loop
+         Result (I) := 'X';
+      end loop;
+      return Result;
+   end Mask;
+
+   package Mask_Filters is new Util.Log.Filters (Transform => Mask);
+
+   --  ------------------------------
+   --  Test the Apply_Debug/Apply_Info/Apply_Warn/Apply_Error functions with
+   --  a logger configured at various levels.
+   --  ------------------------------
+   procedure Test_Filters (T : in out Test) is
+      use Ada.Strings.Unbounded;
+      L : Loggers.Logger := Loggers.Create ("util.log.filters.test");
+   begin
+      --  DEBUG_LEVEL enables all the levels.
+      L.Set_Level (DEBUG_LEVEL);
+      Util.Tests.Assert_Equals (T, "XXXXX", Mask_Filters.Apply_Debug (L, "hello"),
+                     "Apply_Debug must mask the item");
+      Util.Tests.Assert_Equals (T, "XXXXX", Mask_Filters.Apply_Info (L, "hello"),
+                     "Apply_Info must mask the item");
+      Util.Tests.Assert_Equals (T, "XXXXX", Mask_Filters.Apply_Warn (L, "hello"),
+                     "Apply_Warn must mask the item");
+      Util.Tests.Assert_Equals (T, "XXXXX", Mask_Filters.Apply_Error (L, "hello"),
+                     "Apply_Error must mask the item");
+      Util.Tests.Assert_Equals (T, "XXX",
+                     Mask_Filters.Apply_Info (L, To_Unbounded_String ("abc")),
+                     "Apply_Info must mask the unbounded item");
+      Util.Tests.Assert_Equals (T, "", Mask_Filters.Apply_Debug (L, ""),
+                     "Apply_Debug must mask the empty item");
+
+      --  INFO_LEVEL disables the debug level.
+      L.Set_Level (INFO_LEVEL);
+      Util.Tests.Assert_Equals (T, "", Mask_Filters.Apply_Debug (L, "hello"),
+                     "Apply_Debug must be empty when debug is disabled");
+      Util.Tests.Assert_Equals (T, "XXXXX", Mask_Filters.Apply_Info (L, "hello"),
+                     "Apply_Info must mask the item");
+      Util.Tests.Assert_Equals (T, "XXXXX", Mask_Filters.Apply_Warn (L, "hello"),
+                     "Apply_Warn must mask the item");
+      Util.Tests.Assert_Equals (T, "XXXXX", Mask_Filters.Apply_Error (L, "hello"),
+                     "Apply_Error must mask the item");
+
+      --  ERROR_LEVEL enables only the error level.
+      L.Set_Level (ERROR_LEVEL);
+      Util.Tests.Assert_Equals (T, "", Mask_Filters.Apply_Debug (L, "hello"),
+                     "Apply_Debug must be empty when debug is disabled");
+      Util.Tests.Assert_Equals (T, "", Mask_Filters.Apply_Info (L, "hello"),
+                     "Apply_Info must be empty when info is disabled");
+      Util.Tests.Assert_Equals (T, "", Mask_Filters.Apply_Warn (L, "hello"),
+                     "Apply_Warn must be empty when warn is disabled");
+      Util.Tests.Assert_Equals (T, "XXXXX", Mask_Filters.Apply_Error (L, "hello"),
+                     "Apply_Error must mask the item");
+      Util.Tests.Assert_Equals (T, "XX",
+                     Mask_Filters.Apply_Error (L, To_Unbounded_String ("ab")),
+                     "Apply_Error must mask the unbounded item");
+
+      --  FATAL_LEVEL disables all the levels.
+      L.Set_Level (FATAL_LEVEL);
+      Util.Tests.Assert_Equals (T, "", Mask_Filters.Apply_Error (L, "hello"),
+                     "Apply_Error must be empty when error is disabled");
+      Util.Tests.Assert_Equals (T, "", Mask_Filters.Apply_Warn (L, To_Unbounded_String ("hi")),
+                     "Apply_Warn must be empty when warn is disabled");
+   end Test_Filters;
 
 end Util.Log.Tests;

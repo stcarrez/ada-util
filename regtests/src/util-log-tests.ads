@@ -34,4 +34,7 @@ package Util.Log.Tests is
    --  Test using a custom formatter.
    procedure Test_Custom_Formatter (T : in out Test);
 
+   --  Test the Util.Log.Filters generic package with a masking transform.
+   procedure Test_Filters (T : in out Test);
+
 end Util.Log.Tests;
