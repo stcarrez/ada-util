@@ -273,7 +273,7 @@ package body Util.Serialize.IO.XML is
                         Public_Id : Unicode.CES.Byte_Sequence := "";
                         System_Id : Unicode.CES.Byte_Sequence := "") is
    begin
-      null;
+      raise Parse_Error with "DOCTYPE declarations are disabled";
    end Start_DTD;
 
    --  ------------------------------
