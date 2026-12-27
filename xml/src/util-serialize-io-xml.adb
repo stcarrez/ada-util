@@ -1,6 +1,6 @@
 -----------------------------------------------------------------------
 --  util-serialize-io-xml -- XML Serialization Driver
---  Copyright (C) 2011, 2012, 2013, 2016, 2017, 2020, 2021, 2022, 2023 Stephane Carrez
+--  Copyright (C) 2011, 2012, 2013, 2016, 2017, 2020, 2021, 2022, 2023, 2026 Stephane Carrez
 --  Written by Stephane Carrez (Stephane.Carrez@gmail.com)
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
@@ -20,7 +20,6 @@ package body Util.Serialize.IO.XML is
    use Sax.Exceptions;
    use Sax.Locators;
    use Sax.Attributes;
-   use Unicode;
    use Unicode.CES;
    use Ada.Strings.Unbounded;
 
