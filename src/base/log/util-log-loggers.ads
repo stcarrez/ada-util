@@ -42,8 +42,12 @@ package Util.Log.Loggers is
    function Get_Level_Name (Log : in Logger) return String;
 
    --  Check if debug log or info log are enabled for this logger.
-   function Is_Debug_Enabled (Log : in Logger) return Boolean;
-   function Is_Info_Enabled (Log : in Logger) return Boolean;
+   function Is_Debug_Enabled (Log : in Logger'Class) return Boolean with Inline_Always;
+   function Is_Info_Enabled (Log : in Logger'Class) return Boolean with Inline_Always;
+   function Is_Warn_Enabled (Log : in Logger'Class) return Boolean with Inline_Always;
+   function Is_Error_Enabled (Log : in Logger'Class) return Boolean with Inline_Always;
+   function Is_Enabled (Log   : in Logger'Class;
+                        Level : in Level_Type) return Boolean with Inline_Always;
 
    procedure Print (Log     : in Logger;
                     Level   : in Level_Type;

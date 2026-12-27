@@ -513,17 +513,36 @@ package body Util.Log.Loggers is
    --  ------------------------------
    --  Check if debug log or info log are enabled for this logger.
    --  ------------------------------
-   function Is_Debug_Enabled (Log : in Logger) return Boolean is
+   function Is_Enabled (Log   : in Logger'Class;
+                        Level : in Level_Type) return Boolean is
+      Instance : constant Logger_Info_Access := Log.Instance;
+   begin
+      return Instance /= null and then Instance.Level >= Level;
+   end Is_Enabled;
+
+   function Is_Debug_Enabled (Log : in Logger'Class) return Boolean is
       Instance : constant Logger_Info_Access := Log.Instance;
    begin
       return Instance /= null and then Instance.Level >= DEBUG_LEVEL;
    end Is_Debug_Enabled;
 
-   function Is_Info_Enabled (Log : in Logger) return Boolean is
+   function Is_Info_Enabled (Log : in Logger'Class) return Boolean is
       Instance : constant Logger_Info_Access := Log.Instance;
    begin
       return Instance /= null and then Instance.Level >= INFO_LEVEL;
    end Is_Info_Enabled;
+
+   function Is_Warn_Enabled (Log : in Logger'Class) return Boolean is
+      Instance : constant Logger_Info_Access := Log.Instance;
+   begin
+      return Instance /= null and then Instance.Level >= WARN_LEVEL;
+   end Is_Warn_Enabled;
+
+   function Is_Error_Enabled (Log : in Logger'Class) return Boolean is
+      Instance : constant Logger_Info_Access := Log.Instance;
+   begin
+      return Instance /= null and then Instance.Level >= ERROR_LEVEL;
+   end Is_Error_Enabled;
 
    procedure Print (Log     : in Logger;
                     Level   : in Level_Type;

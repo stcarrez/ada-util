@@ -150,6 +150,7 @@
 --  @include util-log-appenders-rolling_files-lzma.ads
 --  @include util-log-appenders-factories.ads
 --  @include util-log-formatters-factories.ads
+--  @include util-log-filters.ads
 package Util.Log is
 
    subtype Level_Type is Natural;
