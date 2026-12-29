@@ -971,9 +971,10 @@ package body Util.Encoders.Tests is
                             Key    : in String;
                             Value  : in String;
                             Expect : in String) is
-      H : constant String := Util.Encoders.HMAC.SHA256.Sign (Key, Value);
-      B : constant Util.Encoders.SHA256.Hash_Array := Util.Encoders.HMAC.SHA256.Sign (Key, Value);
-      C : constant Encoders.SHA256.Base64_Digest := Encoders.HMAC.SHA256.Sign_Base64 (Key, Value);
+      K : constant Secret_Key := Create (Key);
+      H : constant String := Util.Encoders.HMAC.SHA256.Sign (K, Value);
+      B : constant Util.Encoders.SHA256.Hash_Array := Util.Encoders.HMAC.SHA256.Sign (K, Value);
+      C : constant Encoders.SHA256.Base64_Digest := Encoders.HMAC.SHA256.Sign_Base64 (K, Value);
       B16 : constant Encoder := Create ("hex");
       B64 : constant Decoder := Create ("base64");
       B2 : constant Ada.Streams.Stream_Element_Array := B;
@@ -993,9 +994,10 @@ package body Util.Encoders.Tests is
                             Key    : in String;
                             Value  : in String;
                             Expect : in String) is
-      H : constant String := Util.Encoders.HMAC.SHA512.Sign (Key, Value);
-      B : constant Util.Encoders.SHA512.Hash_Array := Util.Encoders.HMAC.SHA512.Sign (Key, Value);
-      C : constant Encoders.SHA512.Base64_Digest := Encoders.HMAC.SHA512.Sign_Base64 (Key, Value);
+      K : constant Secret_Key := Create (Key);
+      H : constant String := Util.Encoders.HMAC.SHA512.Sign (K, Value);
+      B : constant Util.Encoders.SHA512.Hash_Array := Util.Encoders.HMAC.SHA512.Sign (K, Value);
+      C : constant Encoders.SHA512.Base64_Digest := Encoders.HMAC.SHA512.Sign_Base64 (K, Value);
       B16 : constant Encoder := Create ("hex");
       B64 : constant Decoder := Create ("base64");
       B2 : constant Ada.Streams.Stream_Element_Array := B;
@@ -1176,7 +1178,8 @@ package body Util.Encoders.Tests is
 
    procedure Test_HMAC_SHA256_RFC4231_T5 (T : in out Test) is
       Key  : constant String (1 .. 20) := [others => Character'Val (16#0c#)];
-      H    : constant String := Util.Encoders.HMAC.SHA256.Sign (Key, "Test With Truncation");
+      K    : constant Secret_Key := Create (Key);
+      H    : constant String := Util.Encoders.HMAC.SHA256.Sign (K, "Test With Truncation");
    begin
       Assert_Equals (T, "a3b6167473100ee06e0c796c2955552b",
                      Util.Strings.Transforms.To_Lower_Case (H (1 .. 32)),
@@ -1239,7 +1242,8 @@ package body Util.Encoders.Tests is
 
    procedure Test_HMAC_SHA512_RFC4231_T5 (T : in out Test) is
       Key  : constant String (1 .. 20) := [others => Character'Val (16#0c#)];
-      H    : constant String := Util.Encoders.HMAC.SHA512.Sign (Key, "Test With Truncation");
+      K    : constant Secret_Key := Create (Key);
+      H    : constant String := Util.Encoders.HMAC.SHA512.Sign (K, "Test With Truncation");
    begin
       Assert_Equals (T, "415fad6271580a531d4179bc891d87a6",
                      Util.Strings.Transforms.To_Lower_Case (H (1 .. 32)),
