@@ -185,35 +185,40 @@ private
    function Curl_Easy_Strerror (Code : in CURL_Code) return Chars_Ptr;
    pragma Import (C, Curl_Easy_Strerror, "curl_easy_strerror");
 
+   --  curl_easy_setopt and curl_easy_getinfo are C variadic functions with
+   --  two fixed parameters.  Using C_Variadic_2 is required on ABIs such as
+   --  aarch64-darwin where anonymous variadic arguments are passed on the
+   --  stack instead of in registers.
+
    --  Set options for a curl easy handle.
    function Curl_Easy_Setopt_String (Handle : in CURL;
                                      Option : in Curl_Option;
                                      Value  : in Chars_Ptr) return CURL_Code;
-   pragma Import (C, Curl_Easy_Setopt_String, "curl_easy_setopt");
+   pragma Import (C_Variadic_2, Curl_Easy_Setopt_String, "curl_easy_setopt");
 
    --  Set options for a curl easy handle.
    function Curl_Easy_Setopt_Slist (Handle : in CURL;
                                      Option : in Curl_Option;
                                      Value  : in CURL_Slist_Access) return CURL_Code;
-   pragma Import (C, Curl_Easy_Setopt_Slist, "curl_easy_setopt");
+   pragma Import (C_Variadic_2, Curl_Easy_Setopt_Slist, "curl_easy_setopt");
 
    --  Set options for a curl easy handle.
    function Curl_Easy_Setopt_Long (Handle : in CURL;
                                      Option : in Curl_Option;
                                      Value  : in Interfaces.C.long) return CURL_Code;
-   pragma Import (C, Curl_Easy_Setopt_Long, "curl_easy_setopt");
+   pragma Import (C_Variadic_2, Curl_Easy_Setopt_Long, "curl_easy_setopt");
 
    --  Get information from a CURL handle for an option returning a String.
    function Curl_Easy_Getinfo_String (Handle : in CURL;
                                       Option : in CURL_Info;
                                       Value  : access Chars_Ptr) return CURL_Code;
-   pragma Import (C, Curl_Easy_Getinfo_String, "curl_easy_getinfo");
+   pragma Import (C_Variadic_2, Curl_Easy_Getinfo_String, "curl_easy_getinfo");
 
    --  Get information from a CURL handle for an option returning a Long.
    function Curl_Easy_Getinfo_Long (Handle : in CURL;
                                     Option : in CURL_Info;
                                     Value  : access C.long) return CURL_Code;
-   pragma Import (C, Curl_Easy_Getinfo_Long, "curl_easy_getinfo");
+   pragma Import (C_Variadic_2, Curl_Easy_Getinfo_Long, "curl_easy_getinfo");
 
    type Write_Callback_Access is access
      function (Data  : in System.Address;
@@ -227,14 +232,14 @@ private
       Option : in Curl_Option;
       Func   : in Write_Callback_Access)
       return CURL_Code;
-   pragma Import (C, Curl_Easy_Setopt_Write_Callback, "curl_easy_setopt");
+   pragma Import (C_Variadic_2, Curl_Easy_Setopt_Write_Callback, "curl_easy_setopt");
 
    --  Set options for a curl easy handle.
    function Curl_Easy_Setopt_Data (Handle : in CURL;
                                    Option : in Curl_Option;
                                    Value  : in Curl_Http_Response_Access) return CURL_Code;
    pragma Warnings (Off, Curl_Easy_Setopt_Data);
-   pragma Import (C, Curl_Easy_Setopt_Data, "curl_easy_setopt");
+   pragma Import (C_Variadic_2, Curl_Easy_Setopt_Data, "curl_easy_setopt");
 
    function Read_Response (Data     : in System.Address;
                            Size     : in Size_T;
