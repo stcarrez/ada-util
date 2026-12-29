@@ -125,6 +125,9 @@ package Util.Encoders with Preelaborate is
                      Key      : out Secret_Key)
      with Pre => Password'Length > 0, Post => Key.Length = Password'Length;
 
+   --  Returns True if the key is filled with zeros.
+   function Is_Zero (Key : in Secret_Key) return Boolean;
+
    --  ------------------------------
    --  Encoder context object
    --  ------------------------------

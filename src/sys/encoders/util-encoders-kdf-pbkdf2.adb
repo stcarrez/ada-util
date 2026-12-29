@@ -1,6 +1,6 @@
 -----------------------------------------------------------------------
 --  util-encoders-kdf-pbkdf2 -- Password-Based Key Derivation Function 2, RFC 8018.
---  Copyright (C) 2019, 2022 Stephane Carrez
+--  Copyright (C) 2019, 2022, 2026 Stephane Carrez
 --  Written by Stephane Carrez (Stephane.Carrez@gmail.com)
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
@@ -30,7 +30,7 @@ begin
       if Len > Length then
          Len := Length;
       end if;
-      Hash (Key  => Password.Secret,
+      Hash (Key  => Password,
             Data => U.Secret (1 .. Pos + 3),
             Into => U.Secret (1 .. Length));
 
@@ -41,7 +41,7 @@ begin
          --  Cancel the warning: writable actual for "Data" overlaps with actual for "Into".
          pragma Warnings (Off);
 
-         Hash (Key  => Password.Secret,
+         Hash (Key  => Password,
                Data => U.Secret (1 .. Length),
                Into => U.Secret (1 .. Length));
 

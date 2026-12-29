@@ -24,6 +24,17 @@ package body Util.Encoders.HMAC.SHA256 is
       return Result;
    end Sign;
 
+   function Sign (Key  : in Secret_Key;
+                  Data : in String) return Util.Encoders.SHA256.Hash_Array is
+      Ctx    : Context;
+      Result : Util.Encoders.SHA256.Hash_Array;
+   begin
+      Set_Key (Ctx, Key);
+      Update (Ctx, Data);
+      Finish (Ctx, Result);
+      return Result;
+   end Sign;
+
    --  ------------------------------
    --  Sign the data array with the key and return the HMAC-SHA256 code in the result.
    --  ------------------------------
@@ -58,11 +69,34 @@ package body Util.Encoders.HMAC.SHA256 is
       return Result;
    end Sign;
 
+   function Sign (Key  : in Secret_Key;
+                  Data : in String) return Util.Encoders.SHA256.Digest is
+      Ctx    : Context;
+      Result : Util.Encoders.SHA256.Digest;
+   begin
+      Set_Key (Ctx, Key);
+      Update (Ctx, Data);
+      Finish (Ctx, Result);
+      return Result;
+   end Sign;
+
    --  ------------------------------
    --  Sign the data string with the key and return the HMAC-SHA256 code as base64 string.
    --  When <b>URL</b> is True, use the base64 URL alphabet to encode in base64.
    --  ------------------------------
    function Sign_Base64 (Key  : in String;
+                         Data : in String;
+                         URL  : in Boolean := False) return Util.Encoders.SHA256.Base64_Digest is
+      Ctx    : Context;
+      Result : Util.Encoders.SHA256.Base64_Digest;
+   begin
+      Set_Key (Ctx, Key);
+      Update (Ctx, Data);
+      Finish_Base64 (Ctx, Result, URL);
+      return Result;
+   end Sign_Base64;
+
+   function Sign_Base64 (Key  : in Secret_Key;
                          Data : in String;
                          URL  : in Boolean := False) return Util.Encoders.SHA256.Base64_Digest is
       Ctx    : Context;

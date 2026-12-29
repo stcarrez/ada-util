@@ -40,8 +40,8 @@ generic
    --  The length in bytes of the HMAC output (HashLen in RFC 5869).
    Length : Ada.Streams.Stream_Element_Offset;
    with procedure HMAC (Key  : in Ada.Streams.Stream_Element_Array;
-                         Data : in Ada.Streams.Stream_Element_Array;
-                         Into : out Ada.Streams.Stream_Element_Array);
+                        Data : in Ada.Streams.Stream_Element_Array;
+                        Into : out Ada.Streams.Stream_Element_Array);
 package Util.Encoders.KDF.HKDF is
 
    --  HKDF-Extract (RFC 5869 section 2.2): `PRK = HMAC-Hash (salt, IKM)`.

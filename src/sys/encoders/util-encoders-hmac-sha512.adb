@@ -13,7 +13,7 @@ package body Util.Encoders.HMAC.SHA512 is
    --  ------------------------------
    --  Sign the data string with the key and return the HMAC-SHA512 code in binary.
    --  ------------------------------
-   function Sign (Key  : in String;
+   function Sign (Key  : in Secret_Key;
                   Data : in String) return Util.Encoders.SHA512.Hash_Array is
       Ctx    : Context;
       Result : Util.Encoders.SHA512.Hash_Array;
@@ -40,14 +40,17 @@ package body Util.Encoders.HMAC.SHA512 is
    procedure Sign (Key    : in Secret_Key;
                    Data   : in Ada.Streams.Stream_Element_Array;
                    Result : out Util.Encoders.SHA512.Hash_Array) is
+      Ctx    : Context;
    begin
-      Sign (Key.Secret, Data, Result);
+      Set_Key (Ctx, Key);
+      Update (Ctx, Data);
+      Finish (Ctx, Result);
    end Sign;
 
    --  ------------------------------
    --  Sign the data string with the key and return the HMAC-SHA512 code as hexadecimal string.
    --  ------------------------------
-   function Sign (Key  : in String;
+   function Sign (Key  : in Secret_Key;
                   Data : in String) return Util.Encoders.SHA512.Digest is
       Ctx    : Context;
       Result : Util.Encoders.SHA512.Digest;
@@ -62,7 +65,7 @@ package body Util.Encoders.HMAC.SHA512 is
    --  Sign the data string with the key and return the HMAC-SHA512 code as base64 string.
    --  When <b>URL</b> is True, use the base64 URL alphabet to encode in base64.
    --  ------------------------------
-   function Sign_Base64 (Key  : in String;
+   function Sign_Base64 (Key  : in Secret_Key;
                          Data : in String;
                          URL  : in Boolean := False) return Util.Encoders.SHA512.Base64_Digest is
       Ctx    : Context;

@@ -74,6 +74,11 @@ package body Util.Encoders is
       Key.Secret := Password;
    end Create;
 
+   function Is_Zero (Key : in Secret_Key) return Boolean is
+   begin
+      return (for all K of Key.Secret => K = 0);
+   end Is_Zero;
+
    overriding
    procedure Finalize (Object : in out Secret_Key) is
    begin

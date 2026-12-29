@@ -26,6 +26,17 @@ package body Util.Encoders.HMAC.SHA1 is
       return Result;
    end Sign;
 
+   function Sign (Key  : in Secret_Key;
+                  Data : in String) return Util.Encoders.SHA1.Hash_Array is
+      Ctx    : Context;
+      Result : Util.Encoders.SHA1.Hash_Array;
+   begin
+      Set_Key (Ctx, Key);
+      Update (Ctx, Data);
+      Finish (Ctx, Result);
+      return Result;
+   end Sign;
+
    --  ------------------------------
    --  Sign the data string with the key and return the HMAC-SHA1 code as hexadecimal string.
    --  ------------------------------
@@ -40,10 +51,31 @@ package body Util.Encoders.HMAC.SHA1 is
       return Result;
    end Sign;
 
+   function Sign (Key  : in Secret_Key;
+                  Data : in String) return Util.Encoders.SHA1.Digest is
+      Ctx    : Context;
+      Result : Util.Encoders.SHA1.Digest;
+   begin
+      Set_Key (Ctx, Key);
+      Update (Ctx, Data);
+      Finish (Ctx, Result);
+      return Result;
+   end Sign;
+
    --  ------------------------------
    --  Sign the data array with the key and return the HMAC-SHA256 code in the result.
    --  ------------------------------
    procedure Sign (Key    : in Ada.Streams.Stream_Element_Array;
+                   Data   : in Ada.Streams.Stream_Element_Array;
+                   Result : out Util.Encoders.SHA1.Hash_Array) is
+      Ctx    : Context;
+   begin
+      Set_Key (Ctx, Key);
+      Update (Ctx, Data);
+      Finish (Ctx, Result);
+   end Sign;
+
+   procedure Sign (Key    : in Secret_Key;
                    Data   : in Ada.Streams.Stream_Element_Array;
                    Result : out Util.Encoders.SHA1.Hash_Array) is
       Ctx    : Context;
@@ -69,6 +101,18 @@ package body Util.Encoders.HMAC.SHA1 is
       return Result;
    end Sign_Base64;
 
+   function Sign_Base64 (Key  : in Secret_Key;
+                         Data : in String;
+                         URL  : in Boolean := False) return Util.Encoders.SHA1.Base64_Digest is
+      Ctx    : Context;
+      Result : Util.Encoders.SHA1.Base64_Digest;
+   begin
+      Set_Key (Ctx, Key);
+      Update (Ctx, Data);
+      Finish_Base64 (Ctx, Result, URL);
+      return Result;
+   end Sign_Base64;
+
    --  ------------------------------
    --  Set the hmac private key.  The key must be set before calling any <b>Update</b>
    --  procedure.
@@ -81,6 +125,12 @@ package body Util.Encoders.HMAC.SHA1 is
 
    begin
       Set_Key (E, Buf);
+   end Set_Key;
+
+   procedure Set_Key (E   : in out Context;
+                      Key : in Secret_Key) is
+   begin
+      Set_Key (E, Key.Secret);
    end Set_Key;
 
    IPAD : constant Ada.Streams.Stream_Element := 16#36#;

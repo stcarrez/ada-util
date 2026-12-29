@@ -17,12 +17,19 @@ package Util.Encoders.HMAC.SHA1 with Preelaborate is
    --  Sign the data string with the key and return the HMAC-SHA1 code in binary.
    function Sign (Key  : in String;
                   Data : in String) return Util.Encoders.SHA1.Hash_Array;
+   function Sign (Key  : in Secret_Key;
+                  Data : in String) return Util.Encoders.SHA1.Hash_Array;
 
    --  Sign the data string with the key and return the HMAC-SHA1 code as hexadecimal string.
    function Sign (Key  : in String;
                   Data : in String) return Util.Encoders.SHA1.Digest;
+   function Sign (Key  : in Secret_Key;
+                  Data : in String) return Util.Encoders.SHA1.Digest;
 
    --  Sign the data array with the key and return the HMAC-SHA256 code in the result.
+   procedure Sign (Key    : in Secret_Key;
+                   Data   : in Ada.Streams.Stream_Element_Array;
+                   Result : out Util.Encoders.SHA1.Hash_Array);
    procedure Sign (Key    : in Ada.Streams.Stream_Element_Array;
                    Data   : in Ada.Streams.Stream_Element_Array;
                    Result : out Util.Encoders.SHA1.Hash_Array);
@@ -30,6 +37,9 @@ package Util.Encoders.HMAC.SHA1 with Preelaborate is
    --  Sign the data string with the key and return the HMAC-SHA1 code as base64 string.
    --  When **URL** is True, use the base64 URL alphabet to encode in base64.
    function Sign_Base64 (Key  : in String;
+                         Data : in String;
+                         URL  : in Boolean := False) return Util.Encoders.SHA1.Base64_Digest;
+   function Sign_Base64 (Key  : in Secret_Key;
                          Data : in String;
                          URL  : in Boolean := False) return Util.Encoders.SHA1.Base64_Digest;
 
@@ -42,6 +52,8 @@ package Util.Encoders.HMAC.SHA1 with Preelaborate is
    --  procedure.
    procedure Set_Key (E   : in out Context;
                       Key : in String);
+   procedure Set_Key (E   : in out Context;
+                      Key : in Secret_Key);
 
    --  Set the hmac private key.  The key must be set before calling any **Update**
    --  procedure.
