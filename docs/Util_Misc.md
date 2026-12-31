@@ -2,6 +2,92 @@
 
 
 
+## AVL container
+The `Util.AVL` generic package implements a classical AVL tree with
+an expiration queue.  This is intentionally a minimal map with an
+expiration queue.  For a full container API (bulk operations,
+map-wide iteration callbacks, …) use `Ada.Containers`.  When elements
+are added in the AVL tree, they are also associated with an access date
+and appended to a doubly linked list.  The `Touch` procedure can later
+be used to update the access date and move the item at the rear of the
+expiration queue.  The `Expire` procedure walks the expiration queue
+and removes the elements that are older than a given expiration date.
+This combinaison allows to have an efficient management of expiration
+without having to scan the complete tree.  The `Clear` procedure removes
+all the elements and is also called by `Finalize`.
+
+The following example manages HTTP sessions in an AVL map keyed by the
+session identifier.  The `Session` record holds the session data
+(user name, login date, …) and the map is instantiated with
+`Unbounded_String` keys and `Session` elements (the `<` and `=`
+comparators come from `Ada.Strings.Unbounded`):
+
+```Ada
+package Session_Map is
+  new Util.AVL (Key_Type     => Ada.Strings.Unbounded.Unbounded_String,
+                Element_Type => Session);
+Sessions : Session_Map.Map;
+
+```
+
+A new session is created with `Insert`; the session is added at the rear
+of the expiration queue:
+
+```Ada
+Session_Map.Insert (Sessions, To_Unbounded_String (Session_Id), New_Session);
+```
+
+Each time the session is used, `Touch` updates its expiration date to
+now + the session timeout and moves it at the rear of the expiration
+queue:
+
+```Ada
+Session_Map.Touch (Sessions, Session_Map.Find (Sessions, Session_Id),
+                   Ada.Calendar.Clock + SESSION_TIMEOUT);
+```
+
+A periodic task calls `Expire` to remove the sessions that have not been
+used during the last `SESSION_TIMEOUT` seconds (their expiration date is
+older than now):
+
+```Ada
+Session_Map.Expire (Sessions, Ada.Calendar.Clock);
+```
+
+## References
+The `Util.Refs` package provides support to implement object reference counting.
+
+The data type to share through reference counting has to inherit from `Ref_Entity`
+and the generic package **References** has to be instantiated.
+
+```Ada
+type Data is new Util.Refs.Ref_Entity with record ... end record;
+type Data_Access is access all Data;
+package Data_Ref is new Utils.Refs.References (Data, Data_Access);
+
+```
+
+The reference is used as follows:
+
+```Ada
+ D  : Data_Ref.Ref := Data_Ref.Create;  --  Allocate and get a reference
+ D2 : Data_Ref.Ref := D;                --  Share reference
+ D.Value.XXXX  := 0;                    --  Set data member XXXX
+```
+
+When a reference is shared in a multi-threaded environment, the reference has to
+be protected by using the `References.Atomic_Ref` type.
+
+```Ada
+ R : Data_Ref.Atomic_Ref;
+```
+
+The reference is then obtained by the protected operation `Get`.
+
+```Ada
+ D : Data_Ref.Ref := R.Get;
+```
+
 ### Nullable types
 Sometimes it is necessary to represent a simple data type with an optional boolean information
 that indicates whether the value is valid or just null.  The concept of nullable type is often
