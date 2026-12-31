@@ -1,43 +1,39 @@
 -----------------------------------------------------------------------
 --  util-refs -- Reference Counting
---  Copyright (C) 2010, 2011, 2015, 2019 Stephane Carrez
+--  Copyright (C) 2010, 2011, 2015, 2019, 2026 Stephane Carrez
 --  Written by Stephane Carrez (Stephane.Carrez@gmail.com)
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
 with Ada.Finalization;
 with Util.Concurrent.Counters;
 
---  The **Util.Refs** package provides support to implement object reference counting.
+--  == References ==
+--  The `Util.Refs` package provides support to implement object reference counting.
 --
---  The data type to share through reference counting has to inherit from **Ref_Entity**
+--  The data type to share through reference counting has to inherit from `Ref_Entity`
 --  and the generic package **References** has to be instantiated.
---  <pre>
+--
 --    type Data is new Util.Refs.Ref_Entity with record ... end record;
 --    type Data_Access is access all Data;
 --
 --    package Data_Ref is new Utils.Refs.References (Data, Data_Access);
---  </pre>
 --
 --  The reference is used as follows:
 --
---  <pre>
 --     D  : Data_Ref.Ref := Data_Ref.Create;  --  Allocate and get a reference
 --     D2 : Data_Ref.Ref := D;                --  Share reference
 --     D.Value.XXXX  := 0;                    --  Set data member XXXX
---  </pre>
 --
 --  When a reference is shared in a multi-threaded environment, the reference has to
---  be protected by using the **References.Atomic_Ref** type.
+--  be protected by using the `References.Atomic_Ref` type.
 --
 --     R : Data_Ref.Atomic_Ref;
 --
---  The reference is then obtained by the protected operation **Get**.
+--  The reference is then obtained by the protected operation `Get`.
 --
 --     D : Data_Ref.Ref := R.Get;
 --
-package Util.Refs is
-
-   pragma Preelaborate;
+package Util.Refs with Preelaborate is
 
    --  Root of referenced objects.
    type Ref_Entity is abstract tagged limited private;
