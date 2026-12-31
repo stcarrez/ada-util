@@ -9,6 +9,7 @@ with Util.Properties.Tests;
 with Util.Properties.Bundles.Tests;
 with Util.Properties.JSON.Tests;
 with Util.Properties.Form.Tests;
+with Util.AVL_Tests;
 with Util.Log.Tests;
 with Util.Files.Tests;
 with Util.Files.Rolling.Tests;
@@ -97,6 +98,7 @@ package body Util.Testsuite is
       Util.Mail.Tests.Add_Tests (Result);
       Util.Dates.Tests.Add_Tests (Result);
       Util.Dates.Formats.Tests.Add_Tests (Result);
+      Util.AVL_Tests.Add_Tests (Result);
       Util.Log.Tests.Add_Tests (Result);
       Util.Files.Tests.Add_Tests (Result);
       Util.Files.Rolling.Tests.Add_Tests (Result);
