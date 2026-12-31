@@ -89,6 +89,8 @@ package body Util.AVL_Tests is
    --  Test the First/Last/Next/Previous iteration in key order.
    --  ------------------------------
    procedure Test_Iteration (T : in out Test) is
+      procedure Add (Key : in String);
+
       M : String_AVL.Map;
 
       procedure Add (Key : in String) is
@@ -167,6 +169,8 @@ package body Util.AVL_Tests is
    --  Test the Remove operation.
    --  ------------------------------
    procedure Test_Remove (T : in out Test) is
+      procedure Add (Key : in String);
+
       M : String_AVL.Map;
 
       procedure Add (Key : in String) is
@@ -223,6 +227,8 @@ package body Util.AVL_Tests is
    --  Test the Touch/Expire expiration queue.
    --  ------------------------------
    procedure Test_Expire (T : in out Test) is
+      procedure Add (Key : in String);
+
       use Ada.Calendar;
       Base : constant Time := Time_Of (2026, 6, 1, 0.0);
       M    : String_AVL.Map;
@@ -271,6 +277,8 @@ package body Util.AVL_Tests is
    --  Test the Clear operation.
    --  ------------------------------
    procedure Test_Clear (T : in out Test) is
+      procedure Add (Key : in String);
+
       use Ada.Calendar;
       Base : constant Time := Time_Of (2026, 6, 1, 0.0);
       M    : String_AVL.Map;
