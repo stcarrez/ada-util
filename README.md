@@ -69,6 +69,8 @@ framework as it provides better reports.
   - Add the Util.Beans.Objects.Paths package to navigate an object tree with a
     dot-separated path (Get_Value, Has_Value, Get_String, Get_Integer,
     Get_Boolean with a default value), with 0-based array indexes
+  - Add the Util.AVL generic package: an AVL tree map with cursor iteration
+    in key order and a Touch/Expire expiration queue
   - Add the Util.Log.Filters generic package to apply a transformation on a
     log parameter only when the corresponding log level is enabled
   - Add SameSite support to Util.Http.Cookies with the Same_Site_Type
