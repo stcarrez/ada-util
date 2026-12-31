@@ -21,6 +21,12 @@ procedure Sign_RSA is
    use type Ada.Streams.Stream_IO.Count;
    use Ada.Text_IO;
 
+   --  Write a binary file.
+   procedure Write_File (Path : in String; Data : in Stream_Element_Array);
+   --  Read a whole binary file.
+   function Read_File (Path : in String) return Stream_Element_Array;
+   function Read_Pem (Path : in String) return Stream_Element_Array;
+
    Base64 : constant Util.Encoders.Decoder := Util.Encoders.Create (Util.Encoders.BASE_64);
 
    Usage : constant String

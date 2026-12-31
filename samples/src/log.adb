@@ -1,12 +1,13 @@
 -----------------------------------------------------------------------
 --  log -- Log example
---  Copyright (C) 2010, 2022, 2024 Stephane Carrez
+--  Copyright (C) 2010, 2022, 2024, 2026 Stephane Carrez
 --  Written by Stephane Carrez (Stephane.Carrez@gmail.com)
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
 with Util.Log;
 with Util.Log.Loggers;
-with Syslog_Appenders;
+with Syslog_Appenders; --  Force an inclusion of the package in the binary
+pragma Unreferenced (Syslog_Appenders);
 procedure Log is
 
    use Util.Log;

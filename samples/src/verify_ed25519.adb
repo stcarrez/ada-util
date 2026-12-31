@@ -22,6 +22,8 @@ procedure Verify_Ed25519 is
    use Ada.Streams;
    use type Ada.Streams.Stream_IO.Count;
    use Ada.Text_IO;
+   function Read_Pem (Path : in String) return Stream_Element_Array;
+   function Read_File (Path : in String) return Stream_Element_Array;
 
    Base64 : constant Util.Encoders.Decoder := Util.Encoders.Create (Util.Encoders.BASE_64);
 
