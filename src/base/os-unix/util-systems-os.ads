@@ -156,13 +156,13 @@ package Util.Systems.Os with Preelaborate is
    function Sys_Open (Path  : in Ptr;
                       Flags : in Interfaces.C.int;
                       Mode  : in Util.Systems.Types.mode_t) return File_Type
-     with Import => True, Convention => C, Link_Name => SYMBOL_PREFIX & "open";
+     with Import => True, Convention => C_Variadic_2, Link_Name => SYMBOL_PREFIX & "open";
 
    --  Change the file settings
    function Sys_Fcntl (Fd    : in File_Type;
                        Cmd   : in Interfaces.C.int;
                        Flags : in Interfaces.C.int) return Integer
-     with Import => True, Convention => C, Link_Name => SYMBOL_PREFIX & "fcntl";
+     with Import => True, Convention => C_Variadic_2, Link_Name => SYMBOL_PREFIX & "fcntl";
 
    function Sys_Kill (Pid : in Integer;
                       Signal : in Integer) return Integer
@@ -232,13 +232,14 @@ package Util.Systems.Os with Preelaborate is
    procedure Sys_Cfmakeraw (Termio : access Types.Termios_Type)
      with Import => True, Convention => C, Link_Name => SYMBOL_PREFIX & "cfmakeraw";
 
-   --  Control a device.  The C ioctl is a variadic function: it is called
-   --  here with a fixed profile for the pointer argument forms, which is
-   --  valid on the Unix calling conventions.
+   --  Control a device.  The C ioctl, open and fcntl functions are variadic
+   --  with two fixed parameters; C_Variadic_2 is required on ABIs such as
+   --  aarch64-darwin where anonymous variadic arguments are passed on the
+   --  stack instead of in registers.
    function Sys_Ioctl (Fd      : in File_Type;
                        Request : in Interfaces.C.unsigned_long;
                        Arg     : in System.Address) return Integer
-     with Import => True, Convention => C, Link_Name => SYMBOL_PREFIX & "ioctl";
+     with Import => True, Convention => C_Variadic_2, Link_Name => SYMBOL_PREFIX & "ioctl";
 
    --  Libc errno.  The __get_errno function is provided by the GNAT runtime.
    function Errno return Integer
