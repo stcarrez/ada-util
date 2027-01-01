@@ -163,42 +163,25 @@ regtests/alire.toml: regtests/alire.tmpl
 setup::
 	rm -f regtests/alire.toml regtests/src/util-testsuite.adb regtests/utilada_tests.gpr
 
-samples:
-ifeq ($(HAVE_ALIRE),yes)
-	cd samples && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS)
-else
-	cd samples && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS) -Psamples.gpr
-endif
+$(eval $(call ada_samples,samples,samples.gpr))
+
 ifeq ($(HAVE_XML_ADA),yes)
-ifeq ($(HAVE_ALIRE),yes)
-	cd samples-xml && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS)
-else
-	cd samples-xml && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS) -Psamples_xml.gpr
-endif
-endif
-ifeq ($(HAVE_CURL),yes)
-ifeq ($(HAVE_ALIRE),yes)
-	cd samples-curl && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS)
-else
-	cd samples-curl && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS) -Psamples_curl.gpr
-endif
-endif
-ifeq ($(HAVE_SIMPLE_COMPONENTS),yes)
-ifeq ($(HAVE_ALIRE),yes)
-	cd samples-simple_components && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS)
-else
-	cd samples-simple_components && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS) -Psamples_simple_components.gpr
-endif
-endif
-ifeq ($(HAVE_LZMA),yes)
-ifeq ($(HAVE_ALIRE),yes)
-	cd samples-lzma && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS)
-else
-	cd samples-lzma && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS) -Psamples_lzma.gpr
-endif
+$(eval $(call ada_samples,samples-xml,samples_xml.gpr))
 endif
 
-CLEAN_FILES=$(UTIL_GEN_FILES) bin/util_harness
+ifeq ($(HAVE_CURL),yes)
+$(eval $(call ada_samples,samples-curl,samples_curl.gpr))
+endif
+
+ifeq ($(HAVE_SIMPLE_COMPONENTS),yes)
+$(eval $(call ada_samples,samples-simple_components,samples_simple_components.gpr))
+endif
+
+ifeq ($(HAVE_LZMA),yes)
+$(eval $(call ada_samples,samples-lzma,samples_lzma.gpr))
+endif
+
+CLEAN_FILES+=$(UTIL_GEN_FILES) bin/util_harness regtests/alire
 CLEAN_FILES+= bin/util_test_process bin/utilgen
 CLEAN_FILES+= regtests/utilada_tests_custom.gpr regtests/src/util-testsuite.adb
 
