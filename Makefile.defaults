@@ -108,7 +108,12 @@ define ada_library
 
 ifeq ($(HAVE_ALIRE),yes)
 static:: lib-setup
+ifneq ($(2),.)
 	cd $(2) && $(BUILD_COMMAND) $(STATIC_MAKE_ARGS)
+else
+	$(BUILD_COMMAND) $(STATIC_MAKE_ARGS)
+endif
+
 
   install-static::
 	cd $(2) && $(ALR) exec -- $(GPRINSTALL) -p -f --prefix=$(DESTDIR)${prefix} \
@@ -128,6 +133,13 @@ else
 endif
 
   lib-setup:: obj/$(1)/static
+ifeq ($(HAVE_ALIRE),yes)
+ifneq ($(2),.)
+	cd $(2) && $(ALR) update
+else
+	$(ALR) update
+endif
+endif
 
   obj/$(1)/static:
 	$(MKDIR) -p obj/$(1)/static
@@ -182,7 +194,16 @@ else
 	cd $(1) && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS) -P$(2).gpr
 endif
 
+ifeq ($(HAVE_ALIRE),yes)
+  lib-setup::
+ifneq ($(1),.)
+	cd $(1) && $(ALR) update
+else
+	$(ALR) update
+endif
+
 CLEAN_FILES+= $(1)/alire
+endif
 
 endef
 
