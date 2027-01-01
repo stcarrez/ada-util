@@ -1,6 +1,6 @@
 -----------------------------------------------------------------------
 --  util-beans-basic-lists -- List bean given access to a vector
---  Copyright (C) 2011, 2013, 2017, 2022 Stephane Carrez
+--  Copyright (C) 2011, 2013, 2017, 2022, 2027 Stephane Carrez
 --  Written by Stephane Carrez (Stephane.Carrez@gmail.com)
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
@@ -16,7 +16,7 @@ package body Util.Beans.Basic.Lists is
    procedure Initialize (Object : in out List_Bean) is
       Bean : constant Readonly_Bean_Access := Object.Current'Unchecked_Access;
    begin
-      Object.Row := Util.Beans.Objects.To_Object (Bean, Util.Beans.Objects.STATIC);
+      Object.Row := Util.Beans.Objects.To_Object (Bean.all'Access, Util.Beans.Objects.STATIC);
    end Initialize;
 
    --  ------------------------------

@@ -32,7 +32,6 @@ package body Util.Beans.Objects is
    WString_Type  : aliased constant Wide_String_Type := Wide_String_Type '(null record);
    Flt_Type      : aliased constant Float_Type       := Float_Type '(null record);
    Duration_Type : aliased constant Duration_Type_Def := Duration_Type_Def '(null record);
-   Bn_Type       : aliased constant Bean_Type        := Bean_Type '(null record);
    Ar_Type       : aliased constant Array_Type       := Array_Type '(null record);
    Blob_Def      : aliased constant Blob_Type        := Blob_Type '(null record);
 
@@ -1514,7 +1513,7 @@ package body Util.Beans.Objects is
         Type_Def          => WString_Type'Access);
    end To_Object;
 
-   function To_Object (Value   : access Util.Beans.Basic.Readonly_Bean'Class;
+   function To_Object (Value   : in Readonly_Bean_Access;
                        Storage : in Storage_Type := DYNAMIC) return Object is
    begin
       if Value = null then

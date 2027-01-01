@@ -14,7 +14,6 @@ function Util.Beans.Objects.Hash (Key : in Object) return Ada.Containers.Hash_Ty
    use Ada.Containers;
    use Ada.Strings;
    use Interfaces;
-   use Util.Beans.Basic;
 
    type Unsigned_32_Array is array (Natural range <>) of Unsigned_32;
 

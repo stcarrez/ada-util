@@ -1,6 +1,6 @@
 -----------------------------------------------------------------------
 --  util-beans-objects -- Generic Typed Data Representation
---  Copyright (C) 2009, 2010, 2011, 2013, 2017, 2018, 2022 Stephane Carrez
+--  Copyright (C) 2009, 2010, 2011, 2013, 2017, 2018, 2022, 2027 Stephane Carrez
 --  Written by Stephane Carrez (Stephane.Carrez@gmail.com)
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
@@ -114,9 +114,7 @@ with Util.Blobs;
 private with Ada.Unchecked_Deallocation;
 private with Util.Concurrent.Counters;
 limited with Util.Beans.Basic;
-package Util.Beans.Objects is
-
-   pragma Preelaborate;
+package Util.Beans.Objects with Preelaborate is
 
    use Ada.Strings.Unbounded;
    use Ada.Strings.Wide_Wide_Unbounded;
@@ -212,6 +210,7 @@ package Util.Beans.Objects is
    --  ------------------------------
    --  Generic Object holding a value
    --  ------------------------------
+   type Readonly_Bean_Access is access all Util.Beans.Basic.Readonly_Bean'Class;
 
    --  Check whether the object contains a value.
    --  Returns true if the object does not contain a value.
@@ -354,7 +353,7 @@ package Util.Beans.Objects is
    --  **DYNAMIC**, the default, the bean object will be freed when there is
    --  no **Object** that refers to that bean.  With **STATIC**, the bean
    --  is a static bean and it will not be freed automatically.
-   function To_Object (Value   : access Util.Beans.Basic.Readonly_Bean'Class;
+   function To_Object (Value   : in Readonly_Bean_Access;
                        Storage : in Storage_Type := DYNAMIC) return Object;
 
    --  Comparison of objects
@@ -912,5 +911,7 @@ private
    Null_Object : constant Object := Object '(Controlled with
                                              V        => Object_Value '(Of_Type => TYPE_NULL),
                                              Type_Def => No_Type'Access);
+
+   Bn_Type       : aliased constant Bean_Type        := Bean_Type '(null record);
 
 end Util.Beans.Objects;

@@ -1,11 +1,13 @@
 -----------------------------------------------------------------------
 --  util-beans-objects-maps -- Object maps
---  Copyright (C) 2010, 2011, 2012, 2017, 2018, 2019, 2022 Stephane Carrez
+--  Copyright (C) 2010, 2011, 2012, 2017, 2018, 2019, 2022, 2027 Stephane Carrez
 --  Written by Stephane Carrez (Stephane.Carrez@gmail.com)
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
 
 package body Util.Beans.Objects.Maps is
+
+   use Util.Concurrent.Counters;
 
    --  ------------------------------
    --  Get the value identified by the name.
@@ -83,7 +85,12 @@ package body Util.Beans.Objects.Maps is
    function Create return Object is
       M : constant Map_Bean_Access := new Map_Bean;
    begin
-      return To_Object (Value => M, Storage => DYNAMIC);
+      return Object '(Controlled with
+                        V => Object_Value '(Of_Type => TYPE_BEAN,
+                                            Proxy   => new Bean_Proxy '(Ref_Counter => ONE,
+                                                                        Bean    => M,
+                                                                        Storage => DYNAMIC)),
+                      Type_Def   => Bn_Type'Access);
    end Create;
 
    function Get_Map is

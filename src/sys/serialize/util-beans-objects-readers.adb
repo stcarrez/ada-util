@@ -35,11 +35,11 @@ package body Util.Beans.Objects.Readers is
       Next.Map  := new Maps.Map_Bean;
       Next.List := null;
       if Current = null then
-         Handler.Root := To_Object (Next.Map, DYNAMIC);
+         Handler.Root := To_Object (Next.Map.all'Access, DYNAMIC);
       elsif Current.Map /= null then
-         Current.Map.Include (Name, To_Object (Next.Map, DYNAMIC));
+         Current.Map.Include (Name, To_Object (Next.Map.all'Access, DYNAMIC));
       else
-         Current.List.Append (To_Object (Next.Map, DYNAMIC));
+         Current.List.Append (To_Object (Next.Map.all'Access, DYNAMIC));
       end if;
    end Start_Object;
 
@@ -69,11 +69,11 @@ package body Util.Beans.Objects.Readers is
       Next.List := new Vectors.Vector_Bean;
       Next.Map  := null;
       if Current = null then
-         Handler.Root := To_Object (Next.List, DYNAMIC);
+         Handler.Root := To_Object (Next.List.all'Access, DYNAMIC);
       elsif Current.Map /= null then
-         Current.Map.Include (Name, To_Object (Next.List, DYNAMIC));
+         Current.Map.Include (Name, To_Object (Next.List.all'Access, DYNAMIC));
       else
-         Current.List.Append (To_Object (Next.List, DYNAMIC));
+         Current.List.Append (To_Object (Next.List.all'Access, DYNAMIC));
       end if;
    end Start_Array;
 

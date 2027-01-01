@@ -1,6 +1,6 @@
 -----------------------------------------------------------------------
 --  util-beans-basic -- Interface Definition with Getter and Setters
---  Copyright (C) 2009, 2010, 2017 Stephane Carrez
+--  Copyright (C) 2009, 2010, 2017, 2027 Stephane Carrez
 --  Written by Stephane Carrez (Stephane.Carrez@gmail.com)
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
@@ -12,9 +12,7 @@ with Util.Beans.Objects;
 --  `Util.Beans.Basic.Bean` interface.  By implementing these interface, the object provides
 --  a behavior that is close to the Java Beans: a getter and a setter operation are available.
 --
-package Util.Beans.Basic is
-
-   pragma Preelaborate;
+package Util.Beans.Basic with Preelaborate is
 
    --  ------------------------------
    --  Read-only Bean interface.
