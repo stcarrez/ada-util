@@ -112,7 +112,7 @@ package body Util.Beans.Objects.Record_Tests is
                end if;
                Bean := new Bean_Type;
                Bean.Name := To_Unbounded_String ("B" & Util.Strings.Image (J));
-               Value := To_Object (Bean);
+               Value := To_Object (Bean.all'Access);
                List.Append (Value);
             end loop;
 
