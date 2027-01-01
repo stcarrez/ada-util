@@ -42,7 +42,7 @@ begin
       --  Set_Value_Or_Raise raises Conversion_Error if the object is not a bean.
       UBO.Set_Value_Or_Raise (Person, "name", UBO.To_Object (String '("John")));
       UBO.Set_Value_Or_Raise (Person, "age", UBO.To_Object (Integer (32)));
-      UBO.Set_Value_Or_Raise (Person, "admin", UBO.To_Object (Boolean (True)));
+      UBO.Set_Value_Or_Raise (Person, "admin", UBO.To_Object (True));
 
       Show (Person);
 

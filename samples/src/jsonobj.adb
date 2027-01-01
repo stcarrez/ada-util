@@ -26,7 +26,7 @@ procedure JsonObj is
    end Add_Person;
 
    List   : constant UBO.Vectors.Vector_Bean_Access := new UBO.Vectors.Vector_Bean;
-   Root   : constant UBO.Object := UBO.To_Object (List);
+   Root   : constant UBO.Object := UBO.To_Object (List.all'Access);
 begin
    Add_Person (List, "John", "Johnson", 23);
    Add_Person (List, "Harry", "Potter", 17);

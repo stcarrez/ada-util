@@ -1,12 +1,12 @@
 -----------------------------------------------------------------------
 --  multipro -- Points out multiprocessor issues when incrementing counters
---  Copyright (C) 2010, 2011 Stephane Carrez
+--  Copyright (C) 2010, 2011, 2027 Stephane Carrez
 --  Written by Stephane Carrez (Stephane.Carrez@gmail.com)
 --  SPDX-License-Identifier: Apache-2.0
 -----------------------------------------------------------------------
 with Util.Log;
 with Util.Log.Loggers;
-with Util.Concurrent.Counters;
+--  with Util.Concurrent.Counters;
 with Util.Measures;
 with Ada.Text_IO;
 procedure Multipro is
@@ -21,10 +21,6 @@ procedure Multipro is
    --  Max number of tasks for executing the concurrent increment.
    Max_Tasks         : constant Integer := 8;
 
-   type Ad is record
-      S : String (1 .. 32);
-      C : Util.Concurrent.Counters.Counter;
-   end record;
    --  Performance measurement.
    Perf    : Util.Measures.Measure_Set;
    T       : Util.Measures.Stamp;
@@ -49,7 +45,7 @@ begin
 
             task body Worker is
                Cnt : Natural;
-               Cid : Natural;
+               Cid : Natural with Unreferenced;
             begin
                accept Start (Id : in Natural; Count : in Natural) do
                   Cid := Id;

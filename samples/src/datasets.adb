@@ -29,7 +29,7 @@ procedure Datasets is
    end Fill_Number;
 
    List   : constant UBO.Vectors.Vector_Bean_Access := new UBO.Vectors.Vector_Bean;
-   Root   : constant UBO.Object := UBO.To_Object (List);
+   Root   : constant UBO.Object := UBO.To_Object (List.all'Access);
 begin
    Set := new UBO.Datasets.Dataset;
    Set.Add_Column ("name");
@@ -39,7 +39,7 @@ begin
       Set.Append (Fill_Person'Access);
    end loop;
 
-   List.Append (UBO.To_Object (Set));
+   List.Append (UBO.To_Object (Set.all'Access));
 
    Set := new UBO.Datasets.Dataset;
    Set.Add_Column ("natural");
@@ -47,7 +47,7 @@ begin
    for I in 1 .. 20 loop
       Set.Append (Fill_Number'Access);
    end loop;
-   List.Append (UBO.To_Object (Set));
+   List.Append (UBO.To_Object (Set.all'Access));
 
    declare
       Buffer : aliased Util.Streams.Buffered.Output_Buffer_Stream;
