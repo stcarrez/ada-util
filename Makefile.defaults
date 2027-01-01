@@ -114,6 +114,9 @@ static:: lib-setup
 	cd $(2) && $(ALR) exec -- $(GPRINSTALL) -p -f --prefix=$(DESTDIR)${prefix} \
           $(STATIC_MAKE_ARGS) \
           --build-name=static $(1).gpr
+
+CLEAN_FILES+=$(2)/alire
+
 else
   static:: lib-setup
 	cd $(2) && env ADA_PROJECT_PATH="$(DEFAULT_ADA_PROJECT_PATH)" $(GPRBUILD) -P $(1).gpr $(GPRFLAGS) $(STATIC_MAKE_ARGS)
@@ -168,6 +171,18 @@ define ada_program
 
   obj/$(1)/static:
 	$(MKDIR) -p obj/$(1)/static
+
+endef
+
+define ada_samples
+  samples:: lib-setup
+ifeq ($(HAVE_ALIRE),yes)
+	cd $(1) && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS)
+else
+	cd $(1) && $(BUILD_COMMAND) $(GPRFLAGS) $(MAKE_ARGS) -P$(2).gpr
+endif
+
+CLEAN_FILES+= $(1)/alire
 
 endef
 
@@ -274,3 +289,4 @@ setup::
 	echo "PREFIX=$(prefix)" >> Makefile.conf
 	echo "HAVE_ALIRE=$(HAVE_ALIRE)" >> Makefile.conf
 	echo "BUILDS_SHARED=$(BUILDS_SHARED)" >> Makefile.conf
+	echo "GPRFLAGS=$(GPRFLAGS)" >> Makefile.conf
