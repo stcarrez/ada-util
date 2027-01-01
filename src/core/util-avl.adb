@@ -20,10 +20,10 @@ package body Util.AVL is
 
    --  Append the node at the rear of the expiration queue.
    procedure Link_Rear (Container : in out Map;
-                       Node      : in Node_Access);
+                        Node      : in Node_Access);
 
    procedure Link_Rear (Container : in out Map;
-                       Node      : in Node_Access) is
+                        Node      : in Node_Access) is
    begin
       Node.Prev_Expire := Container.Last_Expire;
       Node.Next_Expire := null;
@@ -307,7 +307,7 @@ package body Util.AVL is
                                    Right       => null,
                                    Next_Expire => null,
                                    Prev_Expire => null,
-                                   Expiration  => Ada.Calendar.Clock,
+                                   Timestamp   => Ada.Calendar.Clock,
                                    Balance     => 0,
                                    Key         => Key,
                                    Element     => Element);
@@ -376,9 +376,9 @@ package body Util.AVL is
             while S.Left /= null loop
                S := S.Left;
             end loop;
-            Target.Key        := S.Key;
-            Target.Element    := S.Element;
-            Target.Expiration := S.Expiration;
+            Target.Key       := S.Key;
+            Target.Element   := S.Element;
+            Target.Timestamp := S.Timestamp;
             if S.Prev_Expire /= null then
                S.Prev_Expire.Next_Expire := Target;
             else
@@ -668,7 +668,7 @@ package body Util.AVL is
                     Date      : in Ada.Calendar.Time) is
    begin
       if Position.Pos /= null then
-         Position.Pos.Expiration := Date;
+         Position.Pos.Timestamp := Date;
          Unlink (Container, Position.Pos);
          Link_Rear (Container, Position.Pos);
       end if;
@@ -682,7 +682,7 @@ package body Util.AVL is
                      Date      : in Ada.Calendar.Time) is
    begin
       while Container.First_Expire /= null
-        and then Container.First_Expire.Expiration <= Date
+        and then Container.First_Expire.Timestamp <= Date
       loop
          --  Remove the node directly: we know its access.  Use a local copy
          --  because Remove_Node updates Container.First_Expire (Unlink).

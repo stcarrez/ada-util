@@ -117,16 +117,16 @@ private
 
    type Node_Type;
    type Node_Access is access all Node_Type;
-   type Node_Type is record
+   type Node_Type is limited record
       Parent      : Node_Access;
       Left        : Node_Access;
       Right       : Node_Access;
       Next_Expire : Node_Access;
       Prev_Expire : Node_Access;
-      Expiration  : Ada.Calendar.Time;
-      Balance     : Balance_Type := 0;
+      Timestamp   : Ada.Calendar.Time;
       Key         : Key_Type;
       Element     : Element_Type;
+      Balance     : Balance_Type := 0;
    end record;
 
    type Map is new Ada.Finalization.Limited_Controlled with record
