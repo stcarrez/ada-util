@@ -163,6 +163,11 @@ regtests/alire.toml: regtests/alire.tmpl
 setup::
 	rm -f regtests/alire.toml regtests/src/util-testsuite.adb regtests/utilada_tests.gpr
 
+ifeq ($(HAVE_ALIRE),yes)
+lib-setup::
+	cd regtests && $(ALR) update
+endif
+
 $(eval $(call ada_samples,samples,samples.gpr))
 
 ifeq ($(HAVE_XML_ADA),yes)
